@@ -167,6 +167,7 @@ final class Idital_Pagos_Presupuestos {
 				WC()->session->set( 'idital_presupuesto', $pedido->get_order_number() );
 			}
 			self::email_confirmacion( $pedido );
+			self::email_admin( $pedido );
 
 			// La solicitud ya está guardada como pedido: aunque falle el email de YITH al
 			// administrador, la lista se vacía y la solicitud cuenta como enviada.
@@ -176,6 +177,42 @@ final class Idital_Pagos_Presupuestos {
 		} catch ( Throwable $e ) {
 			// Nunca se interrumpe la solicitud: YITH sigue enviando su email al administrador.
 			Idital_Pagos_Log::error( 'No se pudo crear el presupuesto', array( 'error' => $e->getMessage() ) );
+		}
+	}
+
+	/**
+	 * Aviso al administrador de la nueva solicitud, con enlace directo al pedido.
+	 * Destinatario: el de "Nuevo pedido" en WooCommerce > Ajustes > Correos electrónicos
+	 * (si está vacío, el email del administrador de WordPress).
+	 */
+	private static function email_admin( WC_Order $pedido ): void {
+		$ajustes      = (array) get_option( 'woocommerce_new_order_settings', array() );
+		$destinatario = trim( (string) ( $ajustes['recipient'] ?? '' ) );
+		if ( '' === $destinatario ) {
+			$destinatario = (string) get_option( 'admin_email' );
+		}
+		$destinatario = (string) apply_filters( 'idital_pagos_email_admin_presupuesto', $destinatario, $pedido );
+		if ( '' === $destinatario ) {
+			return;
+		}
+
+		$mailer = WC()->mailer();
+		$asunto = sprintf( 'Nueva solicitud de presupuesto nº %s', $pedido->get_order_number() );
+		$filas  = '';
+		foreach ( $pedido->get_items() as $item ) {
+			$filas .= '<li>' . esc_html( $item->get_name() ) . ' × ' . esc_html( (string) $item->get_quantity() ) . '</li>';
+		}
+		$nota   = $pedido->get_customer_note();
+		$cuerpo = '<p>' . sprintf( 'Ha llegado una solicitud de presupuesto <strong>nº %s</strong>.', esc_html( $pedido->get_order_number() ) ) . '</p>'
+			. '<p><strong>Cliente:</strong> ' . esc_html( $pedido->get_billing_first_name() ) . ' &lt;' . esc_html( $pedido->get_billing_email() ) . '&gt;</p>'
+			. '<ul>' . $filas . '</ul>'
+			. ( '' !== $nota ? '<p><strong>Mensaje:</strong><br>' . nl2br( esc_html( $nota ) ) . '</p>' : '' )
+			. '<p><a href="' . esc_url( $pedido->get_edit_order_url() ) . '">Abrir el presupuesto en el panel</a></p>';
+
+		$cabeceras = 'Reply-To: ' . $pedido->get_billing_email() . "\r\n";
+		$enviado   = $mailer->send( $destinatario, $asunto, $mailer->wrap_message( 'Nueva solicitud de presupuesto', $cuerpo ), $cabeceras );
+		if ( ! $enviado ) {
+			Idital_Pagos_Log::error( 'No se pudo enviar el aviso de presupuesto al administrador', array( 'pedido' => $pedido->get_id() ) );
 		}
 	}
 
