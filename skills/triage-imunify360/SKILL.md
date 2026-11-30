@@ -72,7 +72,17 @@ Para cada detección:
 
 Veredictos posibles: **Infección real**, **Falso positivo**, **Herramienta interna**, **Plugin pirateado**, **Pendiente** (indica qué falta).
 
+Cómo leer bien las pistas de Imunify y del sistema de ficheros:
+- `scan_type: rescan` o una firma nueva sobre un fichero antiguo suele significar que el fichero llevaba tiempo ahí y lo ha marcado una firma recién publicada, no que acabe de llegar.
+- Si el original en `cleanup_storage` contiene el comentario *"This file may contain artifacts of previous malicious infection. However, the dangerous code has been removed"*, es un resto de una **limpieza anterior** de Imunify, no un ataque activo (busca cuándo fue esa infección original).
+- `status: cleanup_done` = Imunify quitó solo una parte y dejó el resto; compara original y limpio con `diff` para ver **exactamente** qué quitó (una sola línea `return true;` en `rocket_valid_key()` = salto de licencia, no backdoor).
+- La limpieza **reescribe fechas**: el `mtime`/`ctime` del fichero pasa a ser la hora de la limpieza, y en un ZIP todas las entradas toman esa fecha. Para fechar el original, mira las fechas dentro de la copia de `cleanup_storage`.
+- El `ctime` de una **carpeta** cambia al añadir o borrar ficheros en ella: si es antiguo, no ha entrado nada nuevo desde entonces.
+- Para ordenar fechas de logs (`dd/Mon/yyyy`) usa `sort -t/ -k3,3n -k2,2M -k1,1n`; el orden alfabético mezcla meses.
+- Fechas de actualización escalonadas en ficheros del núcleo no prueban nada: las actualizaciones menores copian ficheros uno a uno. Decide con `core verify-checksums`.
+
 Acciones típicas, siempre después del veredicto y avisando de lo que modifican:
+- **Restaurar un falso positivo vaciado por Imunify:** primero añádelo a ignorados (`imunify360-agent malware ignore add <ruta>`) y **después** copia el original desde `cleanup_storage` (conservando propietario con `chown`). Si se hace al revés, el escáner en tiempo real lo vuelve a vaciar en segundos y la web lo sirve con 0 bytes. Comprueba con `curl -s -o /dev/null -w "%{http_code} %{size_download}"`.
 - Log con falso positivo que se repite en cada escaneo: archivarlo y vaciarlo sin cambiar propietario ni permisos (`gzip -c $F > /root/<nombre>-$(date +%F).gz && : > $F`), y revisar la rotación de logs del dominio en Plesk. Alternativa: lista de ignorados (`imunify360-agent malware ignore --help` para confirmar sintaxis).
 - IP atacante persistente: `imunify360-agent blacklist ip add <IP> --comment "..."`.
 - Herramienta interna: avisar a su responsable de que Imunify la seguirá borrando y de que la máquina que la despliega guarda credenciales de clientes.
