@@ -1,0 +1,3531 @@
+{
+ "version": "0.4",
+ "title": "Programas multiactividad",
+ "type": "page",
+ "page_settings": {
+  "template": "elementor_header_footer"
+ },
+ "content": [
+  {
+   "id": "d5ab8b4",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "110",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "gradient",
+    "background_color": "#1E2E5C",
+    "background_color_b": "#2a4080",
+    "background_gradient_type": "linear",
+    "background_gradient_angle": {
+     "unit": "deg",
+     "size": 135,
+     "sizes": []
+    },
+    "overflow": "hidden",
+    "_title": "Hero"
+   },
+   "elements": [
+    {
+     "id": "a91c243",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1180.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "1eb2010",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "settings": {
+        "editor": "<p>COLEGIOS Y GRUPOS · MULTIACTIVIDAD</p>",
+        "typography_font_family": "Libre Franklin",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 13.0,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": 1.82,
+         "sizes": []
+        },
+        "text_color": "rgba(255,255,255,.75)",
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "14",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [],
+       "isInner": false
+      },
+      {
+       "id": "e8e7278",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "Programas multiactividad",
+        "header_size": "h1",
+        "typography_font_family": "Alatsi",
+        "typography_font_weight": "400",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 64.0,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.05,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": -0.64,
+         "sizes": []
+        },
+        "title_color": "#ffffff",
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "24",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [],
+       "isInner": false
+      },
+      {
+       "id": "6377140",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "settings": {
+        "editor": "Un programa centrado en la <strong>educación ambiental</strong> para descubrir todo el valor del Mar Mediterráneo y su entorno. Pensado para colegios e institutos, sobre todo en los meses de otoño e invierno.",
+        "typography_font_family": "Libre Franklin",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 19.0,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        },
+        "text_color": "rgba(255,255,255,.92)",
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "36",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [],
+       "isInner": false
+      },
+      {
+       "id": "c845007",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14.0
+        },
+        "flex_wrap": "wrap",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "b624677",
+         "elType": "widget",
+         "widgetType": "button",
+         "settings": {
+          "text": "Solicitar presupuesto",
+          "link": {
+           "url": "#",
+           "is_external": "",
+           "nofollow": ""
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Libre Franklin",
+          "typography_font_weight": "700",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "button_text_color": "#FFFFFF",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "6",
+           "right": "6",
+           "bottom": "6",
+           "left": "6",
+           "isLinked": true
+          },
+          "text_padding": {
+           "unit": "px",
+           "top": "16",
+           "right": "32",
+           "bottom": "16",
+           "left": "32",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "c009349",
+         "elType": "widget",
+         "widgetType": "button",
+         "settings": {
+          "text": "Descargar programa",
+          "link": {
+           "url": "#",
+           "is_external": "",
+           "nofollow": ""
+          },
+          "typography_typography": "custom",
+          "typography_font_family": "Libre Franklin",
+          "typography_font_weight": "700",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 14,
+           "sizes": []
+          },
+          "button_text_color": "#FFFFFF",
+          "background_color": "#D4A017",
+          "border_radius": {
+           "unit": "px",
+           "top": "6",
+           "right": "6",
+           "bottom": "6",
+           "left": "6",
+           "isLinked": true
+          },
+          "text_padding": {
+           "unit": "px",
+           "top": "16",
+           "right": "32",
+           "bottom": "16",
+           "left": "32",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "330698a",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "48",
+     "bottom": "40",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "40",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Chips"
+   },
+   "elements": [
+    {
+     "id": "7a605a9",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "row",
+      "flex_direction_mobile": "column",
+      "flex_gap": {
+       "column": "28",
+       "row": "28",
+       "isLinked": true,
+       "unit": "px",
+       "size": 28.0
+      },
+      "flex_wrap": "wrap",
+      "flex_justify_content": "space-between",
+      "flex_align_items": "center",
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "e39639b",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14.0
+        },
+        "flex_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "2db3997",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "row",
+          "flex_direction_mobile": "row",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "flex_align_items": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "%",
+           "top": "50",
+           "right": "50",
+           "bottom": "50",
+           "left": "50",
+           "isLinked": true
+          },
+          "width": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "min_height": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "_flex_size": "none"
+         },
+         "elements": [
+          {
+           "id": "6f15b6a",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"22\"><rect height=\"18\" rx=\"2\" width=\"18\" x=\"3\" y=\"4\"></rect><path d=\"M16 2v4M8 2v4M3 10h18\"></path></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "ca04c79",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "a2c68e4",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>DURACIÓN</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 11.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0.88,
+             "sizes": []
+            },
+            "text_color": "#666"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "551fd8f",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>2 – 7 días</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            }
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "16353d0",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14.0
+        },
+        "flex_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "cd02c5e",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "row",
+          "flex_direction_mobile": "row",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "flex_align_items": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "%",
+           "top": "50",
+           "right": "50",
+           "bottom": "50",
+           "left": "50",
+           "isLinked": true
+          },
+          "width": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "min_height": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "_flex_size": "none"
+         },
+         "elements": [
+          {
+           "id": "f237e45",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"22\"><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2\"></path></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "f8be883",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "b8c9817",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>DIRIGIDO A</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 11.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0.88,
+             "sizes": []
+            },
+            "text_color": "#666"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "6555abf",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Centros educativos</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            }
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7691b06",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14.0
+        },
+        "flex_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "66c1494",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "row",
+          "flex_direction_mobile": "row",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "flex_align_items": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "%",
+           "top": "50",
+           "right": "50",
+           "bottom": "50",
+           "left": "50",
+           "isLinked": true
+          },
+          "width": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "min_height": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "_flex_size": "none"
+         },
+         "elements": [
+          {
+           "id": "be4c5ce",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"22\"><path d=\"M12 2c3 3 3 15 0 18M12 2c-3 3-3 15 0 18\"></path><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "f26149e",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "15bd448",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>EJE</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 11.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0.88,
+             "sizes": []
+            },
+            "text_color": "#666"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "b98c67c",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Educación ambiental</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            }
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "28aaca5",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14.0
+        },
+        "flex_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "2b855c1",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "row",
+          "flex_direction_mobile": "row",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "flex_align_items": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "%",
+           "top": "50",
+           "right": "50",
+           "bottom": "50",
+           "left": "50",
+           "isLinked": true
+          },
+          "width": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "min_height": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "_flex_size": "none"
+         },
+         "elements": [
+          {
+           "id": "fe3c9c8",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"22\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2v20M2 12h20\"></path></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "2085963",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "070d710",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>TEMPORADA</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 11.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0.88,
+             "sizes": []
+            },
+            "text_color": "#666"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "26b1cff",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Otoño e invierno</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            }
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "973f798",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "row",
+        "flex_direction_mobile": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
+         "unit": "px",
+         "size": 14.0
+        },
+        "flex_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "e7a4630",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "row",
+          "flex_direction_mobile": "row",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "flex_align_items": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "%",
+           "top": "50",
+           "right": "50",
+           "bottom": "50",
+           "left": "50",
+           "isLinked": true
+          },
+          "width": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "min_height": {
+           "unit": "px",
+           "size": 54.0,
+           "sizes": []
+          },
+          "_flex_size": "none"
+         },
+         "elements": [
+          {
+           "id": "77216e9",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"22\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "ce76e9f",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "a7e6529",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>ALOJAMIENTO</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 11.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 0.88,
+             "sizes": []
+            },
+            "text_color": "#666"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "256badf",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Bea Beach (Águilas)</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            }
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9c9011e",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Intro"
+   },
+   "elements": [
+    {
+     "id": "d39630d",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "container_type": "grid",
+      "grid_columns_grid": {
+       "unit": "custom",
+       "size": "1.1fr .9fr",
+       "sizes": []
+      },
+      "grid_columns_grid_mobile": {
+       "unit": "fr",
+       "size": 1,
+       "sizes": []
+      },
+      "grid_rows_grid": {
+       "unit": "fr",
+       "size": 1,
+       "sizes": []
+      },
+      "grid_auto_flow": "row",
+      "grid_gaps": {
+       "column": "60",
+       "row": "60",
+       "isLinked": true,
+       "unit": "px"
+      },
+      "grid_align_items": "center",
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "988af3f",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "faf5549",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "<p>DESCUBRE EL MEDITERRÁNEO</p>",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 13.0,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": 1.82,
+           "sizes": []
+          },
+          "text_color": "#1E2E5C",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "12",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "796f74a",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "El entorno como aula",
+          "header_size": "h2",
+          "typography_font_family": "Alatsi",
+          "typography_font_weight": "400",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 40.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.1,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.4,
+           "sizes": []
+          },
+          "title_color": "#0a0a0a",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "20",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "a842bc1",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "Nuestro entorno nos ofrece la posibilidad de <strong>descubrir todo su valor medioambiental</strong> y, al mismo tiempo, disfrutar de su belleza paisajística.",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 16.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.75,
+           "sizes": []
+          },
+          "text_color": "#444",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "16",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "effddee",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "A través de numerosas actividades, los alumnos aprenden y adquieren valores medioambientales mientras exploran la costa, los parques naturales y los ecosistemas marinos del Mediterráneo murciano.",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 16.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.75,
+           "sizes": []
+          },
+          "text_color": "#444"
+         },
+         "elements": [],
+         "isInner": false
+        }
+       ]
+      },
+      {
+       "id": "59b44e9",
+       "elType": "widget",
+       "widgetType": "image",
+       "settings": {
+        "image": {
+         "url": "",
+         "id": "",
+         "alt": "IMAGEN · NATURALEZA",
+         "source": "library"
+        },
+        "image_size": "full",
+        "width": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "height": {
+         "unit": "px",
+         "size": 420,
+         "sizes": []
+        },
+        "object-fit": "cover",
+        "_title": "IMAGEN · NATURALEZA",
+        "image_border_radius": {
+         "unit": "px",
+         "top": "12",
+         "right": "12",
+         "bottom": "12",
+         "left": "12",
+         "isLinked": true
+        }
+       },
+       "elements": [],
+       "isInner": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "27e9e06",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "90",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#1E2E5C",
+    "_title": "Actividades"
+   },
+   "elements": [
+    {
+     "id": "8c74fc1",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "8c5c715",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "content_width": "boxed",
+        "boxed_width": {
+         "unit": "px",
+         "size": 720.0,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "40",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [
+        {
+         "id": "2188287",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "Actividades que proponemos",
+          "header_size": "h2",
+          "typography_font_family": "Alatsi",
+          "typography_font_weight": "400",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 40.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.1,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.4,
+           "sizes": []
+          },
+          "title_color": "#FFFFFF",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "14",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "057a40b",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "Un equipo de <strong>monitores y educadores</strong> con experiencia organiza y guía todas las actividades, siempre acompañando a los alumnos.",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 16.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "text_color": "rgba(255,255,255,.85)"
+         },
+         "elements": [],
+         "isInner": false
+        }
+       ]
+      },
+      {
+       "id": "03a56cc",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "fr",
+         "size": 3,
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "20",
+         "row": "20",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "cca2a92",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "f88c422",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · RUTAS",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · RUTAS",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "b9f3635",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "26",
+             "right": "26",
+             "bottom": "26",
+             "left": "26",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "a651144",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Itinerarios medioambientales",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 19.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "1a4f44f",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Ruta de los búnkeres y ruta de las 4 calas, con explicación del ecosistema y la historia del lugar.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.6,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "86ce03f",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "bfdefc1",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · BARCO CRISTAL",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · BARCO CRISTAL",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "ef02090",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "26",
+             "right": "26",
+             "bottom": "26",
+             "left": "26",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "23a5ef8",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Barco con fondo de cristal",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 19.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "6f0e228",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Salida en barco para observar los fondos marinos del Mediterráneo y sus ecosistemas sin necesidad de bucear.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.6,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "fc8e80b",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "df2a8b7",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · CALNEGRE",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · CALNEGRE",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "31dec4f",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "26",
+             "right": "26",
+             "bottom": "26",
+             "left": "26",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "d37ee91",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Excursión a Calnegre y Cabo Cope",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 19.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "dfb85c0",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Visita al Parque Regional de Calnegre y Cabo Cope, con su Zona de Especial Protección para las Aves.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.6,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "3606def",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "072a98d",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · JUEGOS",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · JUEGOS",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "40783f0",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "26",
+             "right": "26",
+             "bottom": "26",
+             "left": "26",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "3678bc8",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Juegos medioambientales",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 19.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "4affdcd",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Dinámicas y juegos diseñados para aprender a cuidar del entorno natural y marino.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.6,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "804c25d",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "3d93fd4",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · TALLERES",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · TALLERES",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "c38084a",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "26",
+             "right": "26",
+             "bottom": "26",
+             "left": "26",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "9620bf0",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Talleres",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 19.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "5374090",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Talleres prácticos adaptados a la edad y los intereses del grupo.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.6,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "4265bb3",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "8b5ab3e",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · GEODA",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · GEODA",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "6b44680",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "26",
+             "right": "26",
+             "bottom": "26",
+             "left": "26",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "d58dcdb",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Geoda Gigante de Pulpí",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 19.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "218e0b7",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Visita guiada a una de las geodas más grandes del mundo, una experiencia geológica única.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.6,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "0f97704",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "90",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Programa Adaptable"
+   },
+   "elements": [
+    {
+     "id": "e8f6e0b",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "bd6b881",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "custom",
+         "size": "1.2fr .8fr",
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "40",
+         "row": "40",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "grid_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "40",
+         "right": "40",
+         "bottom": "40",
+         "left": "40",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#1E2E5C",
+        "border_radius": {
+         "unit": "px",
+         "top": "16",
+         "right": "16",
+         "bottom": "16",
+         "left": "16",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "5a9196f",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "e5cfedf",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Programa adaptable",
+            "header_size": "h2",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 32.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.1,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": -0.32,
+             "sizes": []
+            },
+            "title_color": "#0a0a0a",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "754a09c",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "El programa se adapta al centro educativo en <strong>número de días</strong>, <strong>tipo y combinación de actividades</strong>, según los intereses, objetivos y tipo de estudiantes.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.7,
+             "sizes": []
+            },
+            "text_color": "#555",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "16",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "a997f35",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Trabajamos con ejemplos de 2, 5 y 7 días que puedes tomar como punto de partida para configurar la estancia a medida.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.7,
+             "sizes": []
+            },
+            "text_color": "#555"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "9556585",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "30",
+           "right": "30",
+           "bottom": "30",
+           "left": "30",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#eef1f7",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "d0a6ec1",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>5</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 60.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.0,
+             "sizes": []
+            },
+            "text_color": "#1E2E5C"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "e77ffe4",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>DÍAS · EJEMPLO</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 14.0,
+             "sizes": []
+            },
+            "text_color": "#1E2E5C",
+            "_margin": {
+             "unit": "px",
+             "top": "8",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "844a703",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Nuestro programa tipo incluye 5 días de actividades combinadas entre naturaleza, mar y talleres.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 13.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.5,
+             "sizes": []
+            },
+            "text_color": "#555",
+            "_margin": {
+             "unit": "px",
+             "top": "14",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6bae4b5",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "0",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Alojamiento"
+   },
+   "elements": [
+    {
+     "id": "d3bf6d0",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "eaefc4d",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "custom",
+         "size": ".8fr 1.2fr",
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "36",
+         "row": "36",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "grid_align_items": "center",
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "36",
+         "bottom": "36",
+         "left": "36",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "1",
+         "right": "1",
+         "bottom": "1",
+         "left": "1",
+         "isLinked": true
+        },
+        "border_color": "#1E2E5C",
+        "border_radius": {
+         "unit": "px",
+         "top": "16",
+         "right": "16",
+         "bottom": "16",
+         "left": "16",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "e0cfab4",
+         "elType": "widget",
+         "widgetType": "image",
+         "settings": {
+          "image": {
+           "url": "",
+           "id": "",
+           "alt": "IMAGEN · BEA BEACH",
+           "source": "library"
+          },
+          "image_size": "full",
+          "width": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "height": {
+           "unit": "px",
+           "size": 300,
+           "sizes": []
+          },
+          "object-fit": "cover",
+          "_title": "IMAGEN · BEA BEACH",
+          "image_border_radius": {
+           "unit": "px",
+           "top": "10",
+           "right": "10",
+           "bottom": "10",
+           "left": "10",
+           "isLinked": true
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "806c10b",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "2179b37",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>ALOJAMIENTO</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 13.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 1.82,
+             "sizes": []
+            },
+            "text_color": "#1E2E5C",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "10",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "8825ae5",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Residencia Juvenil Bea Beach",
+            "header_size": "h3",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 28.0,
+             "sizes": []
+            },
+            "title_color": "#0a0a0a",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "12",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "26debfd",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "A pocos metros de la playa, en Águilas. Habitaciones de 4 a 6 plazas con baño interior, wifi, aire acondicionado y calefacción, ideales para los meses de otoño e invierno.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.7,
+             "sizes": []
+            },
+            "text_color": "#555",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "16",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "8604871",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Calle Antonio Sánchez Cáceres, 4 · 30880 Águilas (Murcia)</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 13.0,
+             "sizes": []
+            },
+            "text_color": "#666"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "82b3359",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "48",
+     "bottom": "100",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "0",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Banner"
+   },
+   "elements": [
+    {
+     "id": "04c9d78",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "df70301",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "custom",
+         "size": "1fr 2fr",
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#0a0a0a",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        },
+        "overflow": "hidden",
+        "min_height": {
+         "unit": "px",
+         "size": 280.0,
+         "sizes": []
+        }
+       },
+       "elements": [
+        {
+         "id": "70ac06a",
+         "elType": "widget",
+         "widgetType": "image",
+         "settings": {
+          "image": {
+           "url": "",
+           "id": "",
+           "alt": "IMAGEN · NATURALEZA",
+           "source": "library"
+          },
+          "image_size": "full",
+          "width": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "height": {
+           "unit": "px",
+           "size": 300,
+           "sizes": []
+          },
+          "object-fit": "cover",
+          "_title": "IMAGEN · NATURALEZA",
+          "image_border_radius": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "c6c91b9",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "50",
+           "right": "60",
+           "bottom": "50",
+           "left": "60",
+           "isLinked": false
+          }
+         },
+         "elements": [
+          {
+           "id": "2ee0289",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"2.4\" style=\"margin-bottom:10px\" viewbox=\"0 0 42 22\" width=\"42\"><path d=\"M6 20 L10 4\"></path><path d=\"M16 20 L20 2\"></path><path d=\"M28 20 L34 6\"></path></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "9bca3cb",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Diseñamos vuestro programa",
+            "header_size": "h2",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 36.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.1,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": -0.36,
+             "sizes": []
+            },
+            "title_color": "#FFFFFF",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "16",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "0101b81",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Dinos qué objetivos tiene vuestro grupo y cuándo os gustaría venir. Preparamos un programa a medida con las actividades que mejor encajen.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 16.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.7,
+             "sizes": []
+            },
+            "text_color": "rgba(255,255,255,.85)"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "c6aa7d5",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "_margin": {
+             "unit": "px",
+             "top": "28",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "cc966f4",
+             "elType": "widget",
+             "widgetType": "button",
+             "settings": {
+              "text": "Solicitar presupuesto",
+              "link": {
+               "url": "#",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "typography_typography": "custom",
+              "typography_font_family": "Libre Franklin",
+              "typography_font_weight": "700",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14,
+               "sizes": []
+              },
+              "button_text_color": "#FFFFFF",
+              "background_color": "transparent",
+              "border_radius": {
+               "unit": "px",
+               "top": "4",
+               "right": "4",
+               "bottom": "4",
+               "left": "4",
+               "isLinked": true
+              },
+              "text_padding": {
+               "unit": "px",
+               "top": "14",
+               "right": "36",
+               "bottom": "14",
+               "left": "36",
+               "isLinked": false
+              },
+              "background_background": "classic",
+              "border_border": "solid",
+              "border_width": {
+               "unit": "px",
+               "top": "1",
+               "right": "1",
+               "bottom": "1",
+               "left": "1",
+               "isLinked": true
+              },
+              "border_color": "rgba(255,255,255,.6)"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

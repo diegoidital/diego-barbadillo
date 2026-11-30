@@ -1,0 +1,3636 @@
+{
+ "version": "0.4",
+ "title": "Colegios y grupos",
+ "type": "page",
+ "page_settings": {
+  "template": "elementor_header_footer"
+ },
+ "content": [
+  {
+   "id": "52e6b43",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "110",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "gradient",
+    "background_color": "#1E2E5C",
+    "background_color_b": "#2a4080",
+    "background_gradient_type": "linear",
+    "background_gradient_angle": {
+     "unit": "deg",
+     "size": 135,
+     "sizes": []
+    },
+    "overflow": "hidden",
+    "_title": "Hero"
+   },
+   "elements": [
+    {
+     "id": "f2a74de",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1180.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "269e0d3",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "Colegios y grupos",
+        "header_size": "h1",
+        "typography_font_family": "Alatsi",
+        "typography_font_weight": "400",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 64.0,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.05,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": -0.64,
+         "sizes": []
+        },
+        "title_color": "#ffffff",
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "24",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [],
+       "isInner": false
+      },
+      {
+       "id": "6513270",
+       "elType": "widget",
+       "widgetType": "text-editor",
+       "settings": {
+        "editor": "Viajes de estudios y programas educativos a medida para centros escolares, institutos, clubes deportivos y organizaciones. Deportes náuticos, inmersión en inglés, educación ambiental y mucho más, en nuestra residencia propia a orillas del Mediterráneo.",
+        "typography_font_family": "Libre Franklin",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 19.0,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        },
+        "text_color": "rgba(255,255,255,.92)"
+       },
+       "elements": [],
+       "isInner": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a6a3a45",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "90",
+     "right": "48",
+     "bottom": "60",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Ventajas"
+   },
+   "elements": [
+    {
+     "id": "0c5c7fd",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "128b2f3",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "fr",
+         "size": 4,
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "18",
+         "row": "18",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "d23f082",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "24",
+           "right": "24",
+           "bottom": "24",
+           "left": "24",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "892f902",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "#1E2E5C",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "1818e81",
+             "elType": "widget",
+             "widgetType": "html",
+             "settings": {
+              "html": "<svg fill=\"none\" height=\"20\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"20\"><path d=\"M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z\"></path></svg>",
+              "_title": "Icono"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "5d9dc9f",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>+25 años organizando viajes escolares</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.3,
+             "sizes": []
+            },
+            "text_color": "#0a0a0a"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "9531985",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "24",
+           "right": "24",
+           "bottom": "24",
+           "left": "24",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "0ed9047",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "rgba(255,255,255,.14)",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "e8e25d9",
+             "elType": "widget",
+             "widgetType": "html",
+             "settings": {
+              "html": "<svg fill=\"none\" height=\"20\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"20\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path><path d=\"M9 22V12h6v10\"></path></svg>",
+              "_title": "Icono"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "81e74ef",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Residencia propia en Águilas</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.3,
+             "sizes": []
+            },
+            "text_color": "#FFFFFF"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "36f675c",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "24",
+           "right": "24",
+           "bottom": "24",
+           "left": "24",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "099950d",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "#1E2E5C",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "1600a35",
+             "elType": "widget",
+             "widgetType": "html",
+             "settings": {
+              "html": "<svg fill=\"none\" height=\"20\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"20\"><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2\"></path></svg>",
+              "_title": "Icono"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "6f03675",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Monitores titulados 24 h</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.3,
+             "sizes": []
+            },
+            "text_color": "#0a0a0a"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "6b0d549",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "24",
+           "right": "24",
+           "bottom": "24",
+           "left": "24",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "11e20b8",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "#1E2E5C",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 44.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "3d9c172",
+             "elType": "widget",
+             "widgetType": "html",
+             "settings": {
+              "html": "<svg fill=\"none\" height=\"20\" stroke=\"#fff\" stroke-width=\"2\" viewbox=\"0 0 24 24\" width=\"20\"><rect height=\"18\" rx=\"2\" width=\"18\" x=\"3\" y=\"4\"></rect><path d=\"M16 2v4M8 2v4M3 10h18\"></path></svg>",
+              "_title": "Icono"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "1738f7d",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Programas 100% adaptables a cada centro</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 15.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.3,
+             "sizes": []
+            },
+            "text_color": "#0a0a0a"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8d116ec",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "48",
+     "bottom": "100",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Programas"
+   },
+   "elements": [
+    {
+     "id": "6cad4a2",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "0f21ddb",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "content_width": "boxed",
+        "boxed_width": {
+         "unit": "px",
+         "size": 720.0,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "40",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [
+        {
+         "id": "d3ac94a",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "Nuestros programas",
+          "header_size": "h2",
+          "typography_font_family": "Alatsi",
+          "typography_font_weight": "400",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 40.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.1,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.4,
+           "sizes": []
+          },
+          "title_color": "#0a0a0a",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "14",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "90c192c",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "Cuatro líneas de trabajo adaptables en duración (de 2 a 7 días), tipo de actividades y nivel del alumnado.",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 16.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "text_color": "#444"
+         },
+         "elements": [],
+         "isInner": false
+        }
+       ]
+      },
+      {
+       "id": "1fb17c2",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "fr",
+         "size": 2,
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "24",
+         "row": "24",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "f28c105",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "3926305",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · INMERSIÓN INGLÉS",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · INMERSIÓN INGLÉS",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "a170b33",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "28",
+             "right": "28",
+             "bottom": "28",
+             "left": "28",
+             "isLinked": true
+            },
+            "_flex_size": "grow"
+           },
+           "elements": [
+            {
+             "id": "a09f76b",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>2 – 7 DÍAS</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 12.0,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 1.44,
+               "sizes": []
+              },
+              "text_color": "#1E2E5C",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "953f48f",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Inmersión lingüística en inglés",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 24.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "10",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "f29d0da",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "La residencia se convierte en una \"residencia inglesa\": todas las actividades, menús y el dinero de bolsillo son en inglés. <em>\"This is not just an English course\"</em>.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.7,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "0fd630f",
+             "elType": "widget",
+             "widgetType": "button",
+             "settings": {
+              "text": "Ver programa",
+              "link": {
+               "url": "#",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "typography_typography": "custom",
+              "typography_font_family": "Libre Franklin",
+              "typography_font_weight": "700",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14,
+               "sizes": []
+              },
+              "button_text_color": "#FFFFFF",
+              "background_color": "#1E2E5C",
+              "border_radius": {
+               "unit": "px",
+               "top": "6",
+               "right": "6",
+               "bottom": "6",
+               "left": "6",
+               "isLinked": true
+              },
+              "text_padding": {
+               "unit": "px",
+               "top": "14",
+               "right": "28",
+               "bottom": "14",
+               "left": "28",
+               "isLinked": false
+              },
+              "_margin": {
+               "unit": "px",
+               "top": "16",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "93bd04c",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "95e60af",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · SEMANAS AZULES",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · SEMANAS AZULES",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "658cda1",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "28",
+             "right": "28",
+             "bottom": "28",
+             "left": "28",
+             "isLinked": true
+            },
+            "_flex_size": "grow"
+           },
+           "elements": [
+            {
+             "id": "0cb1e29",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>3 – 7 DÍAS</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 12.0,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 1.44,
+               "sizes": []
+              },
+              "text_color": "rgba(255,255,255,.75)",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "f9ebdac",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Semanas Azules",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 24.0,
+               "sizes": []
+              },
+              "title_color": "#FFFFFF",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "10",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "3898d19",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "La semana de los deportes náuticos: vela ligera, paddle surf y piragüismo, con juegos, excursiones y veladas. Combina medio día de náutica con medio día de otras actividades.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.7,
+               "sizes": []
+              },
+              "text_color": "rgba(255,255,255,.88)"
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "0becd7b",
+             "elType": "widget",
+             "widgetType": "button",
+             "settings": {
+              "text": "Ver programa",
+              "link": {
+               "url": "#",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "typography_typography": "custom",
+              "typography_font_family": "Libre Franklin",
+              "typography_font_weight": "700",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14,
+               "sizes": []
+              },
+              "button_text_color": "#1E2E5C",
+              "background_color": "#FFFFFF",
+              "border_radius": {
+               "unit": "px",
+               "top": "6",
+               "right": "6",
+               "bottom": "6",
+               "left": "6",
+               "isLinked": true
+              },
+              "text_padding": {
+               "unit": "px",
+               "top": "14",
+               "right": "28",
+               "bottom": "14",
+               "left": "28",
+               "isLinked": false
+              },
+              "_margin": {
+               "unit": "px",
+               "top": "16",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "8e81973",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "dbc496c",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · MULTIACTIVIDAD",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · MULTIACTIVIDAD",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "2217bea",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "28",
+             "right": "28",
+             "bottom": "28",
+             "left": "28",
+             "isLinked": true
+            },
+            "_flex_size": "grow"
+           },
+           "elements": [
+            {
+             "id": "4a23d59",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>2 – 7 DÍAS</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 12.0,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 1.44,
+               "sizes": []
+              },
+              "text_color": "#1E2E5C",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "6b4cb24",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Programas multiactividad",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 24.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "10",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "24ede6a",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Educación ambiental, itinerarios, talleres y excursiones al Mediterráneo y su entorno natural. Pensado para los meses de otoño e invierno.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.7,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "8a6a63e",
+             "elType": "widget",
+             "widgetType": "button",
+             "settings": {
+              "text": "Ver programa",
+              "link": {
+               "url": "#",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "typography_typography": "custom",
+              "typography_font_family": "Libre Franklin",
+              "typography_font_weight": "700",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14,
+               "sizes": []
+              },
+              "button_text_color": "#FFFFFF",
+              "background_color": "#1E2E5C",
+              "border_radius": {
+               "unit": "px",
+               "top": "6",
+               "right": "6",
+               "bottom": "6",
+               "left": "6",
+               "isLinked": true
+              },
+              "text_padding": {
+               "unit": "px",
+               "top": "14",
+               "right": "28",
+               "bottom": "14",
+               "left": "28",
+               "isLinked": false
+              },
+              "_margin": {
+               "unit": "px",
+               "top": "16",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "1e27a1c",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          },
+          "overflow": "hidden"
+         },
+         "elements": [
+          {
+           "id": "9227665",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "",
+             "id": "",
+             "alt": "IMAGEN · DÍAS AZULES",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 300,
+             "sizes": []
+            },
+            "object-fit": "cover",
+            "_title": "IMAGEN · DÍAS AZULES",
+            "image_border_radius": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "4ef8aa3",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "28",
+             "right": "28",
+             "bottom": "28",
+             "left": "28",
+             "isLinked": true
+            },
+            "_flex_size": "grow"
+           },
+           "elements": [
+            {
+             "id": "8f6d055",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>1 – 3 DÍAS</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 12.0,
+               "sizes": []
+              },
+              "typography_letter_spacing": {
+               "unit": "px",
+               "size": 1.44,
+               "sizes": []
+              },
+              "text_color": "#1E2E5C",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "8",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "d0eda82",
+             "elType": "widget",
+             "widgetType": "heading",
+             "settings": {
+              "title": "Días Azules",
+              "header_size": "h3",
+              "typography_font_family": "Alatsi",
+              "typography_font_weight": "400",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 24.0,
+               "sizes": []
+              },
+              "title_color": "#0a0a0a",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "10",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "ae97ba9",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "Estancias cortas con deportes náuticos, excursiones, rutas medioambientales, visitas culturales, yincanas y veladas.",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14.0,
+               "sizes": []
+              },
+              "typography_line_height": {
+               "unit": "em",
+               "size": 1.7,
+               "sizes": []
+              },
+              "text_color": "#555"
+             },
+             "elements": [],
+             "isInner": false
+            },
+            {
+             "id": "2e44158",
+             "elType": "widget",
+             "widgetType": "button",
+             "settings": {
+              "text": "Ver programa",
+              "link": {
+               "url": "#",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "typography_typography": "custom",
+              "typography_font_family": "Libre Franklin",
+              "typography_font_weight": "700",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14,
+               "sizes": []
+              },
+              "button_text_color": "#FFFFFF",
+              "background_color": "#1E2E5C",
+              "border_radius": {
+               "unit": "px",
+               "top": "6",
+               "right": "6",
+               "bottom": "6",
+               "left": "6",
+               "isLinked": true
+              },
+              "text_padding": {
+               "unit": "px",
+               "top": "14",
+               "right": "28",
+               "bottom": "14",
+               "left": "28",
+               "isLinked": false
+              },
+              "_margin": {
+               "unit": "px",
+               "top": "16",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": false
+              }
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1a61dbe",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "90",
+     "right": "48",
+     "bottom": "90",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#1E2E5C",
+    "_title": "Residencias"
+   },
+   "elements": [
+    {
+     "id": "94e3bf9",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "923a736",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "content_width": "boxed",
+        "boxed_width": {
+         "unit": "px",
+         "size": 720.0,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "40",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [
+        {
+         "id": "a38fd54",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "Nuestra residencia",
+          "header_size": "h2",
+          "typography_font_family": "Alatsi",
+          "typography_font_weight": "400",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 40.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.1,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.4,
+           "sizes": []
+          },
+          "title_color": "#FFFFFF",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "14",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "301850c",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "Alojamos a los grupos en nuestra residencia Bea Beach de Águilas, con baño interior en habitación, wifi, aire acondicionado y calefacción.",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 16.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "text_color": "rgba(255,255,255,.85)"
+         },
+         "elements": [],
+         "isInner": false
+        }
+       ]
+      },
+      {
+       "id": "5f55720",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "20",
+         "row": "20",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "boxed",
+        "boxed_width": {
+         "unit": "px",
+         "size": 720.0,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "18f135d",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "30",
+           "right": "30",
+           "bottom": "30",
+           "left": "30",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_radius": {
+           "unit": "px",
+           "top": "14",
+           "right": "14",
+           "bottom": "14",
+           "left": "14",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "8c38fb2",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>ÁGUILAS</p>",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 12.0,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": 1.68,
+             "sizes": []
+            },
+            "text_color": "#1E2E5C",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "8",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "b64ce42",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Residencia Juvenil Bea Beach",
+            "header_size": "h3",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 24.0,
+             "sizes": []
+            },
+            "title_color": "#0a0a0a",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "12",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "1012f03",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "column",
+            "flex_gap": {
+             "column": "28",
+             "row": "28",
+             "isLinked": true,
+             "unit": "px",
+             "size": 28.0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            }
+           },
+           "elements": [
+            {
+             "id": "907a70c",
+             "elType": "container",
+             "isInner": true,
+             "settings": {
+              "flex_direction": "column",
+              "flex_gap": {
+               "column": "0",
+               "row": "0",
+               "isLinked": true,
+               "unit": "px",
+               "size": 0
+              },
+              "content_width": "full",
+              "padding": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": true
+              }
+             },
+             "elements": [
+              {
+               "id": "0f4205b",
+               "elType": "widget",
+               "widgetType": "text-editor",
+               "settings": {
+                "editor": "<p>65</p>",
+                "typography_font_family": "Libre Franklin",
+                "typography_typography": "custom",
+                "typography_font_size": {
+                 "unit": "px",
+                 "size": 30.0,
+                 "sizes": []
+                },
+                "typography_line_height": {
+                 "unit": "em",
+                 "size": 1.0,
+                 "sizes": []
+                },
+                "text_color": "#1E2E5C"
+               },
+               "elements": [],
+               "isInner": false
+              },
+              {
+               "id": "9e7769b",
+               "elType": "widget",
+               "widgetType": "text-editor",
+               "settings": {
+                "editor": "<p>plazas</p>",
+                "typography_font_family": "Libre Franklin",
+                "typography_typography": "custom",
+                "typography_font_size": {
+                 "unit": "px",
+                 "size": 13.0,
+                 "sizes": []
+                },
+                "text_color": "#666",
+                "_margin": {
+                 "unit": "px",
+                 "top": "4",
+                 "right": "0",
+                 "bottom": "0",
+                 "left": "0",
+                 "isLinked": false
+                }
+               },
+               "elements": [],
+               "isInner": false
+              }
+             ]
+            },
+            {
+             "id": "34b9b5d",
+             "elType": "container",
+             "isInner": true,
+             "settings": {
+              "flex_direction": "column",
+              "flex_gap": {
+               "column": "0",
+               "row": "0",
+               "isLinked": true,
+               "unit": "px",
+               "size": 0
+              },
+              "content_width": "full",
+              "padding": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": true
+              }
+             },
+             "elements": [
+              {
+               "id": "7f15052",
+               "elType": "widget",
+               "widgetType": "text-editor",
+               "settings": {
+                "editor": "<p>4–6</p>",
+                "typography_font_family": "Libre Franklin",
+                "typography_typography": "custom",
+                "typography_font_size": {
+                 "unit": "px",
+                 "size": 30.0,
+                 "sizes": []
+                },
+                "typography_line_height": {
+                 "unit": "em",
+                 "size": 1.0,
+                 "sizes": []
+                },
+                "text_color": "#1E2E5C"
+               },
+               "elements": [],
+               "isInner": false
+              },
+              {
+               "id": "ae2eb15",
+               "elType": "widget",
+               "widgetType": "text-editor",
+               "settings": {
+                "editor": "<p>personas/hab.</p>",
+                "typography_font_family": "Libre Franklin",
+                "typography_typography": "custom",
+                "typography_font_size": {
+                 "unit": "px",
+                 "size": 13.0,
+                 "sizes": []
+                },
+                "text_color": "#666",
+                "_margin": {
+                 "unit": "px",
+                 "top": "4",
+                 "right": "0",
+                 "bottom": "0",
+                 "left": "0",
+                 "isLinked": false
+                }
+               },
+               "elements": [],
+               "isInner": false
+              }
+             ]
+            },
+            {
+             "id": "881ed16",
+             "elType": "container",
+             "isInner": true,
+             "settings": {
+              "flex_direction": "column",
+              "flex_gap": {
+               "column": "0",
+               "row": "0",
+               "isLinked": true,
+               "unit": "px",
+               "size": 0
+              },
+              "content_width": "full",
+              "padding": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": true
+              }
+             },
+             "elements": [
+              {
+               "id": "6d76b07",
+               "elType": "widget",
+               "widgetType": "text-editor",
+               "settings": {
+                "editor": "<p>3</p>",
+                "typography_font_family": "Libre Franklin",
+                "typography_typography": "custom",
+                "typography_font_size": {
+                 "unit": "px",
+                 "size": 30.0,
+                 "sizes": []
+                },
+                "typography_line_height": {
+                 "unit": "em",
+                 "size": 1.0,
+                 "sizes": []
+                },
+                "text_color": "#1E2E5C"
+               },
+               "elements": [],
+               "isInner": false
+              },
+              {
+               "id": "c6f8771",
+               "elType": "widget",
+               "widgetType": "text-editor",
+               "settings": {
+                "editor": "<p>plantas con ascensor</p>",
+                "typography_font_family": "Libre Franklin",
+                "typography_typography": "custom",
+                "typography_font_size": {
+                 "unit": "px",
+                 "size": 13.0,
+                 "sizes": []
+                },
+                "text_color": "#666",
+                "_margin": {
+                 "unit": "px",
+                 "top": "4",
+                 "right": "0",
+                 "bottom": "0",
+                 "left": "0",
+                 "isLinked": false
+                }
+               },
+               "elements": [],
+               "isInner": false
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "506bf2e",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Junto al Mediterráneo, con puerto deportivo y escuela de vela propios. Toda la actividad se desarrolla en el mismo entorno, sin desplazamientos.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 14.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.6,
+             "sizes": []
+            },
+            "text_color": "#555"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7731af1",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "100",
+     "right": "48",
+     "bottom": "100",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Cómo Solicitar Presupuesto"
+   },
+   "elements": [
+    {
+     "id": "95e761d",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "ec66a78",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "content_width": "boxed",
+        "boxed_width": {
+         "unit": "px",
+         "size": 720.0,
+         "sizes": []
+        },
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "_margin": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "40",
+         "left": "0",
+         "isLinked": false
+        }
+       },
+       "elements": [
+        {
+         "id": "7403e43",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "Cómo solicitar presupuesto",
+          "header_size": "h2",
+          "typography_font_family": "Alatsi",
+          "typography_font_weight": "400",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 36.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.1,
+           "sizes": []
+          },
+          "typography_letter_spacing": {
+           "unit": "px",
+           "size": -0.36,
+           "sizes": []
+          },
+          "title_color": "#0a0a0a",
+          "_margin": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "14",
+           "left": "0",
+           "isLinked": false
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "5c90a95",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "Cada propuesta se hace a medida: te enviamos un presupuesto con los días, programa y actividades que elijáis.",
+          "typography_font_family": "Libre Franklin",
+          "typography_typography": "custom",
+          "typography_font_size": {
+           "unit": "px",
+           "size": 16.0,
+           "sizes": []
+          },
+          "typography_line_height": {
+           "unit": "em",
+           "size": 1.7,
+           "sizes": []
+          },
+          "text_color": "#444"
+         },
+         "elements": [],
+         "isInner": false
+        }
+       ]
+      },
+      {
+       "id": "4cbd87a",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "fr",
+         "size": 3,
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "20",
+         "row": "20",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
+       },
+       "elements": [
+        {
+         "id": "3f98e27",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "28",
+           "right": "28",
+           "bottom": "28",
+           "left": "28",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "cb5c742",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "#1E2E5C",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 40.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 40.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "2e05319",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>1</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 17.0,
+               "sizes": []
+              },
+              "text_color": "#FFFFFF",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "14",
+               "left": "0",
+               "isLinked": false
+              },
+              "align": "center"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "b2f14c9",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Escríbenos",
+            "header_size": "h3",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18.0,
+             "sizes": []
+            },
+            "title_color": "#0a0a0a",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "8",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "c7a2ea2",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "A informacion@arbolar.com indicando una persona de contacto y datos del grupo.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 14.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.6,
+             "sizes": []
+            },
+            "text_color": "#555"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "3e7d1bf",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "28",
+           "right": "28",
+           "bottom": "28",
+           "left": "28",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "14f4733",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "#FFFFFF",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 40.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 40.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "930d6ea",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>2</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 17.0,
+               "sizes": []
+              },
+              "text_color": "#1E2E5C",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "14",
+               "left": "0",
+               "isLinked": false
+              },
+              "align": "center"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "4cdd205",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Elegimos programa",
+            "header_size": "h3",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18.0,
+             "sizes": []
+            },
+            "title_color": "#FFFFFF",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "8",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "8673472",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Charlamos sobre vuestros objetivos, edad del alumnado, días y actividades preferidas.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 14.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.6,
+             "sizes": []
+            },
+            "text_color": "rgba(255,255,255,.85)"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        },
+        {
+         "id": "7ebff20",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "28",
+           "right": "28",
+           "bottom": "28",
+           "left": "28",
+           "isLinked": true
+          },
+          "background_background": "classic",
+          "background_color": "#FFFFFF",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_color": "#1E2E5C",
+          "border_radius": {
+           "unit": "px",
+           "top": "12",
+           "right": "12",
+           "bottom": "12",
+           "left": "12",
+           "isLinked": true
+          }
+         },
+         "elements": [
+          {
+           "id": "e00902c",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "row",
+            "flex_direction_mobile": "row",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "flex_justify_content": "center",
+            "flex_align_items": "center",
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "background_background": "classic",
+            "background_color": "#1E2E5C",
+            "border_radius": {
+             "unit": "%",
+             "top": "50",
+             "right": "50",
+             "bottom": "50",
+             "left": "50",
+             "isLinked": true
+            },
+            "width": {
+             "unit": "px",
+             "size": 40.0,
+             "sizes": []
+            },
+            "min_height": {
+             "unit": "px",
+             "size": 40.0,
+             "sizes": []
+            },
+            "_flex_size": "none",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "14",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "57ee05c",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "settings": {
+              "editor": "<p>3</p>",
+              "typography_font_family": "Libre Franklin",
+              "typography_typography": "custom",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 17.0,
+               "sizes": []
+              },
+              "text_color": "#FFFFFF",
+              "_margin": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "14",
+               "left": "0",
+               "isLinked": false
+              },
+              "align": "center"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          },
+          {
+           "id": "babced2",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Recibes propuesta",
+            "header_size": "h3",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 18.0,
+             "sizes": []
+            },
+            "title_color": "#0a0a0a",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "8",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "72e6cc3",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Enviamos el presupuesto detallado con el programa día a día y todo lo que incluye.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 14.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.6,
+             "sizes": []
+            },
+            "text_color": "#555"
+           },
+           "elements": [],
+           "isInner": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "49b64a0",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "flex_direction": "column",
+    "flex_gap": {
+     "column": "0",
+     "row": "0",
+     "isLinked": true,
+     "unit": "px",
+     "size": 0
+    },
+    "content_width": "full",
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "48",
+     "bottom": "100",
+     "left": "48",
+     "isLinked": false
+    },
+    "padding_mobile": {
+     "unit": "px",
+     "top": "60",
+     "right": "20",
+     "bottom": "60",
+     "left": "20",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#FFFFFF",
+    "_title": "Banner"
+   },
+   "elements": [
+    {
+     "id": "9be4bcf",
+     "elType": "container",
+     "isInner": true,
+     "settings": {
+      "flex_direction": "column",
+      "flex_gap": {
+       "column": "0",
+       "row": "0",
+       "isLinked": true,
+       "unit": "px",
+       "size": 0
+      },
+      "content_width": "boxed",
+      "boxed_width": {
+       "unit": "px",
+       "size": 1280.0,
+       "sizes": []
+      },
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      }
+     },
+     "elements": [
+      {
+       "id": "faecbd3",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "container_type": "grid",
+        "grid_columns_grid": {
+         "unit": "custom",
+         "size": "1fr 2fr",
+         "sizes": []
+        },
+        "grid_columns_grid_mobile": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_rows_grid": {
+         "unit": "fr",
+         "size": 1,
+         "sizes": []
+        },
+        "grid_auto_flow": "row",
+        "grid_gaps": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px"
+        },
+        "content_width": "full",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "background_background": "classic",
+        "background_color": "#0a0a0a",
+        "border_radius": {
+         "unit": "px",
+         "top": "6",
+         "right": "6",
+         "bottom": "6",
+         "left": "6",
+         "isLinked": true
+        },
+        "overflow": "hidden",
+        "min_height": {
+         "unit": "px",
+         "size": 280.0,
+         "sizes": []
+        }
+       },
+       "elements": [
+        {
+         "id": "12bd4ac",
+         "elType": "widget",
+         "widgetType": "image",
+         "settings": {
+          "image": {
+           "url": "",
+           "id": "",
+           "alt": "IMAGEN · GRUPOS",
+           "source": "library"
+          },
+          "image_size": "full",
+          "width": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "height": {
+           "unit": "px",
+           "size": 300,
+           "sizes": []
+          },
+          "object-fit": "cover",
+          "_title": "IMAGEN · GRUPOS",
+          "image_border_radius": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          }
+         },
+         "elements": [],
+         "isInner": false
+        },
+        {
+         "id": "1e398f1",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_direction": "column",
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_justify_content": "center",
+          "content_width": "full",
+          "padding": {
+           "unit": "px",
+           "top": "50",
+           "right": "60",
+           "bottom": "50",
+           "left": "60",
+           "isLinked": false
+          }
+         },
+         "elements": [
+          {
+           "id": "830e07b",
+           "elType": "widget",
+           "widgetType": "html",
+           "settings": {
+            "html": "<svg fill=\"none\" height=\"22\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"2.4\" style=\"margin-bottom:10px\" viewbox=\"0 0 42 22\" width=\"42\"><path d=\"M6 20 L10 4\"></path><path d=\"M16 20 L20 2\"></path><path d=\"M28 20 L34 6\"></path></svg>",
+            "_title": "Icono"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "6b0a18e",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Organiza el viaje de estudios de tu centro",
+            "header_size": "h2",
+            "typography_font_family": "Alatsi",
+            "typography_font_weight": "400",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 36.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.1,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": -0.36,
+             "sizes": []
+            },
+            "title_color": "#FFFFFF",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "16",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "2a3af4d",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "Nuestro equipo te ayudará a diseñar el programa que mejor se adapte a vuestros objetivos, edad y presupuesto.",
+            "typography_font_family": "Libre Franklin",
+            "typography_typography": "custom",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 16.0,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.7,
+             "sizes": []
+            },
+            "text_color": "rgba(255,255,255,.85)"
+           },
+           "elements": [],
+           "isInner": false
+          },
+          {
+           "id": "c1d3fcf",
+           "elType": "container",
+           "isInner": true,
+           "settings": {
+            "flex_direction": "column",
+            "flex_gap": {
+             "column": "0",
+             "row": "0",
+             "isLinked": true,
+             "unit": "px",
+             "size": 0
+            },
+            "content_width": "full",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "_margin": {
+             "unit": "px",
+             "top": "28",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": [
+            {
+             "id": "5790f82",
+             "elType": "widget",
+             "widgetType": "button",
+             "settings": {
+              "text": "Solicitar presupuesto",
+              "link": {
+               "url": "#",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "typography_typography": "custom",
+              "typography_font_family": "Libre Franklin",
+              "typography_font_weight": "700",
+              "typography_font_size": {
+               "unit": "px",
+               "size": 14,
+               "sizes": []
+              },
+              "button_text_color": "#FFFFFF",
+              "background_color": "transparent",
+              "border_radius": {
+               "unit": "px",
+               "top": "4",
+               "right": "4",
+               "bottom": "4",
+               "left": "4",
+               "isLinked": true
+              },
+              "text_padding": {
+               "unit": "px",
+               "top": "14",
+               "right": "36",
+               "bottom": "14",
+               "left": "36",
+               "isLinked": false
+              },
+              "background_background": "classic",
+              "border_border": "solid",
+              "border_width": {
+               "unit": "px",
+               "top": "1",
+               "right": "1",
+               "bottom": "1",
+               "left": "1",
+               "isLinked": true
+              },
+              "border_color": "rgba(255,255,255,.6)"
+             },
+             "elements": [],
+             "isInner": false
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
