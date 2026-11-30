@@ -25,6 +25,9 @@ final class Idital_Pagos_Presupuestos {
 	/** Número del presupuesto recién creado que se muestra en la página (una vez). */
 	private static string $numero = '';
 
+	/** Destinatarios que reciben siempre el aviso de cada nueva solicitud de presupuesto. */
+	const COPIA_AVISO = array( 'diego.barbadillo@idital.com' );
+
 	public static function init(): void {
 		// Prioridad 1: YITH procesa el formulario en "init" (prioridad 10) y el estado tiene que
 		// estar registrado antes; si no, WooCommerce lo guarda sin el prefijo "wc-" y no se lista.
@@ -183,7 +186,7 @@ final class Idital_Pagos_Presupuestos {
 	/**
 	 * Aviso al administrador de la nueva solicitud, con enlace directo al pedido.
 	 * Destinatario: el de "Nuevo pedido" en WooCommerce > Ajustes > Correos electrónicos
-	 * (si está vacío, el email del administrador de WordPress).
+	 * (si está vacío, el email del administrador de WordPress), más los de COPIA_AVISO.
 	 */
 	private static function email_admin( WC_Order $pedido ): void {
 		$ajustes      = (array) get_option( 'woocommerce_new_order_settings', array() );
@@ -191,7 +194,9 @@ final class Idital_Pagos_Presupuestos {
 		if ( '' === $destinatario ) {
 			$destinatario = (string) get_option( 'admin_email' );
 		}
-		$destinatario = (string) apply_filters( 'idital_pagos_email_admin_presupuesto', $destinatario, $pedido );
+		$lista        = array_merge( array_map( 'trim', explode( ',', $destinatario ) ), self::COPIA_AVISO );
+		$lista        = array_values( array_unique( array_filter( array_map( 'strtolower', $lista ), 'is_email' ) ) );
+		$destinatario = implode( ', ', (array) apply_filters( 'idital_pagos_email_admin_presupuesto', $lista, $pedido ) );
 		if ( '' === $destinatario ) {
 			return;
 		}
