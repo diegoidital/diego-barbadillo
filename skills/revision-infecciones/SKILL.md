@@ -1,9 +1,9 @@
 ---
-name: triage-imunify360
+name: revision-infecciones
 description: Investiga y clasifica alertas de Imunify360 (correos "Imunify360 Security Events Digest", "Malicious files detected", detecciones SMW-*, ficheros limpiados o en cuarentena) en servidores Plesk con sitios WordPress y PHP, y decide con pruebas si cada detección es una infección real, un falso positivo (por ejemplo, un ataque que solo quedó anotado en un log) o una herramienta interna. Úsala siempre que el usuario pegue un aviso de Imunify360, mencione ficheros maliciosos detectados en un dominio del servidor, pregunte si una web está infectada tras una alerta, o quiera revisar mu-plugins, backdoors, webshells o logs marcados como maliciosos, aunque no nombre Imunify. No la uses para redactar el informe al cliente de un incidente ya resuelto (para eso está informe-incidente-seguridad).
 ---
 
-# Triage de alertas de Imunify360 (Plesk + WordPress)
+# Revisión de infecciones (alertas de Imunify360) (Plesk + WordPress)
 
 El objetivo es llegar, para cada fichero detectado, a un veredicto **respaldado por pruebas**: infección real, falso positivo, herramienta interna o pendiente. Imunify detecta firmas, no intrusiones; una detección no demuestra una infección y que Imunify haya "limpiado" un fichero no demuestra que el sitio esté limpio.
 
