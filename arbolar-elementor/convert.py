@@ -242,7 +242,14 @@ def convert(tag, top=False):
     # contenedor
     el = {"id": eid(), "elType": "container", "isInner": not top, "settings": container_settings(tag, top), "elements": []}
     if ("circle" in cls or "check-dot" in cls) and is_inline_only(tag) and tag.get_text(strip=True):
-        w = text(tag); w["settings"]["align"] = "center"; el["elements"] = [w]
+        s2 = full_style(tag)
+        w = widget("heading", {"title": tag.get_text(strip=True), "header_size": "div", "align": "center",
+            "title_color": color(s2.get("color")) or "#FFFFFF", "typography_typography": "custom",
+            "typography_font_family": "Libre Franklin", "typography_font_weight": "600",
+            "typography_font_size": {"unit": "px", "size": px(s2.get("font-size")) or 17, "sizes": []},
+            "typography_line_height": {"unit": "em", "size": 1, "sizes": []}})
+        el["settings"].update({"flex_direction": "column", "flex_justify_content": "center", "flex_align_items": "center"})
+        el["elements"] = [w]
     else:
         el["elements"] = convert_children(tag)
     # aplanar envoltorios triviales
