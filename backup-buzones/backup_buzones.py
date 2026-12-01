@@ -250,14 +250,26 @@ def main():
         args.port = 143 if args.starttls else 993
 
     accounts = []
-    with open(args.cuentas, newline='', encoding='utf-8-sig') as f:
-        for row in csv.reader(f):
-            if not row or row[0].strip().startswith('#'):
-                continue
-            if len(row) < 2:
-                print('Linea ignorada (falta contraseña): %r' % row[0])
-                continue
-            accounts.append((row[0].strip(), ','.join(row[1:])))
+    with open(args.cuentas, 'rb') as f:
+        raw = f.read()
+    for enc in ('utf-8-sig', 'utf-16', 'cp1252'):
+        try:
+            text = raw.decode(enc)
+            if '\x00' not in text:
+                break
+        except UnicodeError:
+            continue
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        # Separador: coma, punto y coma, tabulador o espacios (el primero que aparezca).
+        m = re.match(r'^(\S+?@[^\s,;]+)\s*[,;\t ]\s*(.+)$', line)
+        if not m:
+            print('Linea ignorada (falta contraseña o separador): %r' % line)
+            continue
+        accounts.append((m.group(1), m.group(2).strip()))
+    print('Cuentas leidas: %d' % len(accounts))
 
     os.makedirs(args.destino, exist_ok=True)
     summary = [backup_account(args, u, pw) for u, pw in accounts]
