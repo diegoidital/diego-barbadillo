@@ -47,7 +47,8 @@ Veredicto **falso positivo** solo si: el fichero que intentaba crear el exploit 
 1. **¿Cómo llegó?** Mira las subidas por FTP del usuario del sitio (`/var/log/plesk/xferlog*`: campo 12 `i`=subida, `o`=descarga, `d`=borrado; campo 14 = usuario; campo 7 = IP) y los accesos SSH (`/var/log/secure*`). Si el fichero aparece subido por FTP, la vía de entrada son credenciales o una herramienta, no una vulnerabilidad web.
 2. **¿Qué es?** Imunify guarda los originales limpiados en `/var/imunify360/cleanup_storage/` (nombre = hash). Localízalo por tamaño (`find /var/imunify360 -type f -size <bytes>c`) y muestra solo la cabecera y un resumen con `cat -v` / `grep -ao`; no lo ejecutes ni lo copies a la web.
 3. **Audita el sitio** con `scripts/check-site.sh` (WordPress): mu-plugins, PHP fuera de lugar, código ofuscado, cambios en 30 días, integridad del núcleo y plugins, administradores (incluidos ocultos), plugins desactualizados, subidas FTP y POST a PHP no estándar.
-4. **¿Afecta a más sitios?** Revisa los `mu-plugins` de todo el servidor con globs (rápido), nunca con un `find` sobre todo `/var/www/vhosts` (tarda muchísimo):
+4. **Mira también fuera de la raíz web.** Los atacantes con un gestor de archivos dejan carpetas en la propia suscripción (`/var/www/vhosts/<sub>/<carpeta>/`, junto a `httpdocs`), que sobreviven aunque se rehaga la web. Si el dominio ya no resuelve (`host <dominio>` → NXDOMAIN) y `httpdocs` está vacío, la suscripción está abandonada: retira los restos y propón eliminarla.
+5. **¿Afecta a más sitios?** Revisa los `mu-plugins` de todo el servidor con globs (rápido), nunca con un `find` sobre todo `/var/www/vhosts` (tarda muchísimo):
    ```bash
    ls -la --time-style=long-iso /var/www/vhosts/*/httpdocs/wp-content/mu-plugins /var/www/vhosts/*/*/wp-content/mu-plugins /var/www/vhosts/*/domains/*/public_html/wp-content/mu-plugins 2>/dev/null | grep -E '^/|\.php$'
    ```

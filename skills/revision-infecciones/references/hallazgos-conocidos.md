@@ -36,6 +36,8 @@ Lista viva de patrones ya verificados en el servidor. Añade cada caso cerrado c
 
 | fotarke.es | 24/07 – 03/09/2026 (detectado el 15/11) | Login al primer intento con la contraseña válida de un administrador (178.157.57.25), tras enumerar usuarios por `/wp-json/wp/v2/users` y fuerza bruta por XML-RPC (34.86.30.29) | Plugin falso "Yoast SEO PLUS" (`plugins/yoast-seo-plus-3cdc7b49/`, "Team Yoast", v24.7.1), firma `php.bkdr.wshll`. Parámetros `t`, `p`, `login`, `pass`, `delete_user`, `reassign`, `php`, `info`, `selfdel`, `shell_exec`. Usado ~250 veces; creó y borró los usuarios 4 y 5 (`Auto_increment` 6 con 3 usuarios) | Subida vía `update.php?action=upload-plugin`. IPs del backdoor: 174.137.52.43, 104.193.9.189, 23.106.141.219, 104.225.153.164, 212.50.249.216, 43.130.237.33, 107.173.46.34. Núcleo, plugins y BD limpios. Se cerró XML-RPC (mu-plugin `idital-hardening.php` + `<Files xmlrpc.php>` en `.htaccess`) y el listado de usuarios |
 
+| xenodochia.page | 09/12/2024 – 23/12/2024 (detectado el 01/12/2026) | Webshell `wp-cookie.php` en la raíz (gestor de archivos remoto con `?path=`), ya activo el 09/12/2024; login en WordPress el 16/12 desde 161.82.239.98 | Página de spam de casino `me777/index.php` (462 KB, firma `js.bkdr.spam`) creada el 17/12/2024 **fuera de la raíz web**, en la carpeta de la suscripción; publicada el 23/12 como `/me777/me777.php`. Otro webshell vaciado: `wp-content/login.php` | IPs: 156.59.208.16, 156.59.208.19, 182.253.228.66, 89.187.163.183, 119.59.127.124. El WordPress se borró el 23/12/2024; dominio sin DNS (NXDOMAIN). `me777/` a cuarentena. Suscripción abandonada: valorar eliminarla |
+
 ## Falsos positivos y restos verificados (noviembre 2026)
 
 | Sitio | Fichero | Firma | Qué era |
