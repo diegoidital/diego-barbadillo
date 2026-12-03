@@ -12,8 +12,9 @@ Este es el espacio común del equipo para guardar y compartir **plugins, skills 
 |---|---|
 | [`idital-seo`](https://github.com/Idital/idital-seo) | Plugin SEO: auditorías, keywords, contenidos, informes y plan de acción |
 | [`idital-mantenimiento`](https://github.com/Idital/idital-mantenimiento) | Plugin de mantenimiento WordPress: informes y registro en Notion |
+| [`claude-plugins`](https://github.com/Idital/claude-plugins) | Catálogo que reúne todos los plugins para instalarlos desde un solo sitio |
 
-Cada repo tiene su propio README con instrucciones de instalación y uso.
+Cada repo tiene su propio README. Al crear un plugin nuevo, añádelo también al catálogo `claude-plugins`.
 
 ---
 
@@ -22,21 +23,16 @@ Cada repo tiene su propio README con instrucciones de instalación y uso.
 **1. Conecta tu GitHub a Claude (una sola vez)**
 Entra en https://claude.ai/connect-github con tu cuenta de GitHub. Si GitHub te muestra la organización **Idital**, pulsa **Grant**.
 
-**2. Instala el plugin en Claude Code**
+**2. Instala los plugins en Claude Code**
 
-SEO:
+Todos los plugins están en un único catálogo, [`claude-plugins`](https://github.com/Idital/claude-plugins):
 ```
-/plugin marketplace add Idital/idital-seo
-/plugin install idital-seo@idital-seo
-```
-
-Mantenimiento:
-```
-/plugin marketplace add Idital/idital-mantenimiento
-/plugin install idital-mantenimiento@idital-mantenimiento
+/plugin marketplace add Idital/claude-plugins
+/plugin install idital-seo@idital
+/plugin install idital-mantenimiento@idital
 ```
 
-Para recibir las últimas versiones: `/plugin marketplace update idital-seo` (o `idital-mantenimiento`).
+Para recibir las últimas versiones de todos: `/plugin marketplace update idital`.
 
 **3. Trabajar en los repos desde Claude Code en la web**
 Al abrir una sesión en https://claude.ai/code, elige el repo de Idital en el selector.
