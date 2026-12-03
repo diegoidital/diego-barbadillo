@@ -6,25 +6,62 @@ Este es el espacio común del equipo para guardar y compartir **plugins, skills 
 
 ---
 
+## 📚 Repositorios principales
+
+| Repo | Qué contiene |
+|---|---|
+| [`idital-seo`](https://github.com/Idital/idital-seo) | Plugin SEO: auditorías, keywords, contenidos, informes y plan de acción |
+| [`idital-mantenimiento`](https://github.com/Idital/idital-mantenimiento) | Plugin de mantenimiento WordPress: informes y registro en Notion |
+
+Cada repo tiene su propio README con instrucciones de instalación y uso.
+
+---
+
+## 🤖 Usar los plugins con Claude
+
+**1. Conecta tu GitHub a Claude (una sola vez)**
+Entra en https://claude.ai/connect-github con tu cuenta de GitHub. Si GitHub te muestra la organización **Idital**, pulsa **Grant**.
+
+**2. Instala el plugin en Claude Code**
+
+SEO:
+```
+/plugin marketplace add Idital/idital-seo
+/plugin install idital-seo@idital-seo
+```
+
+Mantenimiento:
+```
+/plugin marketplace add Idital/idital-mantenimiento
+/plugin install idital-mantenimiento@idital-mantenimiento
+```
+
+Para recibir las últimas versiones: `/plugin marketplace update idital-seo` (o `idital-mantenimiento`).
+
+**3. Trabajar en los repos desde Claude Code en la web**
+Al abrir una sesión en https://claude.ai/code, elige el repo de Idital en el selector.
+
+---
+
 ## 📦 Qué se guarda aquí
 
 | Tipo | Ejemplos |
 |---|---|
-| **Plugins** | Plugins de WordPress, extensiones, utilidades |
+| **Plugins** | Plugins de Claude, plugins de WordPress, utilidades |
 | **Skills** | Skills de Claude y otras herramientas de IA |
 | **Plantillas** | Informes de mantenimiento, informes de seguridad, documentos tipo |
 
-❌ **No se guarda aquí:** proyectos personales, webs completas de clientes, copias de seguridad ni contraseñas.
+❌ **No se guarda aquí:** proyectos personales, webs completas de clientes, informes de clientes (van a Drive), copias de seguridad ni contraseñas.
 
 ---
 
 ## 🏷️ Cómo nombrar los repositorios
 
-Usa siempre un prefijo, en minúsculas y con guiones:
+Usa minúsculas y guiones, con un prefijo que indique el tipo:
 
-- `plugin-…` → `plugin-formulario-contacto`
-- `skill-…` → `skill-informe-mantenimiento`
-- `plantilla-…` → `plantilla-informe-seguridad`
+- `idital-…` → plugins de Claude (`idital-seo`, `idital-mantenimiento`)
+- `plugin-…` → plugins de WordPress (`plugin-formulario-contacto`)
+- `plantilla-…` → plantillas (`plantilla-informe-seguridad`)
 
 Añade también una **descripción corta** al repo para saber de un vistazo qué hace.
 
@@ -41,7 +78,7 @@ Añade también una **descripción corta** al repo para saber de un vistazo qué
    ```
 
 **Si es nuevo:**
-1. En https://github.com/Idital pulsa **New repository**.
+1. En https://github.com/Idital pulsa **New repository** (o pídeselo a Claude).
 2. Elige **siempre `Private`**.
 3. Incluye un `README.md` que explique qué es, cómo se usa y quién lo mantiene.
 
@@ -50,9 +87,16 @@ Añade también una **descripción corta** al repo para saber de un vistazo qué
 ## ⚠️ Normas básicas
 
 - 🔒 **Todo privado.** Nunca crees ni cambies un repo a público.
-- 🔑 **Nada de secretos.** No subas contraseñas, claves API, accesos FTP ni datos de clientes.
+- 🔑 **Nada de secretos.** No subas contraseñas, claves API, claves JSON de Google, accesos FTP ni datos de clientes.
 - 📝 **Documenta.** Cada repo debe tener un README mínimo.
+- 🔢 **Versiona.** Al publicar cambios en un plugin, sube `version` en su `.claude-plugin/plugin.json`.
 - 🛡️ **2FA obligatoria** en tu cuenta de GitHub para formar parte de la organización.
+
+---
+
+## 🗄️ Archivado
+
+- `idital` → sustituido por `idital-seo` e `idital-mantenimiento`. Solo lectura.
 
 ---
 
