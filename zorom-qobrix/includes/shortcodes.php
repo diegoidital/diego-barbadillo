@@ -447,9 +447,10 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 	}
 	unset( $grupo );
 
-	// Las vendidas van en la tabla principal, después de las disponibles (en la columna de precio pone «Vendido»).
-	$principal = array_merge( $disponibles, $vendidas );
-	$vendidas  = array();
+	// Disponibles, reservadas y vendidas van en la misma tabla (en la columna de precio pone «Reservado» o «Vendido»).
+	$principal  = array_merge( $disponibles, $reservadas, $vendidas ); // Las reservadas, también (ahí pone «Reservado»).
+	$reservadas = array();
+	$vendidas   = array();
 
 	$thead = '<thead><tr>';
 	foreach ( $cols as $c ) {
