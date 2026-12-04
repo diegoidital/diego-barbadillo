@@ -260,6 +260,7 @@ add_filter( 'manage_' . ZQ_CPT . '_posts_columns', function ( $cols ) {
 		$new[ $k ] = $v;
 		if ( 'title' === $k ) {
 			$new['zq_precio'] = 'Precio desde';
+			$new['zq_unidades']    = 'Propiedades (en WordPress)';
 			$new['zq_ocultar_res'] = 'Ocultar reservadas';
 			$new['zq_boton_ver']   = 'Botón «Ver propiedad»';
 			$new['zq_id']     = 'ID Qobrix';
@@ -271,6 +272,23 @@ add_filter( 'manage_' . ZQ_CPT . '_posts_columns', function ( $cols ) {
 add_action( 'manage_' . ZQ_CPT . '_posts_custom_column', function ( $col, $post_id ) {
 	if ( 'zq_precio' === $col ) {
 		echo zq_render_field( $post_id, 'precio' ); // phpcs:ignore WordPress.Security.EscapeOutput
+	} elseif ( 'zq_unidades' === $col ) {
+		// Cuántas propiedades llegaron de Qobrix y con qué estado (para comprobar vendidas/reservadas).
+		$cuenta = array();
+		foreach ( zq_get_units( $post_id ) as $u ) {
+			$st            = isset( $u['status'] ) && '' !== (string) $u['status'] ? (string) $u['status'] : 'sin estado';
+			$cuenta[ $st ] = isset( $cuenta[ $st ] ) ? $cuenta[ $st ] + 1 : 1;
+		}
+		if ( ! $cuenta ) {
+			echo '—';
+		} else {
+			ksort( $cuenta );
+			$out = array();
+			foreach ( $cuenta as $st => $n ) {
+				$out[] = esc_html( $st ) . ': <strong>' . (int) $n . '</strong>';
+			}
+			echo implode( '<br>', $out ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 	} elseif ( 'zq_ocultar_res' === $col ) {
 		zq_switch( $post_id, 'zq_ocultar_reservadas', '1' === (string) get_post_meta( $post_id, 'zq_ocultar_reservadas', true ) );
 	} elseif ( 'zq_boton_ver' === $col ) {
