@@ -847,6 +847,8 @@ body:has(.zq-carrusel, .zq-video) {
 	left: 50%;
 	width: max(100cqw, 177.78cqh);
 	height: max(100cqh, 56.25cqw);
+	max-width: none !important; /* El tema limita los iframes al 100 % y dejaba bandas negras. */
+	max-height: none !important;
 	border: 0;
 	transform: translate(-50%, -50%);
 	pointer-events: none;
