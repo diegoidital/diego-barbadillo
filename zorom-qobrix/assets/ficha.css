@@ -1691,7 +1691,7 @@ body > #colophon {
 
 .zq-propiedades .zq-precio-estado--vendido {
 	color: inherit;
-	text-decoration: line-through;
+	text-decoration: none;
 }
 
 .zq-propiedades--vendidas .zq-dormbanos .zq-v-ico,

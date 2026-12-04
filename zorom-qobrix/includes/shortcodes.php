@@ -447,6 +447,10 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 	}
 	unset( $grupo );
 
+	// Las vendidas van en la tabla principal, después de las disponibles (en la columna de precio pone «Vendido»).
+	$principal = array_merge( $disponibles, $vendidas );
+	$vendidas  = array();
+
 	$thead = '<thead><tr>';
 	foreach ( $cols as $c ) {
 		$thead .= '<th scope="col">' . esc_html( $c[1] ) . '</th>';
@@ -527,8 +531,8 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 	};
 
 	$out = '<div class="zq-propiedades-wrap">';
-	if ( $disponibles ) {
-		$out .= '<table class="zq-propiedades">' . $thead . '<tbody>' . $filas( $disponibles ) . '</tbody></table>';
+	if ( $principal ) {
+		$out .= '<table class="zq-propiedades">' . $thead . '<tbody>' . $filas( $principal ) . '</tbody></table>';
 	} else {
 		// Sin disponibles: la cabecera de la tabla se mantiene, con el aviso en una fila.
 		$aviso = ( $vendidas && ! $hay_reservadas ) ? $a['todas_vendidas'] : $a['sin_disponibles'];
@@ -662,8 +666,10 @@ function zq_video_preview( $url ) {
 	$thumb  = '';
 	$player = '';
 	$auto   = '';
+	$fondo  = '';
 	if ( preg_match( '#(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([\w-]{6,})#i', $url, $m ) ) {
 		$thumb  = 'https://i.ytimg.com/vi/' . $m[1] . '/maxresdefault.jpg';
+		$fondo  = '<iframe class="zq-vid-bg" src="https://www.youtube-nocookie.com/embed/' . esc_attr( $m[1] ) . '?autoplay=1&mute=1&controls=0&loop=1&playlist=' . esc_attr( $m[1] ) . '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3" title="" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" loading="lazy"></iframe>';
 		$player = '<iframe src="https://www.youtube-nocookie.com/embed/' . esc_attr( $m[1] ) . '?autoplay=1&rel=0" title="Vídeo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
 	} elseif ( preg_match( '#vimeo\.com/(?:video/)?(\d+)#i', $url, $m ) ) {
 		$key = 'zq_vimeo_' . $m[1];
@@ -675,6 +681,7 @@ function zq_video_preview( $url ) {
 			set_transient( $key, $th, '' === $th ? HOUR_IN_SECONDS : WEEK_IN_SECONDS );
 		}
 		$thumb  = (string) $th;
+		$fondo  = '<iframe class="zq-vid-bg" src="https://player.vimeo.com/video/' . esc_attr( $m[1] ) . '?background=1&autoplay=1&muted=1&loop=1" title="" tabindex="-1" aria-hidden="true" allow="autoplay" loading="lazy"></iframe>';
 		$player = '<iframe src="https://player.vimeo.com/video/' . esc_attr( $m[1] ) . '?autoplay=1" title="Vídeo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
 	} elseif ( preg_match( '#drive\.google\.com/file/d/([\w-]+)#i', $url, $m ) ) {
 		$thumb  = 'https://drive.google.com/thumbnail?id=' . $m[1] . '&sz=w1600';
@@ -685,7 +692,8 @@ function zq_video_preview( $url ) {
 	} else {
 		return '';
 	}
-	$media = $auto ? $auto : ( $thumb ? '<img class="zq-vid-thumb" src="' . esc_url( $thumb ) . '" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')">' : '' );
+	$img   = $thumb ? '<img class="zq-vid-thumb" src="' . esc_url( $thumb ) . '" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')">' : '';
+	$media = $auto ? $auto : $img . $fondo; // YouTube y Vimeo se reproducen solos (sin sonido) sobre su miniatura.
 	$html  = '<div class="zq-video-relleno zq-vid-prev">' . $media
 		. '<button type="button" class="zq-vid-play" aria-label="Ver vídeo en grande"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Ver vídeo</span></button>'
 		. '<template class="zq-vid-tpl">' . $player . '</template></div>';

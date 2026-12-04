@@ -747,6 +747,7 @@ body:has(.zq-carrusel, .zq-video) {
 
 /* Vídeo en lugar de la imagen de «Urbanización»: mismo formato que la imagen (marco vertical con bloque negro). */
 .zq-video-relleno {
+	container-type: size;
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
@@ -837,4 +838,16 @@ body:has(.zq-carrusel, .zq-video) {
 	font-size: 44px;
 	line-height: 1;
 	cursor: pointer;
+}
+
+/* YouTube/Vimeo: se reproducen solos, sin sonido, cubriendo el marco; el clic abre el visor. */
+.zq-video-relleno .zq-vid-bg {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100cqw, 177.78cqh);
+	height: max(100cqh, 56.25cqw);
+	border: 0;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
 }
