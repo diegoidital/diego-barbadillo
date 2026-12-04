@@ -449,6 +449,9 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 
 	// Disponibles, reservadas y vendidas van en la misma tabla (en la columna de precio pone «Reservado» o «Vendido»).
 	$principal  = array_merge( $disponibles, $reservadas, $vendidas ); // Las reservadas, también (ahí pone «Reservado»).
+	usort( $principal, function ( $x, $y ) { // Todas juntas, por número de referencia.
+		return strnatcmp( (string) ( $x['ref'] ?? '' ), (string) ( $y['ref'] ?? '' ) );
+	} );
 	$reservadas = array();
 	$vendidas   = array();
 
