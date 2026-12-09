@@ -1,0 +1,48 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+/** Shortcodes: [tk_area_socio] y [tk_terminal]. */
+class TK_Frontend {
+
+	public static function init() {
+		add_shortcode( 'tk_area_socio', array( __CLASS__, 'area_socio' ) );
+		add_shortcode( 'tk_terminal', array( __CLASS__, 'terminal' ) );
+	}
+
+	private static function assets( $script, $data ) {
+		wp_enqueue_style( 'tk', TK_URL . 'assets/tk.css', array(), TK_VERSION );
+		wp_enqueue_script( 'tk-' . $script, TK_URL . 'assets/' . $script . '.js', array(), TK_VERSION, true );
+		wp_localize_script( 'tk-' . $script, 'TK', array_merge( array(
+			'api'   => esc_url_raw( rest_url( TK_Rest::NS ) ),
+			'nonce' => wp_create_nonce( 'wp_rest' ),
+		), $data ) );
+	}
+
+	public static function area_socio() {
+		if ( ! is_user_logged_in() ) {
+			return '<p>Para ver tu saldo, <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">inicia sesión</a>.</p>';
+		}
+		$uid   = get_current_user_id();
+		$cards = array_map( function ( $c ) {
+			return array( 'id' => (int) $c['id'], 'uid' => substr( $c['uid'], -4 ), 'formato' => $c['formato'], 'estado' => $c['estado'] );
+		}, TK_Members::cards( $uid ) );
+		self::assets( 'socio', array(
+			'rapidas'   => array_map( 'intval', array_filter( explode( ',', tk_setting( 'recarga_rapidas' ) ) ) ),
+			'min'       => (int) tk_setting( 'recarga_min' ),
+			'max'       => (int) tk_setting( 'recarga_max' ),
+			'aviso'     => (int) tk_setting( 'aviso_saldo' ),
+			'simulado'  => 'simulado' === tk_setting( 'modo_recarga' ),
+			'qr'        => TK_Members::qr_token( $uid ),
+			'tarjetas'  => $cards,
+		) );
+		return '<div id="tk-socio" class="tk">Cargando…</div>';
+	}
+
+	public static function terminal() {
+		if ( ! current_user_can( 'tk_cobrar' ) ) {
+			return '<p>Acceso solo para operadores. <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">Iniciar sesión</a></p>';
+		}
+		self::assets( 'terminal', array() );
+		return '<div id="tk-terminal" class="tk">Cargando…</div>';
+	}
+}

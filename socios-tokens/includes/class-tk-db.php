@@ -1,0 +1,92 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Tablas propias. Los importes son enteros en céntimos de token (1 token = 100).
+ * tk_movimientos es un registro que nunca se modifica ni se borra: el saldo
+ * de tk_saldos es siempre la suma de los movimientos del socio.
+ */
+class TK_DB {
+	const VERSION = '1';
+
+	public static function t( $name ) {
+		global $wpdb;
+		return $wpdb->prefix . 'tk_' . $name;
+	}
+
+	public static function install() {
+		global $wpdb;
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		$c = $wpdb->get_charset_collate();
+
+		dbDelta( "CREATE TABLE " . self::t( 'saldos' ) . " (
+			user_id BIGINT UNSIGNED NOT NULL,
+			saldo BIGINT NOT NULL DEFAULT 0,
+			actualizado DATETIME NOT NULL,
+			PRIMARY KEY  (user_id)
+		) ENGINE=InnoDB $c;" );
+
+		dbDelta( "CREATE TABLE " . self::t( 'movimientos' ) . " (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			user_id BIGINT UNSIGNED NOT NULL,
+			tipo VARCHAR(20) NOT NULL,
+			importe BIGINT NOT NULL,
+			saldo_despues BIGINT NOT NULL,
+			simulado TINYINT(1) NOT NULL DEFAULT 0,
+			referencia VARCHAR(100) NULL,
+			clave_unica VARCHAR(100) NULL,
+			operador_id BIGINT UNSIGNED NULL,
+			terminal_id BIGINT UNSIGNED NULL,
+			soporte VARCHAR(20) NULL,
+			detalle LONGTEXT NULL,
+			creado DATETIME NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY clave_unica (clave_unica),
+			KEY user_id (user_id),
+			KEY creado (creado)
+		) ENGINE=InnoDB $c;" );
+
+		dbDelta( "CREATE TABLE " . self::t( 'tarjetas' ) . " (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			user_id BIGINT UNSIGNED NOT NULL,
+			uid VARCHAR(32) NOT NULL,
+			formato VARCHAR(20) NOT NULL DEFAULT 'tarjeta',
+			estado VARCHAR(20) NOT NULL DEFAULT 'activa',
+			creado DATETIME NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY uid (uid),
+			KEY user_id (user_id)
+		) ENGINE=InnoDB $c;" );
+
+		dbDelta( "CREATE TABLE " . self::t( 'productos' ) . " (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			nombre VARCHAR(120) NOT NULL,
+			precio BIGINT NOT NULL,
+			categoria VARCHAR(60) NULL,
+			activo TINYINT(1) NOT NULL DEFAULT 1,
+			orden INT NOT NULL DEFAULT 0,
+			PRIMARY KEY  (id)
+		) ENGINE=InnoDB $c;" );
+
+		dbDelta( "CREATE TABLE " . self::t( 'terminales' ) . " (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			nombre VARCHAR(80) NOT NULL,
+			token_hash CHAR(64) NOT NULL,
+			activo TINYINT(1) NOT NULL DEFAULT 1,
+			ultimo_uso DATETIME NULL,
+			creado DATETIME NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY token_hash (token_hash)
+		) ENGINE=InnoDB $c;" );
+
+		// Rol de operador: puede cobrar, no administrar.
+		add_role( 'tk_operador', 'Operador de cobro', array( 'read' => true, 'tk_cobrar' => true ) );
+		$admin = get_role( 'administrator' );
+		if ( $admin ) {
+			$admin->add_cap( 'tk_cobrar' );
+			$admin->add_cap( 'tk_gestionar' );
+		}
+
+		update_option( 'tk_db_version', self::VERSION );
+	}
+}
