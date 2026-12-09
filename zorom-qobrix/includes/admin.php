@@ -56,7 +56,7 @@ add_action( 'admin_post_zq_sync_now', function () {
 		wp_die( 'Sin permiso.' );
 	}
 	check_admin_referer( 'zq_sync_now' );
-	zq_sync( ! empty( $_POST['zq_force'] ) );
+	zq_sync( ! empty( $_POST['zq_force'] ), true ); // El botón comprueba también fotos y planos de todo.
 	wp_safe_redirect( admin_url( 'admin.php?page=zorom-qobrix' ) );
 	exit;
 } );

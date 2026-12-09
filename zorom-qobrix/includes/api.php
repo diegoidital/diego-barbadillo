@@ -84,7 +84,7 @@ function zq_find_post_by_qobrix_id( $qobrix_id ) {
  * Qobrix es la fuente de: título, descripción, extracto, imagen destacada y campos qobrix_*.
  * WordPress conserva: slug (URL), orden, estado manual y el diseño de Elementor.
  */
-function zq_sync( $force = false ) {
+function zq_sync( $force = false, $completa = false ) {
 	if ( function_exists( 'set_time_limit' ) ) {
 		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
@@ -178,6 +178,7 @@ function zq_sync( $force = false ) {
 	}
 
 	$units = zq_sync_units( $seen );
+	zq_programar_revision_medios( $force || $completa );
 	$media = zq_sync_media( 20 );
 
 	ksort( $fields );
@@ -195,6 +196,31 @@ function zq_sync( $force = false ) {
 
 	do_action( 'zq_tras_sincronizar' ); // p. ej. traducir las descripciones nuevas.
 	return true;
+}
+
+/**
+ * Marca promociones e inmuebles para volver a comprobar sus fotos y planos en Qobrix, aunque el
+ * registro no haya cambiado (cambiar un plano no siempre actualiza la fecha de modificación).
+ * Sincronización automática: una tanda por vez, empezando por los comprobados hace más tiempo.
+ * Botón «Sincronizar ahora»: todos.
+ */
+function zq_programar_revision_medios( $todos = false ) {
+	$ids = get_posts( array(
+		'post_type'      => array( ZQ_CPT, ZQ_CPT_VIVIENDA ),
+		'post_status'    => 'publish',
+		'fields'         => 'ids',
+		'posts_per_page' => -1,
+		'meta_query'     => array( array( 'key' => '_zq_media_pending', 'compare' => 'NOT EXISTS' ) ),
+	) );
+	$ultima = array();
+	foreach ( $ids as $id ) {
+		$ultima[ $id ] = (int) get_post_meta( $id, '_zq_media_revisado', true );
+	}
+	asort( $ultima );
+	$ids = array_keys( $ultima );
+	foreach ( $todos ? $ids : array_slice( $ids, 0, 15 ) as $id ) {
+		update_post_meta( $id, '_zq_media_pending', 'revision' );
+	}
 }
 
 /**
@@ -222,6 +248,7 @@ function zq_sync_media( $seconds = 20 ) {
 		$qid  = get_post_meta( $post_id, '_qobrix_id', true );
 		$name = get_the_title( $post_id );
 		$flag = get_post_meta( $post_id, '_zq_media_pending', true );
+		$GLOBALS['zq_refrescar_medios'] = ( 'gallery' !== $flag ); // Comprobar si Qobrix ha cambiado fotos y planos.
 
 		$es_vivienda = ZQ_CPT_VIVIENDA === get_post_type( $post_id );
 		if ( 'gallery' !== $flag && ! $es_vivienda ) { // La destacada solo una vez por cambio.
@@ -242,7 +269,9 @@ function zq_sync_media( $seconds = 20 ) {
 		}
 		$note = $r ? $r : $note;
 		delete_post_meta( $post_id, '_zq_media_pending' );
+		update_post_meta( $post_id, '_zq_media_revisado', time() );
 	}
+	$GLOBALS['zq_refrescar_medios'] = false;
 
 	if ( $pending && ! wp_next_scheduled( 'zq_media_event' ) ) {
 		wp_schedule_single_event( time() + 60, 'zq_media_event' );
@@ -284,6 +313,13 @@ function zq_remote_image_url( $qobrix_id ) {
  * para que WordPress genere los tamaños recortados. Si falla, conserva la anterior.
  */
 function zq_sync_image( $post_id, $qobrix_id, $name ) {
+	$cur = (int) get_post_thumbnail_id( $post_id );
+	if ( $cur && ! empty( $GLOBALS['zq_refrescar_medios'] ) && get_post_meta( $cur, '_zq_project_id', true ) ) {
+		$h = zq_sideload( zq_remote_image_url( $qobrix_id ), $post_id, $name, false, false, true );
+		if ( is_string( $h ) && '' !== $h && get_post_meta( $cur, '_zq_src_md5', true ) === $h ) {
+			return $cur; // Sin cambios en Qobrix.
+		}
+	}
 	$att = zq_sideload( zq_remote_image_url( $qobrix_id ), $post_id, $name );
 	if ( ! $att ) {
 		return 0;
@@ -411,8 +447,19 @@ function zq_sync_gallery( $post_id, $qobrix_id, $name, $model = 'Projects' ) {
 	$ids  = array();
 	$tried = array();
 	foreach ( $items as $i => $m ) {
-		$mid = (string) $m['id'];
-		$att = isset( $known[ $mid ] ) && get_post( $known[ $mid ] ) ? (int) $known[ $mid ] : 0;
+		$mid   = (string) $m['id'];
+		$att   = isset( $known[ $mid ] ) && get_post( $known[ $mid ] ) ? (int) $known[ $mid ] : 0;
+		$viejo = 0;
+		$mod   = isset( $m['modified'] ) ? (string) $m['modified'] : '';
+		if ( $att && $mod && ! empty( $GLOBALS['zq_refrescar_medios'] ) ) {
+			$prev = (string) get_post_meta( $att, '_zq_media_mod', true );
+			if ( '' !== $prev && $prev !== $mod ) { // La foto se ha cambiado en Qobrix: descargarla de nuevo.
+				$viejo = $att;
+				$att   = 0;
+			} elseif ( '' === $prev ) {
+				update_post_meta( $att, '_zq_media_mod', $mod );
+			}
+		}
 		if ( ! $att && zq_out_of_time() ) {
 			// Sin tiempo: guardar lo hecho y seguir en la próxima tanda.
 			update_post_meta( $post_id, '_zq_galeria_map', $map + $known );
@@ -427,10 +474,20 @@ function zq_sync_gallery( $post_id, $qobrix_id, $name, $model = 'Projects' ) {
 				break;
 			}
 		}
+		if ( ! $att && $viejo ) {
+			$att   = $viejo; // No se pudo descargar la nueva: se conserva la anterior.
+			$viejo = 0;
+		}
 		if ( $att ) {
 			update_post_meta( $att, '_zq_project_id', $qobrix_id );
+			if ( $mod ) {
+				update_post_meta( $att, '_zq_media_mod', $mod );
+			}
 			$map[ $mid ] = $att;
 			$ids[]       = $att;
+			if ( $viejo && $viejo !== $att ) {
+				wp_delete_attachment( $viejo, true );
+			}
 		}
 	}
 
@@ -498,7 +555,7 @@ function zq_is_api_url( $url ) {
  * lleva las credenciales, pero la redirección al almacenamiento de ficheros no (para no
  * enviar la clave a otro servidor).
  */
-function zq_sideload( $url, $post_id, $title, $auth = false, $pdf = false ) {
+function zq_sideload( $url, $post_id, $title, $auth = false, $pdf = false, $solo_md5 = false ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -542,12 +599,18 @@ function zq_sideload( $url, $post_id, $title, $auth = false, $pdf = false ) {
 		return 0;
 	}
 
+	$md5 = (string) md5_file( $tmp );
+	if ( $solo_md5 ) { // Solo comprobar si el archivo de Qobrix ha cambiado: se devuelve su huella.
+		wp_delete_file( $tmp );
+		return $md5;
+	}
 	$att = media_handle_sideload( array( 'name' => sanitize_title( $title ) . '.' . $ext[ $mime ], 'tmp_name' => $tmp ), $post_id, $title );
 	if ( is_wp_error( $att ) ) {
 		wp_delete_file( $tmp );
 		return 0;
 	}
 	update_post_meta( $att, '_wp_attachment_image_alt', $title );
+	update_post_meta( $att, '_zq_src_md5', $md5 ); // Huella del archivo tal como llegó de Qobrix.
 	return (int) $att;
 }
 
@@ -694,14 +757,37 @@ function zq_sync_planos_folleto( $post_id, array $items, $name, $model = 'Projec
 			$mid   = (string) $m['id'];
 			$att   = isset( $known[ $mid ] ) && get_post( $known[ $mid ] ) ? (int) $known[ $mid ] : 0;
 			$titul = $fname ? preg_replace( '/\.[a-z0-9]+$/i', '', $fname ) : $name . ' plano';
+			$urls  = $es_pdf ? array( preg_match( '#^https?://#', $href ) ? $href : $base . '/' . ltrim( $href, '/' ) ) : zq_media_candidates( $m );
+			$viejo = 0;
+			if ( $att && ! empty( $GLOBALS['zq_refrescar_medios'] ) && ! zq_out_of_time() ) {
+				// ¿Ha cambiado el archivo en Qobrix (mismo medio o uno nuevo)? Se compara su huella con la guardada.
+				$nuevo_md5 = '';
+				foreach ( $urls as $url ) {
+					$h = zq_sideload( $url, $post_id, $titul, zq_is_api_url( $url ), $es_pdf, true );
+					if ( is_string( $h ) && '' !== $h ) {
+						$nuevo_md5 = $h;
+						break;
+					}
+				}
+				if ( '' !== $nuevo_md5 && get_post_meta( $att, '_zq_src_md5', true ) !== $nuevo_md5 ) {
+					$viejo = $att;
+					$att   = 0;
+				}
+			}
 			if ( ! $att && ! zq_out_of_time() ) {
-				$urls = $es_pdf ? array( preg_match( '#^https?://#', $href ) ? $href : $base . '/' . ltrim( $href, '/' ) ) : zq_media_candidates( $m );
 				foreach ( $urls as $url ) {
 					$att = zq_sideload( $url, $post_id, $titul, zq_is_api_url( $url ), $es_pdf );
 					if ( $att ) {
 						break;
 					}
 				}
+			}
+			if ( ! $att && $viejo ) {
+				$att   = $viejo; // No se pudo descargar el nuevo: se conserva el anterior.
+				$viejo = 0;
+			}
+			if ( $viejo && $att && $viejo !== $att && (int) get_post_field( 'post_parent', $viejo ) === (int) $post_id ) {
+				wp_delete_attachment( $viejo, true ); // El plano antiguo ya no se usa.
 			}
 			if ( $att ) {
 				$map[ $mid ] = $att;
@@ -715,6 +801,13 @@ function zq_sync_planos_folleto( $post_id, array $items, $name, $model = 'Projec
 		}
 		if ( ! $folleto && 'folleto' === $tipo ) {
 			$folleto = preg_match( '#^https?://#', $href ) ? $href : $base . '/' . ltrim( $href, '/' );
+		}
+	}
+	// Planos que ya no están en Qobrix: fuera también de la Biblioteca de medios.
+	foreach ( $known as $mid => $old_att ) {
+		if ( ! isset( $map[ $mid ] ) && ! zq_out_of_time() && $old_att && (int) get_post_field( 'post_parent', $old_att ) === (int) $post_id && get_post_meta( $old_att, '_zq_src_md5', true ) ) {
+			wp_delete_attachment( $old_att, true );
+			unset( $known[ $mid ] );
 		}
 	}
 	update_post_meta( $post_id, '_zq_planos_map', $map + $known );
