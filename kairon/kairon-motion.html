@@ -53,13 +53,13 @@ html,body{margin:0;background:#F0FAF9}body{padding:24px}
 <script>
 (function(){
 var S=[[0,'Tu empresa ya tiene','420 € al año','de crédito formativo para impulsar tu organización'],
-[6,'Úsalo todo.','Tu competencia ya lo hace.',''],
-[12,'Nuevos mercados.','Más productividad.','Así lo está aprovechando tu competencia'],
-[17,'Formación','100% bonificable','Ya lo hemos conseguido para empresas como la tuya, con un gestor 100% especializado'],
-[25,'Ajustamos tu formación','a la bonificación','Para bonificártela hasta el 100%, sin que te preocupes de nada'],
-[32,'Clases privadas','a tu medida','Un profesor-tutor especializado para cada miembro de tu equipo, adaptado a tu disponibilidad'],
-[42,'Rellena el formulario','o llámanos.','Te informamos de todo sin compromiso'],
-[49,'Empieza hoy.','Aprovecha el 100% de tu crédito formativo.','']],T=53;
+[4,'Úsalo todo.','Tu competencia ya lo hace.',''],
+[7.5,'Nuevos mercados.','Más productividad.','Así lo está aprovechando tu competencia'],
+[11,'Formación','100% bonificable','Ya lo hemos conseguido para empresas como la tuya, con un gestor 100% especializado'],
+[15.5,'Ajustamos tu formación','a la bonificación','Para bonificártela hasta el 100%, sin que te preocupes de nada'],
+[20,'Clases privadas','a tu medida','Un profesor-tutor especializado para cada miembro de tu equipo, adaptado a tu disponibilidad'],
+[25,'Rellena el formulario','o llámanos.','Te informamos de todo sin compromiso'],
+[29,'Empieza hoy.','Aprovecha el 100% de tu crédito formativo.','']],T=32;
 var root=document.currentScript.previousElementSibling,box=root.querySelector('.scenes'),bar=root.querySelector('.bar i'),els=[],cur=-1,t0=performance.now();
 S.forEach(function(s,j){var d=document.createElement('div');d.className=j?'scn':'scn first';['a','b','c'].forEach(function(k,i){if(!s[i+1])return;var p=document.createElement('p');p.className=k;p.textContent=s[i+1];d.appendChild(p)});box.appendChild(d);els.push(d)});
 function tick(now){var t=((now-t0)/1000)%T,n=0;S.forEach(function(s,i){if(t>=s[0])n=i});if(n!==cur){if(cur>=0){var o=els[cur];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},420)}els[n].classList.add('on');cur=n}bar.style.width=(t/T*100)+'%';requestAnimationFrame(tick)}
