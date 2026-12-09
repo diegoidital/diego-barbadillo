@@ -1,22 +1,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap">
 <style>
-.km-wrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;}
-.km{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:0 0;background:#F0FAF9;color:#111;font-family:Poppins,sans-serif;overflow:hidden}
+.km-wrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:18px;box-shadow:0 24px 60px rgba(11,74,80,.35);}
+.km{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:0 0;background:#0B4A50;color:#FFFFFF;font-family:Poppins,sans-serif;overflow:hidden}
 .km p{margin:0}
 .km .logo{position:absolute;left:96px;top:49px;gap:14px;font-size:22px;font-weight:700;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
 .km .logo span{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#0E8F8F;color:#fff;align-items:center;justify-content:center;font-size:20px;letter-spacing:0}
 .km .scn{position:absolute;left:96px;top:160px;width:1000px;display:none;flex-direction:column;gap:18px}
 .km .scn.on{display:flex}
 .km .a{font-size:72px;line-height:1.05;font-weight:600;letter-spacing:-.04em}
-.km .b{font-size:104px;line-height:1;font-weight:700;color:#0E8F8F;letter-spacing:-.045em}
-.km .c{font-size:36px;line-height:1.3;font-weight:500;color:#222;max-width:900px}
+.km .b{font-size:104px;line-height:1;font-weight:700;color:#7FE8DA;letter-spacing:-.045em}
+.km .c{font-size:36px;line-height:1.3;font-weight:500;color:#D4EFEC;max-width:900px}
 .km .scn.on p{animation:kmIn 1.3s cubic-bezier(.2,.9,.2,1) both}
 .km .scn.first.on p{animation-duration:.8s}.km .scn.first.on .b{animation-delay:.25s}.km .scn.first.on .c{animation-delay:.5s}
 .km .scn.on .b{animation-delay:.4s}.km .scn.on .c{animation-delay:.85s}
-.km .cta{position:absolute;right:96px;top:46px;z-index:2;display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:8px;background:#0E8F8F;color:#fff;font-size:20px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(14,143,143,.25);transition:transform .2s,background .2s}
-.km .cta:hover,.km .cta:focus-visible{background:#0A7272;transform:translateY(-2px)}
-.km .bar{position:absolute;left:96px;right:96px;bottom:56px;height:4px;background:#CDEBE8}
-.km .bar i{display:block;height:4px;background:#0E8F8F;width:0}
+.km .cta{position:absolute;right:96px;top:46px;z-index:2;display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:8px;background:#FFFFFF;color:#0B4A50;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(14,143,143,.25);transition:transform .2s,background .2s}
+.km .cta:hover,.km .cta:focus-visible{background:#7FE8DA;transform:translateY(-2px)}
+.km .bar{position:absolute;left:96px;right:96px;bottom:56px;height:4px;background:rgba(255,255,255,.18)}
+.km .bar i{display:block;height:4px;background:#7FE8DA;width:0}
 .km .r1{animation:kmSpin 20s linear infinite}.km .r2{animation:kmSpinR 12s linear infinite}.km .dot{animation:kmPulse 2.6s ease-in-out infinite}
 @keyframes kmIn{from{opacity:0;transform:translateX(-90px) skewX(-10deg)}to{opacity:1;transform:none}}
 @keyframes kmSpin{to{transform:rotate(360deg)}}@keyframes kmSpinR{to{transform:rotate(-360deg)}}
@@ -26,9 +26,9 @@
 <div class="km-wrap" id="kairon-motion" aria-label="Kairon Empresa: formación bonificada al 100% para tu empresa">
 <div class="km">
 <svg aria-hidden="true" width="640" height="640" viewBox="0 0 640 640" style="position:absolute;right:-220px;top:40px">
-<g class="r1" style="transform-origin:320px 320px"><circle cx="320" cy="320" r="290" fill="none" stroke="#9ED9D4" stroke-dasharray="4 12"/><circle cx="320" cy="30" r="9" fill="#0E8F8F"/></g>
-<g class="r2" style="transform-origin:320px 320px"><circle cx="320" cy="320" r="200" fill="none" stroke="#8FD3CE" stroke-width="3" stroke-dasharray="140 50"/></g>
-<circle class="dot" cx="320" cy="320" r="60" fill="#0E8F8F" style="transform-origin:320px 320px"/>
+<g class="r1" style="transform-origin:320px 320px"><circle cx="320" cy="320" r="290" fill="none" stroke="#2E7C80" stroke-dasharray="4 12"/><circle cx="320" cy="30" r="9" fill="#7FE8DA"/></g>
+<g class="r2" style="transform-origin:320px 320px"><circle cx="320" cy="320" r="200" fill="none" stroke="#3F9A9C" stroke-width="3" stroke-dasharray="140 50"/></g>
+<circle class="dot" cx="320" cy="320" r="60" fill="#14A3A0" style="transform-origin:320px 320px"/>
 </svg>
 <a class="cta" href="https://academia.kaironparticular.com/#formulario" target="_top">Solicitar información</a>
 <p class="logo"><img src="data:image/png;base64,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" alt="" width="48" height="48">KAIRON EMPRESA</p>
