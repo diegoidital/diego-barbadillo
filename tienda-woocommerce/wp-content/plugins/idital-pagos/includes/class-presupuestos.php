@@ -26,7 +26,7 @@ final class Idital_Pagos_Presupuestos {
 	private static string $numero = '';
 
 	/** Destinatarios que reciben siempre el aviso de cada nueva solicitud de presupuesto. */
-	const COPIA_AVISO = array( 'diego.barbadillo@idital.com' );
+	const COPIA_AVISO = array();
 
 	public static function init(): void {
 		// Prioridad 1: YITH procesa el formulario en "init" (prioridad 10) y el estado tiene que
