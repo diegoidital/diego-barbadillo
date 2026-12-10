@@ -37,3 +37,12 @@
 .tk-bloque-t{margin:0 0 .2em;color:#1e284c}
 .tk-bloque-d{margin:0 0 1em;color:#555;font-size:15px}
 .tk-bloque .tk{max-width:none}
+
+/* 0.1.6: textos dentro de los botones, más aire entre carta y cobro */
+.tk-grid button{overflow-wrap:anywhere;hyphens:auto;min-width:0;line-height:1.25}
+.tk-term{column-gap:3em}
+.tk-sep{border:0;border-top:1px solid #e3e3e3;margin:1.4em 0 1em}
+.tk-acciones{margin-top:0}
+.tk-acciones #tk-cobrar{min-width:8em}
+.tk-acciones #tk-limpiar{margin-left:auto}
+.tk-qr-big{font-size:1.3em;text-align:center;padding:1em;letter-spacing:.05em}

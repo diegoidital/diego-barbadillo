@@ -39,8 +39,9 @@
     if ('NDEFReader' in window) h += '<button id="tk-nfc">Leer tarjeta (NFC)</button>';
     if ('BarcodeDetector' in window && navigator.mediaDevices) h += '<button id="tk-cam">Escanear QR</button>';
     h += '</div><video id="tk-video" hidden playsinline></video>';
+    h += '<hr class="tk-sep">';
     h += '<div id="tk-res"></div>';
-    h += '<p class="tk-row"><button class="tk-pri" id="tk-cobrar"' + (total() ? '' : ' disabled') + '>Cobrar</button><button id="tk-limpiar">Vaciar</button></p>';
+    h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (total() ? '' : ' disabled') + '>Cobrar</button><button id="tk-limpiar">Vaciar</button></p>';
     h += '</div></div>';
     root.innerHTML = h;
 

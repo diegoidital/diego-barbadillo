@@ -38,6 +38,9 @@
     h += '<input type="number" id="tk-libre" min="' + TKS.min / 100 + '" max="' + TKS.max / 100 + '" step="1" placeholder="Otra cantidad" style="width:9em"><button id="tk-libre-b">Recargar</button></div>';
     h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens. 1 token = 1 €.</small></p>';
 
+    h += '<h3>Pagar con el móvil</h3><p><button class="tk-pri" id="tk-pagar">Mostrar mi código de pago</button></p>' +
+      '<div id="tk-pago" hidden><p>Enséñalo en la barra o díctalo al operador:</p><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
+      '<p><button id="tk-qr-b">Generar código nuevo</button> <small>Hazlo si crees que alguien lo ha copiado.</small></p></div>';
     h += '<h3>Historial</h3><table><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';
     d.movimientos.forEach(function (m) {
@@ -51,6 +54,14 @@
 
     root.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { recargar(+b.dataset.r); }; });
     root.querySelector('#tk-libre-b').onclick = function () { var v = +root.querySelector('#tk-libre').value; if (v) recargar(v); };
+    root.querySelector('#tk-pagar').onclick = function () {
+      var p = root.querySelector('#tk-pago'); p.hidden = !p.hidden;
+      this.textContent = p.hidden ? 'Mostrar mi código de pago' : 'Ocultar código';
+    };
+    root.querySelector('#tk-qr-b').onclick = function () {
+      if (!confirm('El código anterior dejará de funcionar. ¿Continuar?')) return;
+      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; });
+    };
   }
 
   function load() { api('/socio/saldo').then(render).catch(function () { root.innerHTML = '<div class="tk-msg err">No se pudo cargar el saldo.</div>'; }); }
