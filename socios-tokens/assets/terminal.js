@@ -6,7 +6,7 @@
 (function () {
   var root = document.getElementById('tk-terminal');
   if (!root || !window.TKT) return;
-  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
+  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 1 : 0, maximumFractionDigits: 1 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false;
 

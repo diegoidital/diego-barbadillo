@@ -69,3 +69,8 @@
 .tk-hist td:nth-child(3){white-space:nowrap}
 @media (max-width:1000px){.tk-term{grid-template-columns:1fr 1fr}.tk-lineas{grid-column:2}}
 @media (max-width:700px){.tk-term,.tk-socio-cols{grid-template-columns:1fr}.tk-lineas{grid-column:auto}}
+
+/* 0.1.10: el texto no se sale de los botones y el total no se parte */
+.tk-grid button{white-space:normal!important;word-break:break-word;overflow:hidden;padding:.6em .7em}
+.tk-grid button strong{display:block;white-space:normal!important}
+.tk-total{white-space:nowrap}
