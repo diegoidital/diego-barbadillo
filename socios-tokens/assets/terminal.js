@@ -5,15 +5,15 @@
  */
 (function () {
   var root = document.getElementById('tk-terminal');
-  if (!root || !window.TK) return;
-  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  if (!root || !window.TKT) return;
+  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false;
 
   function api(path, method, body) {
-    return fetch(TK.api + path, {
+    return fetch(TKT.api + path, {
       method: method || 'GET', credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': TK.nonce },
+      headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': TKT.nonce },
       body: body ? JSON.stringify(body) : undefined
     }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); });
   }
@@ -21,15 +21,15 @@
   function total() { return productos.reduce(function (s, p) { return s + (carrito[p.id] || 0) * p.precio; }, 0); }
 
   function pintar() {
-    var h = '<div class="tk-row" style="justify-content:space-between"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno">Cierre de turno</button></div>';
+    var h = '<div class="tk-opbar"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno" title="Resumen de lo cobrado por este operador desde que abrió la página">Cierre de turno</button></div>';
     h += '<div class="tk-term"><div><div class="tk-grid">';
     productos.forEach(function (p) {
       h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + ' tokens</small>' +
         (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') + '</button>';
     });
-    if (!productos.length) h += '<p>No hay productos. Añádelos en el panel: Tokens → Productos.</p>';
+    if (!productos.length) h += '<p>No hay productos.<br>Añádelos en:<br>Tokens → Productos</p>';
     h += '</div></div><div>';
-    h += '<h3>Pedido</h3><table>';
+    h += '<table class="tk-pedido">';
     productos.forEach(function (p) {
       if (carrito[p.id]) h += '<tr><td>' + carrito[p.id] + '× ' + esc(p.nombre) + '</td><td>' + fmt(carrito[p.id] * p.precio) + '</td><td><button data-q="' + p.id + '">−</button></td></tr>';
     });
