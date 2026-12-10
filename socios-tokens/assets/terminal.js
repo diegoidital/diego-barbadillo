@@ -69,7 +69,11 @@
     if (limpiar) limpiar.onclick = function () { carrito = {}; clave = null; pintar(); };
     root.querySelector('#tk-cobrar').onclick = function () { consultar(root.querySelector('#tk-cod').value); };
     root.querySelector('#tk-cod').onkeydown = function (e) { if (e.key === 'Enter') consultar(this.value); };
-    root.querySelector('#tk-cod').oninput = function () { codigoSocio = this.value; consultado = false; };
+    root.querySelector('#tk-cod').oninput = function () {
+      codigoSocio = this.value; consultado = false; resultado('');
+      var b = root.querySelector('#tk-cobrar'); b.textContent = 'Cobrar'; b.disabled = !total();
+      b.onclick = function () { consultar(root.querySelector('#tk-cod').value); };
+    };
     root.querySelector('#tk-turno').onclick = turno;
     var nfc = root.querySelector('#tk-nfc'); if (nfc) nfc.onclick = leerNFC;
     var cam = root.querySelector('#tk-cam'); if (cam) cam.onclick = escanear;
