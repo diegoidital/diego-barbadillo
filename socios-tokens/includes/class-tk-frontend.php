@@ -7,6 +7,18 @@ class TK_Frontend {
 	public static function init() {
 		add_shortcode( 'tk_area_socio', array( __CLASS__, 'area_socio' ) );
 		add_shortcode( 'tk_terminal', array( __CLASS__, 'terminal' ) );
+		add_shortcode( 'tk_socios', array( __CLASS__, 'router' ) );
+	}
+
+	/**
+	 * Una sola página para todos: el personal que cobra ve el terminal de cobro
+	 * y el socio ve su saldo, la recarga y el historial.
+	 */
+	public static function router() {
+		if ( is_user_logged_in() && current_user_can( 'tk_cobrar' ) ) {
+			return self::terminal();
+		}
+		return self::area_socio();
 	}
 
 	private static function assets( $script, $data ) {

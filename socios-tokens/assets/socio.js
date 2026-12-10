@@ -38,19 +38,7 @@
     h += '<input type="number" id="tk-libre" min="' + TKS.min / 100 + '" max="' + TKS.max / 100 + '" step="1" placeholder="Otra cantidad" style="width:9em"><button id="tk-libre-b">Recargar</button></div>';
     h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens. 1 token = 1 €.</small></p>';
 
-    h += '<h3>Tu código para pagar con el móvil</h3><div class="tk-qr" id="tk-qr">' + esc(TKS.qr) + '</div>';
-    h += '<p><button id="tk-qr-b">Generar código nuevo</button> <small>Hazlo si crees que alguien lo ha copiado. El pase de Apple/Google Wallet con QR llega en la fase 2.</small></p>';
-
-    if (TKS.tarjetas.length) {
-      h += '<h3>Tus tarjetas</h3><table>';
-      TKS.tarjetas.forEach(function (c) {
-        h += '<tr><td>' + esc(c.formato) + ' ····' + esc(c.uid) + '</td><td>' + esc(c.estado) + '</td><td>' +
-          (c.estado === 'activa' ? '<button data-b="' + c.id + '">Bloquear</button>' : '') + '</td></tr>';
-      });
-      h += '</table>';
-    }
-
-    h += '<h3>Últimos movimientos</h3><table><tbody>';
+    h += '<h3>Historial</h3><table><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';
     d.movimientos.forEach(function (m) {
       var det = (m.detalle || []).map(function (l) { return l.cantidad + '× ' + l.nombre; }).join(', ');
@@ -63,19 +51,6 @@
 
     root.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { recargar(+b.dataset.r); }; });
     root.querySelector('#tk-libre-b').onclick = function () { var v = +root.querySelector('#tk-libre').value; if (v) recargar(v); };
-    root.querySelector('#tk-qr-b').onclick = function () {
-      if (!confirm('El código anterior dejará de funcionar. ¿Continuar?')) return;
-      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('#tk-qr').textContent = r.qr; });
-    };
-    root.querySelectorAll('[data-b]').forEach(function (b) {
-      b.onclick = function () {
-        if (!confirm('¿Bloquear esta tarjeta? No se podrá usar para pagar.')) return;
-        api('/socio/tarjeta/' + b.dataset.b + '/bloquear', 'POST').then(function () {
-          TKS.tarjetas.forEach(function (c) { if (c.id == b.dataset.b) c.estado = 'bloqueada'; });
-          msg = '<div class="tk-msg ok">Tarjeta bloqueada. Tu saldo está a salvo.</div>'; load();
-        });
-      };
-    });
   }
 
   function load() { api('/socio/saldo').then(render).catch(function () { root.innerHTML = '<div class="tk-msg err">No se pudo cargar el saldo.</div>'; }); }
