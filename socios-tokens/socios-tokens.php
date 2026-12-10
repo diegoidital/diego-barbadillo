@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Socios Tokens
  * Description: Monedero de tokens para socios (1 token = 1 €): saldo, recargas (simuladas en la fase 1), cobros desde terminal y panel de administración.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Idital
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '0.1.1' );
+define( 'TK_VERSION', '0.1.2' );
 define( 'TK_FILE', __FILE__ );
 define( 'TK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL', plugin_dir_url( __FILE__ ) );
@@ -43,7 +43,7 @@ function tk_setting( $key ) {
 		'recarga_min'     => 1000,
 		'recarga_max'     => 20000,
 		'recarga_rapidas' => '10,20,50',
-		'aviso_saldo'     => 500,
+		'aviso_saldo'     => 400,
 	);
 	$opts = get_option( 'tk_settings', array() );
 	return isset( $opts[ $key ] ) ? $opts[ $key ] : $defaults[ $key ];

@@ -30,7 +30,8 @@
     h += msg; msg = '';
     h += '<div>Hola, ' + esc(d.socio) + (d.numero ? ' · socio nº ' + esc(d.numero) : '') + '</div>';
     h += '<div class="tk-saldo">' + fmt(d.saldo) + ' <small>tokens</small></div>';
-    if (d.saldo < TKS.aviso) h += '<div class="tk-aviso">Te queda poco saldo.</div>';
+    if (d.saldo <= 0) h += '<div class="tk-aviso">No te queda saldo.</div>';
+    else if (d.saldo <= TKS.aviso) h += '<div class="tk-aviso">Te queda poco saldo.</div>';
 
     h += '<h3>Recargar</h3><div class="tk-row">';
     TKS.rapidas.forEach(function (n) { h += '<button class="tk-pri" data-r="' + n + '">' + n + ' tokens</button>'; });

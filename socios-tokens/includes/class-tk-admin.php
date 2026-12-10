@@ -284,7 +284,7 @@ class TK_Admin {
 		echo '<tr><th>Recarga mínima (tokens)</th><td><input name="recarga_min" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_min' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Recarga máxima (tokens)</th><td><input name="recarga_max" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_max' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Botones rápidos</th><td><input name="recarga_rapidas" value="' . esc_attr( tk_setting( 'recarga_rapidas' ) ) . '"> <span class="description">Separados por comas</span></td></tr>';
-		echo '<tr><th>Aviso de saldo bajo (tokens)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
+		echo '<tr><th>Aviso de poco saldo (igual o menor que, en tokens)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar' );
 		echo '</form>';
