@@ -8,7 +8,8 @@
   if (!root || !window.TKT) return;
   var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 1 : 0, maximumFractionDigits: 1 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
-  var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false;
+  var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false,
+    codigoSocio = '', consultado = false; // se conservan al cambiar el pedido
 
   function api(path, method, body) {
     return fetch(TKT.api + path, {
@@ -43,7 +44,7 @@
     h += '</div><div class="tk-cobro">';
     h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(total()) + ' tokens</div>' +
       (total() ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
-    h += '<h3>Tarjeta o QR del socio</h3><div class="tk-row"><input id="tk-cod" placeholder="Código de tarjeta o QR" style="flex:1" autocomplete="off"></div>';
+    h += '<h3>Tarjeta o QR del socio</h3><div class="tk-row"><input id="tk-cod" placeholder="Código de tarjeta o QR" style="flex:1" autocomplete="off" value="' + esc(codigoSocio) + '"></div>';
     h += '<div class="tk-row" style="margin-top:.5em">';
     if ('NDEFReader' in window) h += '<button id="tk-nfc">Leer tarjeta (NFC)</button>';
     if ('BarcodeDetector' in window && navigator.mediaDevices) h += '<button id="tk-cam">Escanear QR</button>';
@@ -68,9 +69,11 @@
     if (limpiar) limpiar.onclick = function () { carrito = {}; clave = null; pintar(); };
     root.querySelector('#tk-cobrar').onclick = function () { consultar(root.querySelector('#tk-cod').value); };
     root.querySelector('#tk-cod').onkeydown = function (e) { if (e.key === 'Enter') consultar(this.value); };
+    root.querySelector('#tk-cod').oninput = function () { codigoSocio = this.value; consultado = false; };
     root.querySelector('#tk-turno').onclick = turno;
     var nfc = root.querySelector('#tk-nfc'); if (nfc) nfc.onclick = leerNFC;
     var cam = root.querySelector('#tk-cam'); if (cam) cam.onclick = escanear;
+    if (consultado && codigoSocio && total()) consultar(codigoSocio);
   }
 
   function resultado(html) { root.querySelector('#tk-res').innerHTML = html; }
@@ -80,6 +83,7 @@
     codigo = (codigo || '').trim();
     if (!codigo || !total() || ocupado) return;
     root.querySelector('#tk-cod').value = codigo;
+    codigoSocio = codigo; consultado = true;
     api('/terminal/consultar', 'POST', { codigo: codigo }).then(function (s) {
       var ok = s.saldo >= total();
       var nombre = esc(s.socio) + (s.numero ? ' · nº ' + esc(s.numero) : '');
@@ -104,7 +108,7 @@
     var items = Object.keys(carrito).map(function (id) { return { id: +id, cantidad: carrito[id] }; });
     resultado('<div class="tk-msg">Cobrando…</div>');
     api('/terminal/cobrar', 'POST', { codigo: codigo, productos: items, clave: clave }).then(function (r) {
-      ocupado = false; carrito = {}; clave = null; pintar();
+      ocupado = false; carrito = {}; clave = null; codigoSocio = ''; consultado = false; pintar();
       resultado('<div class="tk-pagado">Pagado</div><div>' + esc(r.socio) + ' · ' + fmt(r.total) + ' tokens<br>Saldo restante: <strong>' + fmt(r.saldo) + '</strong></div>');
     }).catch(function (e) {
       ocupado = false;
