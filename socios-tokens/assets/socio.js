@@ -26,7 +26,7 @@
 
   function render(d) {
     var h = '';
-    if (TKS.simulado) h += '<div class="tk-sim"><strong>Modo de pruebas:</strong> las recargas son simuladas, no se cobra dinero real.</div>';
+    h += '<div class="tk-socio-cols"><div>';
     h += msg; msg = '';
     h += '<div>Hola, ' + esc(d.socio) + (d.numero ? ' · socio nº ' + esc(d.numero) : '') + '</div>';
     h += '<div class="tk-saldo">' + fmt(d.saldo) + ' <small>tokens</small></div>';
@@ -36,12 +36,12 @@
     h += '<h3>Recargar</h3><div class="tk-row">';
     TKS.rapidas.forEach(function (n) { h += '<button class="tk-pri" data-r="' + n + '">' + n + ' tokens</button>'; });
     h += '<input type="number" id="tk-libre" min="' + TKS.min / 100 + '" max="' + TKS.max / 100 + '" step="1" placeholder="Otra cantidad" style="width:9em"><button id="tk-libre-b">Recargar</button></div>';
-    h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens. 1 token = 1 €.</small></p>';
+    h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens.</small></p>';
 
     h += '<h3>Pagar con el móvil</h3><p><button class="tk-pri" id="tk-pagar">Mostrar mi código de pago</button></p>' +
       '<div id="tk-pago" hidden><p>Enséñalo en la barra o díctalo al operador:</p><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
       '<p><button id="tk-qr-b">Generar código nuevo</button> <small>Hazlo si crees que alguien lo ha copiado.</small></p></div>';
-    h += '<h3>Historial</h3><table><tbody>';
+    h += '</div><div><h3>Historial</h3><table class="tk-hist"><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';
     d.movimientos.forEach(function (m) {
       var det = (m.detalle || []).map(function (l) { return l.cantidad + '× ' + l.nombre; }).join(', ');
@@ -49,7 +49,7 @@
         (det ? '<br><small>' + esc(det) + '</small>' : '') + (m.simulado == 1 ? ' <small>(prueba)</small>' : '') + '</td>' +
         '<td class="' + (m.importe < 0 ? 'neg' : 'pos') + '">' + (m.importe > 0 ? '+' : '') + fmt(m.importe) + '</td><td><small>saldo ' + fmt(m.saldo_despues) + '</small></td></tr>';
     });
-    h += '</tbody></table>';
+    h += '</tbody></table></div></div>';
     root.innerHTML = h;
 
     root.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { recargar(+b.dataset.r); }; });

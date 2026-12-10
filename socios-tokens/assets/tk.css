@@ -53,3 +53,19 @@
 .tk-acciones{margin-top:5%}
 .tk-totalrow{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .tk .tk-x{border:0;background:none;color:var(--tk-err);font-size:1.3em;line-height:1;padding:.1em .4em}
+
+/* 0.1.9: terminal en tres columnas (carta, cobro, pedido) y área de socio en dos */
+.tk{max-width:1400px}
+.tk-term{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);column-gap:3em}
+.tk-totalrow{margin-bottom:1em}
+.tk-cobro h3{margin-top:0}
+.tk-pedido td{padding:.45em .6em;font-size:15px;vertical-align:middle}
+.tk-pedido td:nth-child(2){text-align:right;white-space:nowrap}
+.tk-ops{white-space:nowrap;text-align:right!important}
+.tk .tk-menos{border:0;background:none;color:var(--tk-c);font-size:1.3em;line-height:1;padding:.1em .4em}
+.tk-socio-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:4em;align-items:start}
+.tk-socio-cols h3{margin-top:1.2em}
+.tk-hist td{font-size:14px;vertical-align:top}
+.tk-hist td:nth-child(3){white-space:nowrap}
+@media (max-width:1000px){.tk-term{grid-template-columns:1fr 1fr}.tk-lineas{grid-column:2}}
+@media (max-width:700px){.tk-term,.tk-socio-cols{grid-template-columns:1fr}.tk-lineas{grid-column:auto}}
