@@ -66,6 +66,9 @@ class TK_Admin {
 				if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
 					self::back( 'tk-productos', 'Nombre, tokens y categoría son obligatorios.' );
 				}
+				if ( ! preg_match( '/^\d+([.,]\d)?$/', trim( (string) $p['precio'] ) ) ) {
+					self::back( 'tk-productos', 'Los tokens admiten como máximo 1 decimal (por ejemplo 1,5).' );
+				}
 				if ( ! empty( $p['id'] ) ) {
 					$wpdb->update( TK_DB::t( 'productos' ), $data, array( 'id' => (int) $p['id'] ) );
 				} else {
@@ -184,7 +187,7 @@ class TK_Admin {
 		echo '<input type="hidden" name="id" value="' . esc_attr( $edit['id'] ?? '' ) . '">';
 		echo '<table class="form-table" role="presentation">';
 		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required value="' . esc_attr( $edit['nombre'] ?? '' ) . '"></td></tr>';
-		echo '<tr><th><label for="tk-precio">Tokens</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12" required value="' . esc_attr( $edit ? tk_fmt( $edit['precio'] ) : '' ) . '"> <span class="description">Lo que cuesta. 1 token = 1 €.</span></td></tr>';
+		echo '<tr><th><label for="tk-precio">Tokens</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required value="' . esc_attr( $edit ? rtrim( rtrim( number_format( $edit['precio'] / 100, 2, ',', '' ), '0' ), ',' ) : '' ) . '"> <span class="description">Lo que cuesta, con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
 		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>';
 		foreach ( $cats as $c ) {
 			echo '<option value="' . esc_attr( $c ) . '"' . selected( $edit['categoria'] ?? '', $c, false ) . '>' . esc_html( $c ) . '</option>';

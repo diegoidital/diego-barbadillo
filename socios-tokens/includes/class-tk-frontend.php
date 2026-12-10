@@ -32,7 +32,8 @@ class TK_Frontend {
 
 	private static function assets( $script, $data ) {
 		wp_enqueue_style( 'tk', TK_URL . 'assets/tk.css', array(), TK_VERSION );
-		wp_enqueue_script( 'tk-' . $script, TK_URL . 'assets/' . $script . '.js', array(), TK_VERSION, true );
+		wp_register_script( 'tk-qrcode', TK_URL . 'assets/qrcode.js', array(), '1.4.4', true );
+		wp_enqueue_script( 'tk-' . $script, TK_URL . 'assets/' . $script . '.js', 'socio' === $script ? array( 'tk-qrcode' ) : array(), TK_VERSION, true );
 		wp_localize_script( 'tk-' . $script, 'socio' === $script ? 'TKS' : 'TKT', array_merge( array(
 			'api'   => esc_url_raw( rest_url( TK_Rest::NS ) ),
 			'nonce' => wp_create_nonce( 'wp_rest' ),

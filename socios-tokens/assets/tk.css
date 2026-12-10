@@ -74,3 +74,8 @@
 .tk-grid button{white-space:normal!important;word-break:break-word;overflow:hidden;padding:.6em .7em}
 .tk-grid button strong{display:block;white-space:normal!important}
 .tk-total{white-space:nowrap}
+
+/* 0.1.11: QR del código de pago */
+.tk-qr-img{max-width:260px;margin:0 auto .6em;background:#fff;padding:.4em;border-radius:8px}
+.tk-qr-img svg{width:100%;height:auto;display:block}
+.tk-qr-big{font-size:.85em}

@@ -17,6 +17,13 @@
 
   function clave() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9-]/gi, ''); }
 
+  /* QR del código de pago, dibujado en el navegador (sin servicios externos). */
+  function qrSvg(texto) {
+    if (typeof qrcode !== 'function') return '';
+    var q = qrcode(0, 'M'); q.addData(texto); q.make();
+    return q.createSvgTag({ cellSize: 6, margin: 4, scalable: true, alt: 'Código de pago' });
+  }
+
   function recargar(tokens) {
     var btns = root.querySelectorAll('button'); btns.forEach(function (b) { b.disabled = true; });
     api('/socio/recargar', 'POST', { tokens: tokens, clave: clave() })
@@ -39,7 +46,7 @@
     h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens.</small></p>';
 
     h += '<h3>Pagar con el móvil</h3><p><button class="tk-pri" id="tk-pagar">Mostrar mi código de pago</button></p>' +
-      '<div id="tk-pago" hidden><p>Enséñalo en la barra o díctalo al operador:</p><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
+      '<div id="tk-pago" hidden><p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
       '<p><button id="tk-qr-b">Generar código nuevo</button> <small>Hazlo si crees que alguien lo ha copiado.</small></p></div>';
     h += '</div><div><h3>Historial</h3><table class="tk-hist"><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';
@@ -60,7 +67,7 @@
     };
     root.querySelector('#tk-qr-b').onclick = function () {
       if (!confirm('El código anterior dejará de funcionar. ¿Continuar?')) return;
-      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; });
+      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; root.querySelector('.tk-qr-img').innerHTML = qrSvg(r.qr); });
     };
   }
 
