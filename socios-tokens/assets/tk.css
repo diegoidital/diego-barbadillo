@@ -102,3 +102,6 @@
 .tk-det-t{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;-webkit-line-clamp:unset}
 .tk-det.abierto .tk-det-t{white-space:normal}
 @media (max-width:700px){.tk-socio-cols{grid-template-columns:1fr}}
+/* 0.1.18: detalle limitado a unos 400px para no desbordar */
+.tk-det-t{max-width:400px!important}
+.tk-hist td:nth-child(2){width:auto}
