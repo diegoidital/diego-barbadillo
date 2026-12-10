@@ -55,7 +55,7 @@
       h += '<tr><td>' + esc(new Date(m.creado.replace(' ', 'T') + 'Z').toLocaleString('es-ES')) + '</td><td>' + esc(TIPOS[m.tipo] || m.tipo) +
         (m.simulado == 1 ? ' <small>(prueba)</small>' : '') +
         (det ? '<div class="tk-det"><small class="tk-det-t">' + esc(det) + '</small><button type="button" class="tk-det-b" hidden>Ver completo</button></div>' : '') + '</td>' +
-        '<td class="' + (m.importe < 0 ? 'neg' : 'pos') + '">' + (m.importe > 0 ? '+' : '') + fmt(m.importe) + '</td><td><small>saldo ' + fmt(m.saldo_despues) + '</small></td></tr>';
+        '<td class="' + (m.importe < 0 ? 'neg' : 'pos') + '">' + (m.importe > 0 ? '+' : '') + fmt(m.importe) + '</td><td class="tk-hsaldo">Saldo ' + fmt(m.saldo_despues) + '</td></tr>';
     });
     h += '</tbody></table></div></div>';
     root.innerHTML = h;
