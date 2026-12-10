@@ -53,11 +53,24 @@
     d.movimientos.forEach(function (m) {
       var det = (m.detalle || []).map(function (l) { return l.cantidad + '× ' + l.nombre; }).join(', ');
       h += '<tr><td>' + esc(new Date(m.creado.replace(' ', 'T') + 'Z').toLocaleString('es-ES')) + '</td><td>' + esc(TIPOS[m.tipo] || m.tipo) +
-        (det ? '<br><small>' + esc(det) + '</small>' : '') + (m.simulado == 1 ? ' <small>(prueba)</small>' : '') + '</td>' +
+        (m.simulado == 1 ? ' <small>(prueba)</small>' : '') +
+        (det ? '<div class="tk-det"><small class="tk-det-t">' + esc(det) + '</small><button type="button" class="tk-det-b" hidden>Ver completo</button></div>' : '') + '</td>' +
         '<td class="' + (m.importe < 0 ? 'neg' : 'pos') + '">' + (m.importe > 0 ? '+' : '') + fmt(m.importe) + '</td><td><small>saldo ' + fmt(m.saldo_despues) + '</small></td></tr>';
     });
     h += '</tbody></table></div></div>';
     root.innerHTML = h;
+
+    // Detalle de cada pago: una línea; si no cabe, botón «Ver completo».
+    root.querySelectorAll('.tk-det').forEach(function (d) {
+      var t = d.querySelector('.tk-det-t'), b = d.querySelector('.tk-det-b');
+      if (t.scrollHeight > t.clientHeight + 1) {
+        b.hidden = false;
+        b.onclick = function () {
+          var abierto = d.classList.toggle('abierto');
+          b.textContent = abierto ? 'Ver menos' : 'Ver completo';
+        };
+      }
+    });
 
     root.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { recargar(+b.dataset.r); }; });
     root.querySelector('#tk-libre-b').onclick = function () { var v = +root.querySelector('#tk-libre').value; if (v) recargar(v); };
