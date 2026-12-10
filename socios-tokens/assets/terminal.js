@@ -88,8 +88,7 @@
       var ok = s.saldo >= total();
       var nombre = esc(s.socio) + (s.numero ? ' · nº ' + esc(s.numero) : '');
       if (ok) {
-        resultado('<div class="tk-msg ok"><strong>' + nombre + '</strong><br>Saldo: ' + fmt(s.saldo) + ' tokens</div>' +
-          '<button class="tk-pri" id="tk-conf">Confirmar cobro de ' + fmt(total()) + '</button>');
+        resultado('<div class="tk-msg ok"><strong>' + nombre + '</strong><br>Saldo: ' + fmt(s.saldo) + ' tokens</div>');
       } else {
         resultado('<div class="tk-msg err"><strong>Saldo insuficiente</strong>' +
           '<br>Socio: ' + nombre +
@@ -97,7 +96,13 @@
           '<br>A cobrar: ' + fmt(total()) + ' tokens' +
           '<br>Faltante: <strong>' + fmt(total() - s.saldo) + ' tokens</strong></div>');
       }
-      var c = root.querySelector('#tk-conf'); if (c) c.onclick = function () { cobrar(codigo); };
+      // Un solo botón: primero identifica al socio; si hay saldo, el mismo botón confirma el cobro.
+      var b = root.querySelector('#tk-cobrar');
+      if (b) {
+        b.textContent = ok ? 'Confirmar cobro de ' + fmt(total()) + ' tokens' : 'Cobrar';
+        b.disabled = !ok;
+        b.onclick = ok ? function () { cobrar(codigo); } : function () { consultar(root.querySelector('#tk-cod').value); };
+      }
     }).catch(function (e) { resultado('<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'); });
   }
 
