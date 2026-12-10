@@ -31,3 +31,9 @@
 .tk-total{margin:0 0 .2em}
 .tk-pedido:empty{display:none}
 @media (max-width:700px){.tk-opbar{position:static;flex-direction:row;justify-content:space-between;color:inherit;width:100%}.tk-opbar button{border-color:var(--tk-c)}}
+
+/* Vista de administrador: dos bloques separados */
+.tk-bloque{border:1px solid #dde3ee;border-radius:12px;padding:1.2em 1.4em;margin:0 auto 2em;max-width:900px;background:#fff}
+.tk-bloque-t{margin:0 0 .2em;color:#1e284c}
+.tk-bloque-d{margin:0 0 1em;color:#555;font-size:15px}
+.tk-bloque .tk{max-width:none}

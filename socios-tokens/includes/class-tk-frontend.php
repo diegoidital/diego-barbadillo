@@ -15,6 +15,15 @@ class TK_Frontend {
 	 * y el socio ve su saldo, la recarga y el historial.
 	 */
 	public static function router() {
+		if ( is_user_logged_in() && current_user_can( 'tk_gestionar' ) ) {
+			// Administrador: las dos partes, separadas y explicadas.
+			return '<div class="tk-bloque"><h2 class="tk-bloque-t">Cobros</h2>'
+				. '<p class="tk-bloque-d">Lo que ve el personal que cobra en la barra: elige productos, identifica al socio con su tarjeta o código y cobra.</p>'
+				. self::terminal() . '</div>'
+				. '<div class="tk-bloque"><h2 class="tk-bloque-t">Área de socio</h2>'
+				. '<p class="tk-bloque-d">Lo que ve cada socio al entrar: su saldo, la recarga y el historial de gastos. Aquí se muestran los datos de tu propia cuenta.</p>'
+				. self::area_socio() . '</div>';
+		}
 		if ( is_user_logged_in() && current_user_can( 'tk_cobrar' ) ) {
 			return self::terminal();
 		}
