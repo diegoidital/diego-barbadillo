@@ -82,9 +82,17 @@
     root.querySelector('#tk-cod').value = codigo;
     api('/terminal/consultar', 'POST', { codigo: codigo }).then(function (s) {
       var ok = s.saldo >= total();
-      resultado('<div class="tk-msg ' + (ok ? 'ok' : 'err') + '"><strong>' + esc(s.socio) + '</strong>' + (s.numero ? ' · nº ' + esc(s.numero) : '') +
-        '<br>Saldo: ' + fmt(s.saldo) + ' tokens' + (ok ? '' : '<br>Saldo insuficiente. Puede recargar desde su móvil y volver a intentarlo.') + '</div>' +
-        (ok ? '<button class="tk-pri" id="tk-conf">Confirmar cobro de ' + fmt(total()) + '</button>' : ''));
+      var nombre = esc(s.socio) + (s.numero ? ' · nº ' + esc(s.numero) : '');
+      if (ok) {
+        resultado('<div class="tk-msg ok"><strong>' + nombre + '</strong><br>Saldo: ' + fmt(s.saldo) + ' tokens</div>' +
+          '<button class="tk-pri" id="tk-conf">Confirmar cobro de ' + fmt(total()) + '</button>');
+      } else {
+        resultado('<div class="tk-msg err"><strong>Saldo insuficiente</strong>' +
+          '<br>Socio: ' + nombre +
+          '<br>Saldo: ' + fmt(s.saldo) + ' tokens' +
+          '<br>A cobrar: ' + fmt(total()) + ' tokens' +
+          '<br>Faltante: <strong>' + fmt(total() - s.saldo) + ' tokens</strong></div>');
+      }
       var c = root.querySelector('#tk-conf'); if (c) c.onclick = function () { cobrar(codigo); };
     }).catch(function (e) { resultado('<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'); });
   }
