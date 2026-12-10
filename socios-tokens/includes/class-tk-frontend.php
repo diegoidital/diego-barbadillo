@@ -63,7 +63,7 @@ class TK_Frontend {
 		if ( ! current_user_can( 'tk_cobrar' ) ) {
 			return '<p>Acceso solo para operadores. <a href="' . esc_url( wp_login_url( get_permalink() ) ) . '">Iniciar sesión</a></p>';
 		}
-		self::assets( 'terminal', array() );
+		self::assets( 'terminal', array( 'categorias' => tk_categorias() ) );
 		return '<div id="tk-terminal" class="tk">Cargando…</div>';
 	}
 }

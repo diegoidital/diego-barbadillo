@@ -22,13 +22,25 @@
 
   function pintar() {
     var h = '<div class="tk-opbar"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno" title="Resumen de lo cobrado por este operador desde que abrió la página">Cierre de turno</button></div>';
-    h += '<div class="tk-term"><div><div class="tk-grid">';
+    h += '<div class="tk-term"><div class="tk-carta">';
+    // Agrupar por categoría, en el orden de Tokens → Ajustes.
+    var grupos = {}, orden = (TKT.categorias || []).slice();
     productos.forEach(function (p) {
-      h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + ' tokens</small>' +
-        (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') + '</button>';
+      var c = p.categoria || 'Otros';
+      if (!grupos[c]) { grupos[c] = []; if (orden.indexOf(c) < 0) orden.push(c); }
+      grupos[c].push(p);
+    });
+    orden.forEach(function (c) {
+      if (!grupos[c]) return;
+      h += '<h4 class="tk-cat">' + esc(c) + '</h4><div class="tk-grid">';
+      grupos[c].forEach(function (p) {
+        h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + (p.precio === 100 ? ' token' : ' tokens') + '</small>' +
+          (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') + '</button>';
+      });
+      h += '</div>';
     });
     if (!productos.length) h += '<p>No hay productos.<br>Añádelos en:<br>Tokens → Productos</p>';
-    h += '</div></div><div>';
+    h += '</div><div>';
     h += '<table class="tk-pedido">';
     productos.forEach(function (p) {
       if (carrito[p.id]) h += '<tr><td>' + carrito[p.id] + '× ' + esc(p.nombre) + '</td><td>' + fmt(carrito[p.id] * p.precio) + '</td><td><button data-q="' + p.id + '">−</button></td></tr>';

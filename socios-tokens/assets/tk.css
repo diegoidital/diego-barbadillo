@@ -46,3 +46,7 @@
 .tk-acciones #tk-cobrar{min-width:8em}
 .tk-acciones #tk-limpiar{margin-left:auto}
 .tk-qr-big{font-size:1.3em;text-align:center;padding:1em;letter-spacing:.05em}
+
+/* 0.1.7: carta agrupada por categoría */
+.tk-cat{margin:1.2em 0 .5em;padding-bottom:.3em;border-bottom:2px solid var(--tk-c);color:var(--tk-c);font-size:1em;text-transform:uppercase;letter-spacing:.06em}
+.tk-carta .tk-cat:first-child{margin-top:0}
