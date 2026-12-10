@@ -63,7 +63,7 @@
     // Detalle de cada pago: una línea; si no cabe, botón «Ver completo».
     root.querySelectorAll('.tk-det').forEach(function (d) {
       var t = d.querySelector('.tk-det-t'), b = d.querySelector('.tk-det-b');
-      if (t.scrollHeight > t.clientHeight + 1) {
+      if (t.scrollWidth > t.clientWidth + 1) {
         b.hidden = false;
         b.onclick = function () {
           var abierto = d.classList.toggle('abierto');
