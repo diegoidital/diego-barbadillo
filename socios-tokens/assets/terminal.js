@@ -43,23 +43,24 @@
     h += '</div><div>';
     h += '<table class="tk-pedido">';
     productos.forEach(function (p) {
-      if (carrito[p.id]) h += '<tr><td>' + carrito[p.id] + '× ' + esc(p.nombre) + '</td><td>' + fmt(carrito[p.id] * p.precio) + '</td><td><button data-q="' + p.id + '">−</button></td></tr>';
+      if (carrito[p.id]) h += '<tr><td>' + carrito[p.id] + '× ' + esc(p.nombre) + '</td><td>' + fmt(carrito[p.id] * p.precio) + '</td><td><button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
     });
-    h += '</table><div class="tk-total">' + fmt(total()) + ' tokens</div>';
+    h += '</table><div class="tk-totalrow"><div class="tk-total">' + fmt(total()) + ' tokens</div>' +
+      (total() ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
     h += '<h3>Tarjeta o QR del socio</h3><div class="tk-row"><input id="tk-cod" placeholder="Código de tarjeta o QR" style="flex:1" autocomplete="off"></div>';
     h += '<div class="tk-row" style="margin-top:.5em">';
     if ('NDEFReader' in window) h += '<button id="tk-nfc">Leer tarjeta (NFC)</button>';
     if ('BarcodeDetector' in window && navigator.mediaDevices) h += '<button id="tk-cam">Escanear QR</button>';
     h += '</div><video id="tk-video" hidden playsinline></video>';
-    h += '<hr class="tk-sep">';
     h += '<div id="tk-res"></div>';
-    h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (total() ? '' : ' disabled') + '>Cobrar</button><button id="tk-limpiar">Vaciar</button></p>';
+    h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (total() ? '' : ' disabled') + '>Cobrar</button></p>';
     h += '</div></div>';
     root.innerHTML = h;
 
     root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.p] = (carrito[b.dataset.p] || 0) + 1; clave = null; pintar(); }; });
-    root.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.q]--; if (!carrito[b.dataset.q]) delete carrito[b.dataset.q]; clave = null; pintar(); }; });
-    root.querySelector('#tk-limpiar').onclick = function () { carrito = {}; clave = null; pintar(); };
+    root.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { delete carrito[b.dataset.q]; clave = null; pintar(); }; });
+    var limpiar = root.querySelector('#tk-limpiar');
+    if (limpiar) limpiar.onclick = function () { carrito = {}; clave = null; pintar(); };
     root.querySelector('#tk-cobrar').onclick = function () { consultar(root.querySelector('#tk-cod').value); };
     root.querySelector('#tk-cod').onkeydown = function (e) { if (e.key === 'Enter') consultar(this.value); };
     root.querySelector('#tk-turno').onclick = turno;

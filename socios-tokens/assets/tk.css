@@ -10,7 +10,7 @@
 .tk-sim{background:#eef4ff;border-left:4px solid var(--tk-c);padding:.6em .9em;margin:.6em 0}
 .tk-row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .tk table{width:100%;border-collapse:collapse}
-.tk td,.tk th{padding:.4em;border-bottom:1px solid #eee;text-align:left}
+.tk th{padding:.4em;border-bottom:1px solid #eee;text-align:left}
 .tk .pos{color:var(--tk-ok)}.tk .neg{color:var(--tk-err)}
 .tk-msg{padding:.7em 1em;border-radius:8px;margin:.6em 0}
 .tk-msg.ok{background:#e7f6ec;color:var(--tk-ok)}.tk-msg.err{background:#fdecea;color:var(--tk-err)}
@@ -41,12 +41,15 @@
 /* 0.1.6: textos dentro de los botones, más aire entre carta y cobro */
 .tk-grid button{overflow-wrap:anywhere;hyphens:auto;min-width:0;line-height:1.25}
 .tk-term{column-gap:3em}
-.tk-sep{border:0;border-top:1px solid #e3e3e3;margin:1.4em 0 1em}
-.tk-acciones{margin-top:0}
 .tk-acciones #tk-cobrar{min-width:8em}
-.tk-acciones #tk-limpiar{margin-left:auto}
 .tk-qr-big{font-size:1.3em;text-align:center;padding:1em;letter-spacing:.05em}
 
 /* 0.1.7: carta agrupada por categoría */
-.tk-cat{margin:1.2em 0 .5em;padding-bottom:.3em;border-bottom:2px solid var(--tk-c);color:var(--tk-c);font-size:1em;text-transform:uppercase;letter-spacing:.06em}
+.tk-cat{margin:1.2em 0 .5em;padding-bottom:.3em;color:var(--tk-c);font-size:1em;text-transform:uppercase;letter-spacing:.06em}
 .tk-carta .tk-cat:first-child{margin-top:0}
+
+/* 0.1.8: pedido sin fondos ni bordes, Vaciar junto al total */
+.tk td,.tk tr:hover td,.tk tr:nth-child(odd) td,.tk tr:nth-child(even) td{padding:.4em;text-align:left;background:none!important;border:0!important}
+.tk-acciones{margin-top:5%}
+.tk-totalrow{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.tk .tk-x{border:0;background:none;color:var(--tk-err);font-size:1.3em;line-height:1;padding:.1em .4em}
