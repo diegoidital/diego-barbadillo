@@ -1,0 +1,735 @@
+{
+ "version": "0.4",
+ "title": "Falla Ribera - 3-patrocinadores",
+ "type": "section",
+ "content": [
+  {
+   "id": "aee3a49",
+   "elType": "section",
+   "isInner": false,
+   "settings": {
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "0",
+     "bottom": "60",
+     "left": "0",
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "1b0a6de",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "aa88a13",
+       "elType": "widget",
+       "widgetType": "image",
+       "settings": {
+        "image": {
+         "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/BNR_800x300_FALLAS_X_X_X_X_X_X_X_X_V1_X.jpg",
+         "id": ""
+        },
+        "image_size": "full",
+        "align": "center",
+        "link_to": "custom",
+        "link": {
+         "url": "https://www.movistar.es",
+         "is_external": "on",
+         "nofollow": "on"
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "476004a",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "PATROCINADORES PRINCIPALES",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "d724b76",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "0ec204b",
+       "elType": "widget",
+       "widgetType": "button",
+       "settings": {
+        "text": "SER PATROCINADOR",
+        "link": {
+         "url": "#contacto"
+        },
+        "align": "center",
+        "background_color": "#771613",
+        "button_text_color": "#ffffff",
+        "border_radius": {
+         "unit": "px",
+         "top": 3,
+         "right": 3,
+         "bottom": 3,
+         "left": 3,
+         "isLinked": true
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "1ae610e",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "0176d48",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "664783d",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/logomovistar2026.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "0b4c283",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "455a6af",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/ganaenergia.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "06a08ab",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "3ea64c7",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/lelemanlogo.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "249503f",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "2a78e6a",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2025/02/turkish.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "b7549bf",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "134e053",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2025/02/amstel1-1.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "840f3a1",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "PATROCINADORES",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "942c862",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "a32090f",
+       "elType": "widget",
+       "widgetType": "button",
+       "settings": {
+        "text": "SER PATROCINADOR",
+        "link": {
+         "url": "#contacto"
+        },
+        "align": "center",
+        "background_color": "#771613",
+        "button_text_color": "#ffffff",
+        "border_radius": {
+         "unit": "px",
+         "top": 3,
+         "right": 3,
+         "bottom": 3,
+         "left": 3,
+         "isLinked": true
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "f74caf7",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "6dd03c2",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "f4139d7",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2025/02/nexus1.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "5e9cc2e",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "67a7931",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/logodelinatur.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "91349fa",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "d8dd6f7",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2025/02/idital1.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "aca8e45",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "bf7237f",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/reinslogo.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "073638f",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "a606c62",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2025/02/sasegur1.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9d50029",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "EMPRESAS COLABORADORAS",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "56d85b9",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "aed41ba",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "7a114a5",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "1095119",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/dacsalogo.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "ea519bc",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "c72eb65",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/alvaromolinerlogo.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "1ae8b78",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "1fdc9f9",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/viladraulogo.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "a934da4",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "f014916",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/familycashlogo.webp",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "915a46f",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "f14af9b",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/02/103205016095.256x256.jpeg",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7b8d743",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "SUBVENCIONES",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "8c5f13a",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "412ee58",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "54e8f81",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": []
+        },
+        {
+         "id": "690f248",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "4885c79",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2024/02/logo-festes-i-tradicions-cuadrado.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "1b521d5",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "0a89db5",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2024/02/logo-festes-i-tradicions-horizontal-1.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "df2f20f",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "7a20afd",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2023/01/LOGO_DIPUTACIO.jpeg",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "93133a7",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 20,
+          "_inline_size": null
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

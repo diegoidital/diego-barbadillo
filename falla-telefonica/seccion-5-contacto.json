@@ -1,0 +1,172 @@
+{
+ "version": "0.4",
+ "title": "Falla Ribera - 5-contacto",
+ "type": "section",
+ "content": [
+  {
+   "id": "314c6c2",
+   "elType": "section",
+   "isInner": false,
+   "settings": {
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "0",
+     "bottom": "60",
+     "left": "0",
+     "isLinked": false
+    },
+    "_element_id": "contacto",
+    "background_background": "classic",
+    "background_color": "#1e284c"
+   },
+   "elements": [
+    {
+     "id": "3b17e90",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "6012a84",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "CONTACTA CON NOSOTROS",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#ffffff",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "62d7ea4",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "265927d",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "859e5f6",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 50,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "aa29de7",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<h4>Falla Ribera y Convento Santa Clara<br />(Falla Telefónica)</h4>",
+            "text_color": "#ffffff"
+           },
+           "elements": []
+          },
+          {
+           "id": "85e46e7",
+           "elType": "widget",
+           "widgetType": "icon-list",
+           "settings": {
+            "icon_list": [
+             {
+              "_id": "9569cb7",
+              "text": "963 52 14 14",
+              "selected_icon": {
+               "value": "fas fa-phone-alt",
+               "library": "fa-solid"
+              },
+              "link": {
+               "url": "tel:+34963521414"
+              }
+             },
+             {
+              "_id": "1af6820",
+              "text": "C/. Ribera 8, Valencia (España)",
+              "selected_icon": {
+               "value": "fas fa-map-marker-alt",
+               "library": "fa-solid"
+              }
+             },
+             {
+              "_id": "18caa62",
+              "text": "medios@fallatelefonica.es",
+              "selected_icon": {
+               "value": "fas fa-envelope",
+               "library": "fa-solid"
+              },
+              "link": {
+               "url": "mailto:medios@fallatelefonica.es"
+              }
+             }
+            ],
+            "icon_color": "#D78A1E",
+            "text_color": "#ffffff"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "8529300",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 50,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "e76d26d",
+           "elType": "widget",
+           "widgetType": "shortcode",
+           "settings": {
+            "shortcode": "[formidable id=\"1\"]"
+           },
+           "elements": []
+          },
+          {
+           "id": "25060ca",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "text_color": "#ffffff",
+            "editor": "<p><strong>INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS PERSONALES</strong></p><p><strong>Responsable:</strong> ASOCIACIÓN FALLA RIBERA CONVENTO SANTA CLARA</p><p><strong>Finalidad:</strong> responderle a la consulta realizada, así como para enviarle, información comercial de nuestros productos y servicios.</p><p><strong>Legitimación:</strong> su propio consentimiento, el interés legítimo.</p><p><strong>Destinatario:</strong> no cederemos sus datos a terceros, salvo obligación legal.</p><p><strong>Derechos:</strong> puede ejercitar los derechos de acceso, rectificación o supresión de datos, así como disponer de otros derechos en protecciondatos@fallatelefonica.es</p><p>Así mismo, le informamos que si no desea recibir información comercial de nuestros productos y servicios nos lo comunique en el cuerpo del mensaje (en el formulario anterior) o nos escriba a la dirección electrónica señalada en el párrafo anterior.</p><p><strong>Información adicional:</strong> <a href=\"https://www.fallatelefonica.es\">www.fallatelefonica.es</a></p>"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

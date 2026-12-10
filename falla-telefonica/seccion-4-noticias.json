@@ -1,0 +1,111 @@
+{
+ "version": "0.4",
+ "title": "Falla Ribera - 4-noticias",
+ "type": "section",
+ "content": [
+  {
+   "id": "08e63ab",
+   "elType": "section",
+   "isInner": false,
+   "settings": {
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "0",
+     "bottom": "60",
+     "left": "0",
+     "isLinked": false
+    },
+    "_element_id": "noticias"
+   },
+   "elements": [
+    {
+     "id": "9232471",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "dc8183a",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "ÚLTIMAS NOTICIAS",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "2cfcac1",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "0a86db1",
+       "elType": "widget",
+       "widgetType": "posts",
+       "settings": {
+        "_skin": "classic",
+        "classic_columns": "3",
+        "classic_columns_tablet": "2",
+        "classic_columns_mobile": "1",
+        "posts_per_page": 3,
+        "classic_show_excerpt": "yes",
+        "classic_read_more_text": "Leer más",
+        "classic_row_gap": {
+         "unit": "px",
+         "size": 35
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "175f87f",
+       "elType": "widget",
+       "widgetType": "button",
+       "settings": {
+        "text": "VER MÁS",
+        "link": {
+         "url": "https://www.fallatelefonica.es/blog/"
+        },
+        "align": "center",
+        "background_color": "#771613",
+        "button_text_color": "#ffffff",
+        "border_radius": {
+         "unit": "px",
+         "top": 3,
+         "right": 3,
+         "bottom": 3,
+         "left": 3,
+         "isLinked": true
+        }
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

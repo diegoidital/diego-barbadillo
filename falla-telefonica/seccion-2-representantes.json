@@ -1,0 +1,372 @@
+{
+ "version": "0.4",
+ "title": "Falla Ribera - 2-representantes",
+ "type": "section",
+ "content": [
+  {
+   "id": "5e782fd",
+   "elType": "section",
+   "isInner": false,
+   "settings": {
+    "padding": {
+     "unit": "px",
+     "top": "60",
+     "right": "0",
+     "bottom": "60",
+     "left": "0",
+     "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#f8f7f7"
+   },
+   "elements": [
+    {
+     "id": "5116ac7",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "a2e3869",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "CONOCE A NUESTROS REPRESENTANTES",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "402eed0",
+       "elType": "widget",
+       "widgetType": "divider",
+       "settings": {
+        "width": {
+         "unit": "px",
+         "size": 80
+        },
+        "align": "center",
+        "color": "#D78A1E",
+        "weight": {
+         "unit": "px",
+         "size": 3
+        }
+       },
+       "elements": []
+      },
+      {
+       "id": "6074b3f",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "2027",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#D78A1E",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "2a86de5",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "2a95d2d",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 50,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "69a0d68",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/elementor/thumbs/FM27-scaled-rwvelz0h2kf0fu6ugqogq17my8xaf9fqblczcirjbg.jpeg",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          },
+          {
+           "id": "68c083d",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Mabel<br>Vidal Aguilar",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#1e284c",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          },
+          {
+           "id": "ac598f8",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Fallera Mayor",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#771613",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "cb295fe",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 50,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "903ced7",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/elementor/thumbs/P27-scaled-rwvemd41x2yb9zmd6erv9fnjv0zsmpzpdj59jo6mq4.jpg",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          },
+          {
+           "id": "1bc2193",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Marcos<br>Chico Belda",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#1e284c",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          },
+          {
+           "id": "08bfeed",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Presidente",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#771613",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "34a61fb",
+       "elType": "widget",
+       "widgetType": "heading",
+       "settings": {
+        "title": "Monumentos",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#1e284c",
+        "typography_typography": "custom",
+        "typography_font_family": "Playfair Display",
+        "typography_font_weight": "700"
+       },
+       "elements": []
+      },
+      {
+       "id": "31646c8",
+       "elType": "section",
+       "isInner": true,
+       "settings": {},
+       "elements": [
+        {
+         "id": "97606dc",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 50,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "5af5c40",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "All you need is love",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#1e284c",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          },
+          {
+           "id": "296b07f",
+           "elType": "widget",
+           "widgetType": "divider",
+           "settings": {
+            "width": {
+             "unit": "px",
+             "size": 80
+            },
+            "align": "center",
+            "color": "#D78A1E",
+            "weight": {
+             "unit": "px",
+             "size": 3
+            }
+           },
+           "elements": []
+          },
+          {
+           "id": "9a5e5f3",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/11/Boceto-Falla-Grande.jpeg",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          },
+          {
+           "id": "c563038",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Miguel Santaeulalia",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#771613",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "e6111dc",
+         "elType": "column",
+         "isInner": true,
+         "settings": {
+          "_column_size": 50,
+          "_inline_size": null
+         },
+         "elements": [
+          {
+           "id": "60996d5",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "No hi ha festa… Sense Dolç",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#1e284c",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          },
+          {
+           "id": "d4485b2",
+           "elType": "widget",
+           "widgetType": "divider",
+           "settings": {
+            "width": {
+             "unit": "px",
+             "size": 80
+            },
+            "align": "center",
+            "color": "#D78A1E",
+            "weight": {
+             "unit": "px",
+             "size": 3
+            }
+           },
+           "elements": []
+          },
+          {
+           "id": "74b52b9",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://www.fallatelefonica.es/wp-content/uploads/2026/11/Boceto-Falla-Infantil1.png",
+             "id": ""
+            },
+            "image_size": "full",
+            "align": "center"
+           },
+           "elements": []
+          },
+          {
+           "id": "a560c90",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Javier Álvarez-Sala",
+            "header_size": "h4",
+            "align": "center",
+            "title_color": "#771613",
+            "typography_typography": "custom",
+            "typography_font_family": "Playfair Display",
+            "typography_font_weight": "700"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

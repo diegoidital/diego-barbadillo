@@ -1,0 +1,46 @@
+{
+ "version": "0.4",
+ "title": "Falla Ribera - 6-mapa",
+ "type": "section",
+ "content": [
+  {
+   "id": "dce8c18",
+   "elType": "section",
+   "isInner": false,
+   "settings": {
+    "layout": "full_width",
+    "gap": "no"
+   },
+   "elements": [
+    {
+     "id": "2d60e69",
+     "elType": "column",
+     "isInner": false,
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "8089cfb",
+       "elType": "widget",
+       "widgetType": "google_maps",
+       "settings": {
+        "address": "Falla Ribera, Calle Ribera, Valencia",
+        "zoom": {
+         "unit": "px",
+         "size": 16
+        },
+        "height": {
+         "unit": "px",
+         "size": 400
+        }
+       },
+       "elements": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
