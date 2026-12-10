@@ -57,22 +57,26 @@ class TK_Admin {
 
 		switch ( $a ) {
 			case 'producto':
+				$cats = tk_categorias();
 				$data = array(
 					'nombre'    => sanitize_text_field( $p['nombre'] ),
 					'precio'    => self::cents( $p['precio'] ),
-					'categoria' => sanitize_text_field( $p['categoria'] ),
-					'orden'     => (int) $p['orden'],
-					'activo'    => empty( $p['activo'] ) ? 0 : 1,
+					'categoria' => in_array( $p['categoria'], $cats, true ) ? $p['categoria'] : '',
 				);
-				if ( '' === $data['nombre'] || $data['precio'] <= 0 ) {
-					self::back( 'tk-productos', 'Nombre y precio son obligatorios.' );
+				if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
+					self::back( 'tk-productos', 'Nombre, tokens y categoría son obligatorios.' );
 				}
 				if ( ! empty( $p['id'] ) ) {
 					$wpdb->update( TK_DB::t( 'productos' ), $data, array( 'id' => (int) $p['id'] ) );
 				} else {
-					$wpdb->insert( TK_DB::t( 'productos' ), $data );
+					$wpdb->insert( TK_DB::t( 'productos' ), $data + array( 'activo' => 1, 'orden' => 0 ) );
 				}
 				self::back( 'tk-productos', 'Producto guardado.' );
+				break;
+
+			case 'producto_estado':
+				$wpdb->update( TK_DB::t( 'productos' ), array( 'activo' => empty( $p['activo'] ) ? 0 : 1 ), array( 'id' => (int) $p['id'] ) );
+				self::back( 'tk-productos', empty( $p['activo'] ) ? 'Producto retirado de la carta.' : 'Producto vuelto a la carta.' );
 				break;
 
 			case 'tarjeta':
@@ -128,6 +132,7 @@ class TK_Admin {
 					'recarga_max'     => max( 100, self::cents( $p['recarga_max'] ) ),
 					'recarga_rapidas' => preg_replace( '/[^0-9,]/', '', $p['recarga_rapidas'] ),
 					'aviso_saldo'     => self::cents( $p['aviso_saldo'] ),
+					'categorias'      => implode( ',', array_filter( array_map( 'trim', explode( ',', sanitize_text_field( $p['categorias'] ) ) ) ) ),
 				) );
 				self::back( 'tk-ajustes', 'Ajustes guardados.' );
 				break;
@@ -170,24 +175,37 @@ class TK_Admin {
 	public static function page_productos() {
 		global $wpdb;
 		$edit = ! empty( $_GET['editar'] ) ? $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d', (int) $_GET['editar'] ), ARRAY_A ) : null;
-		$rows = $wpdb->get_results( 'SELECT * FROM ' . TK_DB::t( 'productos' ) . ' ORDER BY activo DESC, categoria, orden, nombre', ARRAY_A );
+		$rows = $wpdb->get_results( 'SELECT * FROM ' . TK_DB::t( 'productos' ) . ' ORDER BY activo DESC, categoria, nombre', ARRAY_A );
+		$cats = tk_categorias();
 		echo '<div class="wrap"><h1>Productos</h1>';
 		self::notice();
+		echo '<h2>' . ( $edit ? 'Editar producto' : 'Nuevo producto' ) . '</h2>';
 		self::form_open( 'producto' );
 		echo '<input type="hidden" name="id" value="' . esc_attr( $edit['id'] ?? '' ) . '">';
-		echo '<p><input name="nombre" placeholder="Nombre (p. ej. Comida domingo)" required value="' . esc_attr( $edit['nombre'] ?? '' ) . '"> ';
-		echo '<input name="precio" placeholder="Precio en tokens" required size="10" value="' . esc_attr( $edit ? tk_fmt( $edit['precio'] ) : '' ) . '"> ';
-		echo '<input name="categoria" placeholder="Categoría" value="' . esc_attr( $edit['categoria'] ?? '' ) . '"> ';
-		echo '<input name="orden" type="number" size="4" placeholder="Orden" value="' . esc_attr( $edit['orden'] ?? 0 ) . '"> ';
-		echo '<label><input type="checkbox" name="activo" value="1" ' . checked( $edit ? (int) $edit['activo'] : 1, 1, false ) . '> Activo</label> ';
-		submit_button( $edit ? 'Guardar cambios' : 'Añadir producto', 'primary', 'submit', false );
-		echo '</p></form>';
-		echo '<table class="widefat striped"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th><th></th></tr></thead><tbody>';
-		foreach ( $rows as $r ) {
-			echo '<tr><td>' . esc_html( $r['nombre'] ) . '</td><td>' . esc_html( $r['categoria'] ) . '</td><td>' . esc_html( tk_fmt( $r['precio'] ) ) . '</td><td>' . ( $r['activo'] ? 'Activo' : 'Inactivo' ) . '</td>';
-			echo '<td><a href="' . esc_url( add_query_arg( array( 'page' => 'tk-productos', 'editar' => $r['id'] ), admin_url( 'admin.php' ) ) ) . '">Editar</a></td></tr>';
+		echo '<table class="form-table" role="presentation">';
+		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required value="' . esc_attr( $edit['nombre'] ?? '' ) . '"></td></tr>';
+		echo '<tr><th><label for="tk-precio">Tokens</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12" required value="' . esc_attr( $edit ? tk_fmt( $edit['precio'] ) : '' ) . '"> <span class="description">Lo que cuesta. 1 token = 1 €.</span></td></tr>';
+		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>';
+		foreach ( $cats as $c ) {
+			echo '<option value="' . esc_attr( $c ) . '"' . selected( $edit['categoria'] ?? '', $c, false ) . '>' . esc_html( $c ) . '</option>';
 		}
-		echo '</tbody></table></div>';
+		echo '</select> <span class="description">Las categorías se cambian en Tokens → Ajustes.</span></td></tr>';
+		echo '</table>';
+		submit_button( 'Guardar', 'primary', 'submit', false );
+		if ( $edit ) {
+			echo ' <a class="button" href="' . esc_url( admin_url( 'admin.php?page=tk-productos' ) ) . '">Cancelar</a>';
+		}
+		echo '</form>';
+		echo '<h2>Carta</h2><table class="widefat striped"><thead><tr><th>Producto</th><th>Categoría</th><th>Tokens</th><th>Estado</th><th></th></tr></thead><tbody>';
+		foreach ( $rows as $r ) {
+			echo '<tr><td>' . esc_html( $r['nombre'] ) . '</td><td>' . esc_html( $r['categoria'] ) . '</td><td>' . esc_html( tk_fmt( $r['precio'] ) ) . '</td><td>' . ( $r['activo'] ? 'En la carta' : 'Retirado' ) . '</td><td>';
+			echo '<a class="button button-small" href="' . esc_url( add_query_arg( array( 'page' => 'tk-productos', 'editar' => $r['id'] ), admin_url( 'admin.php' ) ) ) . '">Editar</a> ';
+			self::form_open( 'producto_estado' );
+			echo '<input type="hidden" name="id" value="' . (int) $r['id'] . '"><input type="hidden" name="activo" value="' . ( $r['activo'] ? '' : '1' ) . '">';
+			submit_button( $r['activo'] ? 'Retirar' : 'Volver a la carta', 'small', 'submit', false );
+			echo '</form></td></tr>';
+		}
+		echo '</tbody></table><style>.widefat form{display:inline}</style></div>';
 	}
 
 	public static function page_tarjetas() {
@@ -285,6 +303,7 @@ class TK_Admin {
 		echo '<tr><th>Recarga máxima (tokens)</th><td><input name="recarga_max" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_max' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Botones rápidos</th><td><input name="recarga_rapidas" value="' . esc_attr( tk_setting( 'recarga_rapidas' ) ) . '"> <span class="description">Separados por comas</span></td></tr>';
 		echo '<tr><th>Aviso de poco saldo (igual o menor que, en tokens)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
+		echo '<tr><th>Categorías de productos</th><td><input name="categorias" class="regular-text" value="' . esc_attr( tk_setting( 'categorias' ) ) . '"> <span class="description">Separadas por comas. Aparecen en el desplegable de Productos.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar' );
 		echo '</form>';
