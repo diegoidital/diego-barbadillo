@@ -115,7 +115,10 @@ class TK_Login {
 			$u = wp_get_current_user();
 			return '<div class="tk tk-login" id="tk-login"><p class="tk-login-m">Hola, ' . esc_html( $u->first_name ?: $u->display_name ) . '</p>'
 				. '<div class="tk-login-b"><a class="tk-login-btn" href="' . esc_url( self::destino( $u ) ) . '">Ir a mi área</a>'
-				. '<a class="tk-login-sec" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">Salir</a></div></div>';
+				. '<a class="tk-login-sec" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">Salir</a></div>'
+				. ( self::es_admin( $u ) ? '<div class="tk-login-b tk-login-admin"><a class="tk-login-btn" href="' . esc_url( home_url( tk_setting( 'url_socios' ) ) ) . '">Acceso socios</a>'
+					. '<a class="tk-login-btn" href="' . esc_url( home_url( tk_setting( 'url_camareros' ) ) ) . '">Acceso camareros</a></div>' : '' )
+				. '</div>';
 		}
 		$msgs = array(
 			'error'  => array( 'err', 'Email o contraseña incorrectos.' ),
