@@ -17,7 +17,7 @@ class TK_Frontend {
 	public static function router() {
 		if ( is_user_logged_in() && current_user_can( 'tk_gestionar' ) ) {
 			// Administrador: las dos partes, separadas y explicadas.
-			return '<div class="tk-bloque"><h2 class="tk-bloque-t">Cobros</h2>'
+			return '<div class="tk-bloque"><h2 class="tk-bloque-t">Área camareros</h2>'
 				. '<p class="tk-bloque-d">Lo que ve el personal que cobra en la barra: elige productos, identifica al socio con su tarjeta o código y cobra.</p>'
 				. self::terminal() . '</div>'
 				. '<div class="tk-bloque"><h2 class="tk-bloque-t">Área de socio</h2>'
