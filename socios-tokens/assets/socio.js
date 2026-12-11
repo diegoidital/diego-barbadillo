@@ -206,12 +206,12 @@
         h += '</tr>';
       }
       h += '</tbody></table>';
-      h += '<div class="tk-cal-ley"><span class="apuntarse"></span>Apuntarse <span class="informativo"></span>Informativo <b>✔️</b> Apuntado</div>';
+      h += '<div class="tk-cal-ley"><span class="apuntarse"></span>Necesario apuntarse <span class="informativo"></span>Informativo</div>';
       // Lista del mes (útil en el móvil, donde las casillas son pequeñas).
       h += '<button type="button" class="tk-cal-t' + (listaAbierta ? ' abierta' : '') + '" aria-expanded="' + listaAbierta + '"><span>Eventos de ' + MESES[calM - 1].toLowerCase() + ' (' + r.eventos.length + ')</span><span class="tk-cat-f" aria-hidden="true">▾</span></button><div class="tk-cal-lista"' + (listaAbierta ? '' : ' hidden') + '>';
       if (!r.eventos.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
       r.eventos.forEach(function (e) {
-        h += '<button type="button" class="tk-ev ' + (apuntarse(e) ? 'tk-ev-apuntarse' : 'tk-ev-informativo') + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
+        h += '<button type="button" class="tk-ev ' + (apuntarse(e) ? 'tk-ev-apuntarse' : 'tk-ev-informativo') + (e.inscrito ? ' tk-ev-inscrito' : '') + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
           '<span class="tk-ev-tipo">' + (e.inscrito ? '✔️ Apuntado' : esc(tipoTxt(e))) + '</span>' + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
       });
       h += '</div>';
