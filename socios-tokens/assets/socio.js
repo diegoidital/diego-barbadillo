@@ -66,7 +66,7 @@
 
     h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '>' +
       '<p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
-      '<p><button id="tk-qr-b">Generar código nuevo</button> <small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
+      '<p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
 
     h += '<section class="tk-panel" data-panel="historial"' + (tab === 'historial' ? '' : ' hidden') + '><table class="tk-hist"><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';

@@ -284,3 +284,7 @@
 /* 0.7.5: bloque de recarga centrado */
 #tk-socio [data-panel="recargar"]{text-align:center}
 #tk-socio [data-panel="recargar"] .tk-row{justify-content:center}
+/* 0.7.6: botón de código nuevo centrado con el texto debajo; categorías más pequeñas */
+#tk-socio .tk-qr-gen{text-align:center}
+#tk-socio .tk-qr-gen small{display:block;margin-top:.4em}
+.tk .tk-cat{font-size:.85em}
