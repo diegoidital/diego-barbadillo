@@ -131,3 +131,9 @@
 /* 0.2.6: botones de recarga con el azul corporativo */
 #tk-socio .tk-pri,#tk-socio #tk-libre-b{background:#1F284B!important;border-color:#1F284B!important;color:#fff!important}
 #tk-socio .tk-pri:hover,#tk-socio #tk-libre-b:hover{opacity:.85}
+/* 0.2.9: aviso de inicio de sesión */
+.tk-login{text-align:center;padding:2em 0}
+.tk-login .tk-login-m{font-weight:600;color:#1F284B;margin:0 0 1.2em}
+.tk-login-b{display:flex;justify-content:center;gap:1.2em;flex-wrap:wrap}
+.tk-login .tk-login-btn{display:inline-block;background:#1F284B;color:#fff!important;border-radius:12px;padding:.55em 1.4em;font-weight:600;text-decoration:none!important}
+.tk-login .tk-login-btn:hover{opacity:.85}
