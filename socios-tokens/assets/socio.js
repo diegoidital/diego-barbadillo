@@ -177,6 +177,7 @@
   function cerrarPopup() { var m = document.querySelector('.tk-modal'); if (m) m.remove(); }
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrarPopup(); });
 
+  var listaAbierta = false;
   function calendario() {
     var box = root.querySelector('#tk-cal'); if (!box) return;
     api('/socio/eventos?mes=' + calY + '-' + pad(calM)).then(function (r) {
@@ -207,13 +208,20 @@
       h += '</tbody></table>';
       h += '<div class="tk-cal-ley"><span class="pago"></span>De pago <span class="inscripcion"></span>Hay que apuntarse <span class="informativo"></span>Informativo</div>';
       // Lista del mes (útil en el móvil, donde las casillas son pequeñas).
-      h += '<h4 class="tk-cal-t">Eventos de ' + MESES[calM - 1].toLowerCase() + '</h4>';
+      h += '<button type="button" class="tk-cal-t' + (listaAbierta ? ' abierta' : '') + '" aria-expanded="' + listaAbierta + '"><span>Eventos de ' + MESES[calM - 1].toLowerCase() + ' (' + r.eventos.length + ')</span><span class="tk-cat-f" aria-hidden="true">▾</span></button><div class="tk-cal-lista"' + (listaAbierta ? '' : ' hidden') + '>';
       if (!r.eventos.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
       r.eventos.forEach(function (e) {
-        h += '<button type="button" class="tk-ev tk-ev-' + esc(e.tipo) + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? '<br>' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
+        h += '<button type="button" class="tk-ev tk-ev-' + esc(e.tipo) + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
           (tipoTxt(e) || e.inscrito ? '<span class="tk-ev-tipo">' + esc(tipoTxt(e)) + (e.inscrito ? (tipoTxt(e) ? ' · ' : '') + '✓ Apuntado' : '') + '</span>' : '') + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
       });
+      h += '</div>';
       box.innerHTML = h;
+      var bt = box.querySelector('.tk-cal-t');
+      bt.onclick = function () {
+        listaAbierta = !listaAbierta;
+        box.querySelector('.tk-cal-lista').hidden = !listaAbierta;
+        bt.classList.toggle('abierta', listaAbierta); bt.setAttribute('aria-expanded', listaAbierta);
+      };
       box.querySelectorAll('[data-cm]').forEach(function (b) {
         b.onclick = function () { calM += +b.dataset.cm; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } calendario(); };
       });

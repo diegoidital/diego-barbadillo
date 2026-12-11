@@ -230,3 +230,9 @@
 .tk-modal .tk-pop-qr svg{width:220px;height:220px;max-width:100%}
 /* 0.6.2: «Tu saldo es de» en la misma línea */
 .tk-shead .tk-saldo-pre{display:inline;font-size:.5em;font-weight:400;margin:0 .15em 0 0;opacity:.95}
+/* 0.6.3: lista de eventos plegable; fecha y hora en una línea */
+.tk button.tk-cal-t{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #dfe2ea;border-radius:0;color:#1F284B;font-size:1.2em;font-weight:600;padding:.6em 0;margin:1.2em 0 .8em;cursor:pointer;text-align:left}
+.tk button.tk-cal-t:hover,.tk button.tk-cal-t:focus{background:none;color:#1F284B}
+.tk .tk-cal-t .tk-cat-f{transition:transform .2s}
+.tk .tk-cal-t.abierta .tk-cat-f{transform:rotate(180deg)}
+.tk .tk-ev-f{white-space:nowrap;min-width:9em}
