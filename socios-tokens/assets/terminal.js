@@ -38,7 +38,7 @@
       var enPedido = grupos[c].reduce(function (s, p) { return s + (carrito[p.id] || 0); }, 0);
       var abierta = !!abiertas[c];
       h += '<button type="button" class="tk-cat' + (abierta ? ' abierta' : '') + '" data-cat="' + esc(c) + '" aria-expanded="' + abierta + '">' +
-        '<span class="tk-cat-t">' + esc(c).replace(/\//g, '/<wbr>') + (enPedido ? ' <em class="tk-cat-n">' + enPedido + '</em>' : '') + '</span><span class="tk-cat-f" aria-hidden="true">▾</span></button>' +
+        '<span class="tk-cat-t">' + esc(c).replace(/\//g, '/<wbr>') + '</span><span class="tk-cat-f" aria-hidden="true">▾</span></button>' +
         '<div class="tk-grid"' + (abierta ? '' : ' hidden') + '>';
       grupos[c].forEach(function (p) {
         h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + (p.precio === 100 ? ' token' : ' tokens') + '</small>' +
