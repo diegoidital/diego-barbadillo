@@ -41,7 +41,14 @@
       h += '</div>';
     });
     if (!productos.length) h += '<p>No hay productos.<br>Añádelos en:<br>Tokens → Productos</p>';
-    h += '</div><div class="tk-cobro">';
+    h += '</div><div class="tk-cobro"><table class="tk-pedido">';
+    productos.forEach(function (p) {
+      var n = carrito[p.id];
+      if (n) h += '<tr><td>' + n + '× ' + esc(p.nombre) + '</td><td>' + fmt(n * p.precio) + '</td><td class="tk-ops">' +
+        (n > 1 ? '<button class="tk-menos" data-m="' + p.id + '" aria-label="Quitar uno">−</button>' : '') +
+        '<button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
+    });
+    h += '</table>';
     h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(total()) + ' tokens</div>' +
       (total() ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
     h += '<h3>Tarjeta o QR del socio</h3><div class="tk-row"><input id="tk-cod" placeholder="Código de tarjeta o QR" style="flex:1" autocomplete="off" value="' + esc(codigoSocio) + '"></div>';
@@ -51,14 +58,7 @@
     h += '</div><video id="tk-video" hidden playsinline></video>';
     h += '<div id="tk-res"></div>';
     h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (total() ? '' : ' disabled') + '>Cobrar</button></p>';
-    h += '</div><div class="tk-lineas"><table class="tk-pedido">';
-    productos.forEach(function (p) {
-      var n = carrito[p.id];
-      if (n) h += '<tr><td>' + n + '× ' + esc(p.nombre) + '</td><td>' + fmt(n * p.precio) + '</td><td class="tk-ops">' +
-        (n > 1 ? '<button class="tk-menos" data-m="' + p.id + '" aria-label="Quitar uno">−</button>' : '') +
-        '<button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
-    });
-    h += '</table>';
+
     h += '</div></div>';
     root.innerHTML = h;
 

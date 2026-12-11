@@ -7,6 +7,8 @@ class TK_Admin {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_tk_accion', array( __CLASS__, 'handle' ) );
+		add_action( 'wp_ajax_tk_producto_guardar', array( __CLASS__, 'ajax_guardar' ) );
+		add_action( 'wp_ajax_tk_producto_activo', array( __CLASS__, 'ajax_activo' ) );
 		add_action( 'show_user_profile', array( __CLASS__, 'user_fields' ) );
 		add_action( 'edit_user_profile', array( __CLASS__, 'user_fields' ) );
 		add_action( 'personal_options_update', array( __CLASS__, 'save_user_fields' ) );
@@ -57,23 +59,11 @@ class TK_Admin {
 
 		switch ( $a ) {
 			case 'producto':
-				$cats = tk_categorias();
-				$data = array(
-					'nombre'    => sanitize_text_field( $p['nombre'] ),
-					'precio'    => self::cents( $p['precio'] ),
-					'categoria' => in_array( $p['categoria'], $cats, true ) ? $p['categoria'] : '',
-				);
-				if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
-					self::back( 'tk-productos', 'Nombre, tokens y categoría son obligatorios.' );
+				$data = self::producto_data( $p );
+				if ( is_wp_error( $data ) ) {
+					self::back( 'tk-productos', $data->get_error_message() );
 				}
-				if ( ! preg_match( '/^\d+([.,]\d)?$/', trim( (string) $p['precio'] ) ) ) {
-					self::back( 'tk-productos', 'Los tokens admiten como máximo 1 decimal (por ejemplo 1,5).' );
-				}
-				if ( ! empty( $p['id'] ) ) {
-					$wpdb->update( TK_DB::t( 'productos' ), $data, array( 'id' => (int) $p['id'] ) );
-				} else {
-					$wpdb->insert( TK_DB::t( 'productos' ), $data + array( 'activo' => 1, 'orden' => 0 ) );
-				}
+				$wpdb->insert( TK_DB::t( 'productos' ), $data + array( 'activo' => 1, 'orden' => 0 ) );
 				self::back( 'tk-productos', 'Producto guardado.' );
 				break;
 
@@ -175,40 +165,157 @@ class TK_Admin {
 		echo '</ol></div>';
 	}
 
+
+	/** Valida nombre, tokens (máx. 1 decimal) y categoría. */
+	private static function producto_data( $p ) {
+		$precio = trim( (string) ( $p['precio'] ?? '' ) );
+		$data   = array(
+			'nombre'    => sanitize_text_field( $p['nombre'] ?? '' ),
+			'precio'    => self::cents( $precio ),
+			'categoria' => in_array( $p['categoria'] ?? '', tk_categorias(), true ) ? $p['categoria'] : '',
+		);
+		if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
+			return new WP_Error( 'tk', 'Nombre, tokens y categoría son obligatorios.' );
+		}
+		if ( ! preg_match( '/^\d+([.,]\d)?$/', $precio ) ) {
+			return new WP_Error( 'tk', 'Los tokens admiten como máximo 1 decimal (por ejemplo 1,5).' );
+		}
+		return $data;
+	}
+
+	/** Precio en céntimos → texto con como mucho 1 decimal ("1,5", "12"). */
+	private static function precio_txt( $cents ) {
+		return rtrim( rtrim( number_format( $cents / 100, 2, ',', '' ), '0' ), ',' );
+	}
+
+	/** Edición en línea desde la lista de productos. */
+	public static function ajax_guardar() {
+		global $wpdb;
+		check_ajax_referer( 'tk_productos' );
+		if ( ! current_user_can( 'tk_gestionar' ) ) {
+			wp_send_json_error( 'No autorizado.' );
+		}
+		$p    = wp_unslash( $_POST );
+		$data = self::producto_data( $p );
+		if ( is_wp_error( $data ) ) {
+			wp_send_json_error( $data->get_error_message() );
+		}
+		$wpdb->update( TK_DB::t( 'productos' ), $data, array( 'id' => (int) $p['id'] ) );
+		wp_send_json_success( array( 'nombre' => $data['nombre'], 'precio' => self::precio_txt( $data['precio'] ), 'categoria' => $data['categoria'] ) );
+	}
+
+	/** Casilla «En la carta». */
+	public static function ajax_activo() {
+		global $wpdb;
+		check_ajax_referer( 'tk_productos' );
+		if ( ! current_user_can( 'tk_gestionar' ) ) {
+			wp_send_json_error( 'No autorizado.' );
+		}
+		$wpdb->update( TK_DB::t( 'productos' ), array( 'activo' => empty( $_POST['activo'] ) ? 0 : 1 ), array( 'id' => (int) $_POST['id'] ) );
+		wp_send_json_success();
+	}
+
 	public static function page_productos() {
 		global $wpdb;
-		$edit = ! empty( $_GET['editar'] ) ? $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d', (int) $_GET['editar'] ), ARRAY_A ) : null;
-		$rows = $wpdb->get_results( 'SELECT * FROM ' . TK_DB::t( 'productos' ) . ' ORDER BY activo DESC, categoria, nombre', ARRAY_A );
+		$rows = $wpdb->get_results( 'SELECT * FROM ' . TK_DB::t( 'productos' ) . ' ORDER BY categoria, nombre', ARRAY_A );
 		$cats = tk_categorias();
+		$opts = '';
+		foreach ( $cats as $c ) {
+			$opts .= '<option value="' . esc_attr( $c ) . '">' . esc_html( $c ) . '</option>';
+		}
 		echo '<div class="wrap"><h1>Productos</h1>';
 		self::notice();
-		echo '<h2>' . ( $edit ? 'Editar producto' : 'Nuevo producto' ) . '</h2>';
+		echo '<h2>Nuevo producto</h2>';
 		self::form_open( 'producto' );
-		echo '<input type="hidden" name="id" value="' . esc_attr( $edit['id'] ?? '' ) . '">';
 		echo '<table class="form-table" role="presentation">';
-		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required value="' . esc_attr( $edit['nombre'] ?? '' ) . '"></td></tr>';
-		echo '<tr><th><label for="tk-precio">Tokens</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required value="' . esc_attr( $edit ? rtrim( rtrim( number_format( $edit['precio'] / 100, 2, ',', '' ), '0' ), ',' ) : '' ) . '"> <span class="description">Lo que cuesta, con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
-		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>';
-		foreach ( $cats as $c ) {
-			echo '<option value="' . esc_attr( $c ) . '"' . selected( $edit['categoria'] ?? '', $c, false ) . '>' . esc_html( $c ) . '</option>';
-		}
-		echo '</select> <span class="description">Las categorías se cambian en Tokens → Ajustes.</span></td></tr>';
+		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required></td></tr>';
+		echo '<tr><th><label for="tk-precio">Tokens</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
+		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Tokens → Ajustes.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
-		if ( $edit ) {
-			echo ' <a class="button" href="' . esc_url( admin_url( 'admin.php?page=tk-productos' ) ) . '">Cancelar</a>';
-		}
 		echo '</form>';
-		echo '<h2>Carta</h2><table class="widefat striped"><thead><tr><th>Producto</th><th>Categoría</th><th>Tokens</th><th>Estado</th><th></th></tr></thead><tbody>';
+
+		echo '<h2>Carta</h2><p class="description">Desmarca «En la carta» para que un producto deje de salir en el cobro. «Editar» lo cambia en su misma línea.</p>';
+		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:7em">Tokens</th><th style="width:12em"></th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
-			echo '<tr><td>' . esc_html( $r['nombre'] ) . '</td><td>' . esc_html( $r['categoria'] ) . '</td><td>' . esc_html( tk_fmt( $r['precio'] ) ) . '</td><td>' . ( $r['activo'] ? 'En la carta' : 'Retirado' ) . '</td><td>';
-			echo '<a class="button button-small" href="' . esc_url( add_query_arg( array( 'page' => 'tk-productos', 'editar' => $r['id'] ), admin_url( 'admin.php' ) ) ) . '">Editar</a> ';
-			self::form_open( 'producto_estado' );
-			echo '<input type="hidden" name="id" value="' . (int) $r['id'] . '"><input type="hidden" name="activo" value="' . ( $r['activo'] ? '' : '1' ) . '">';
-			submit_button( $r['activo'] ? 'Retirar' : 'Volver a la carta', 'small', 'submit', false );
-			echo '</form></td></tr>';
+			echo '<tr data-id="' . (int) $r['id'] . '" data-nombre="' . esc_attr( $r['nombre'] ) . '" data-precio="' . esc_attr( self::precio_txt( $r['precio'] ) ) . '" data-categoria="' . esc_attr( $r['categoria'] ) . '"' . ( $r['activo'] ? '' : ' class="tk-off"' ) . '>';
+			echo '<td><input type="checkbox" class="tk-activo" aria-label="En la carta"' . checked( (int) $r['activo'], 1, false ) . '></td>';
+			echo '<td class="c-nombre">' . esc_html( $r['nombre'] ) . '</td><td class="c-cat">' . esc_html( $r['categoria'] ) . '</td><td class="c-precio">' . esc_html( self::precio_txt( $r['precio'] ) ) . '</td>';
+			echo '<td class="c-acc"><button type="button" class="button button-small tk-editar">Editar</button></td></tr>';
 		}
-		echo '</tbody></table><style>.widefat form{display:inline}</style></div>';
+		echo '</tbody></table>';
+		?>
+<style>
+.tk-prod tr.tk-off td:not(:first-child){opacity:.45}
+.tk-prod input.tk-in{width:100%}
+.tk-prod .c-precio input{width:5em}
+.tk-prod .tk-err{color:#b32d2e;display:block;margin-top:.3em}
+</style>
+<script>
+(function () {
+	var ajax = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,
+		nonce = <?php echo wp_json_encode( wp_create_nonce( 'tk_productos' ) ); ?>,
+		opts = <?php echo wp_json_encode( $opts ); ?>;
+	function post(data) {
+		data._ajax_nonce = nonce;
+		return fetch(ajax, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams(data) }).then(function (r) { return r.json(); });
+	}
+	function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+	function ver(tr) {
+		tr.querySelector('.c-nombre').textContent = tr.dataset.nombre;
+		tr.querySelector('.c-cat').textContent = tr.dataset.categoria;
+		tr.querySelector('.c-precio').textContent = tr.dataset.precio;
+		tr.querySelector('.c-acc').innerHTML = '<button type="button" class="button button-small tk-editar">Editar</button>';
+	}
+	function editar(tr) {
+		tr.querySelector('.c-nombre').innerHTML = '<input class="tk-in" name="nombre" value="' + esc(tr.dataset.nombre) + '">';
+		tr.querySelector('.c-cat').innerHTML = '<select name="categoria">' + opts + '</select>';
+		tr.querySelector('.c-cat select').value = tr.dataset.categoria;
+		tr.querySelector('.c-precio').innerHTML = '<input name="precio" inputmode="decimal" value="' + esc(tr.dataset.precio) + '">';
+		tr.querySelector('.c-acc').innerHTML = '<button type="button" class="button button-primary button-small tk-guardar">Guardar</button> <button type="button" class="button button-small tk-cancelar">Cancelar</button>';
+		tr.querySelector('.c-nombre input').focus();
+	}
+	function guardar(tr) {
+		var b = tr.querySelector('.tk-guardar'); b.disabled = true;
+		post({ action: 'tk_producto_guardar', id: tr.dataset.id,
+			nombre: tr.querySelector('[name=nombre]').value,
+			precio: tr.querySelector('[name=precio]').value,
+			categoria: tr.querySelector('[name=categoria]').value
+		}).then(function (r) {
+			if (!r.success) {
+				b.disabled = false;
+				var e = tr.querySelector('.tk-err') || tr.querySelector('.c-acc').appendChild(document.createElement('span'));
+				e.className = 'tk-err'; e.textContent = r.data || 'No se pudo guardar.';
+				return;
+			}
+			tr.dataset.nombre = r.data.nombre; tr.dataset.precio = r.data.precio; tr.dataset.categoria = r.data.categoria;
+			ver(tr);
+		});
+	}
+	var tabla = document.querySelector('.tk-prod');
+	tabla.addEventListener('click', function (e) {
+		var tr = e.target.closest('tr');
+		if (e.target.classList.contains('tk-editar')) editar(tr);
+		else if (e.target.classList.contains('tk-cancelar')) ver(tr);
+		else if (e.target.classList.contains('tk-guardar')) guardar(tr);
+	});
+	tabla.addEventListener('keydown', function (e) {
+		var tr = e.target.closest('tr');
+		if (e.key === 'Enter' && tr.querySelector('.tk-guardar')) { e.preventDefault(); guardar(tr); }
+		if (e.key === 'Escape' && tr.querySelector('.tk-cancelar')) ver(tr);
+	});
+	tabla.addEventListener('change', function (e) {
+		if (!e.target.classList.contains('tk-activo')) return;
+		var tr = e.target.closest('tr'), on = e.target.checked;
+		tr.classList.toggle('tk-off', !on);
+		post({ action: 'tk_producto_activo', id: tr.dataset.id, activo: on ? 1 : '' }).then(function (r) {
+			if (!r.success) { e.target.checked = !on; tr.classList.toggle('tk-off', on); alert('No se pudo cambiar.'); }
+		});
+	});
+})();
+</script>
+<?php
+		echo '</div>';
 	}
 
 	public static function page_tarjetas() {
