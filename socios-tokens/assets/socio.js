@@ -27,11 +27,22 @@
   function recargar(tokens) {
     var btns = root.querySelectorAll('button'); btns.forEach(function (b) { b.disabled = true; });
     api('/socio/recargar', 'POST', { tokens: tokens, clave: clave() })
-      .then(function (r) { msg = '<div class="tk-msg ok">Recarga de ' + fmt(tokens * 100) + ' tokens completada' + (TKS.simulado ? ' (simulada)' : '') + '.</div>'; load(); })
+      .then(function (r) {
+        if (r.redirect) { // pago con TPV: se envía al socio a la pasarela
+          var f = document.createElement('form'); f.method = 'POST'; f.action = r.redirect.url;
+          Object.keys(r.redirect.params).forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = r.redirect.params[k]; f.appendChild(i); });
+          document.body.appendChild(f); f.submit(); return;
+        }
+        msg = '<div class="tk-msg ok">Recarga de ' + fmt(tokens * 100) + ' tokens completada' + (TKS.simulado ? ' (simulada)' : '') + '.</div>'; load(); })
       .catch(function (e) { msg = '<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'; load(); });
   }
 
   var tab = 'pagar';
+  // Vuelta del TPV: ?tk_pago=ok | ko
+  var vuelta = new URLSearchParams(location.search).get('tk_pago');
+  if (vuelta === 'ok') { msg = '<div class="tk-msg ok">Pago recibido. El saldo se actualiza en unos segundos.</div>'; tab = 'historial'; setTimeout(function () { load(); }, 4000); }
+  if (vuelta === 'ko') { msg = '<div class="tk-msg err">El pago no se ha completado. No se ha cobrado nada.</div>'; tab = 'recargar'; }
+  if (vuelta) history.replaceState(null, '', location.pathname);
 
   function render(d) {
     var h = '';

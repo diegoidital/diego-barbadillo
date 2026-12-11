@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Socios Tokens
  * Description: Monedero de tokens para socios (1 token = 1 €): saldo, recargas (simuladas en la fase 1), cobros desde terminal y panel de administración.
- * Version: 0.3.1
+ * Version: 0.4.0
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Idital
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '0.3.1' );
+define( 'TK_VERSION', '0.4.0' );
 define( 'TK_FILE', __FILE__ );
 define( 'TK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL', plugin_dir_url( __FILE__ ) );
@@ -55,6 +55,19 @@ function tk_setting( $key ) {
 	);
 	$opts = get_option( 'tk_settings', array() );
 	return isset( $opts[ $key ] ) ? $opts[ $key ] : $defaults[ $key ];
+}
+
+/**
+ * Modo de recarga: 'simulado' (sin pasarela) o el que fije un plugin de pago
+ * (por ejemplo «Socios Tokens · TPV»). Los plugins de pago lo cambian con el filtro tk_modo_recarga.
+ */
+function tk_modo_recarga() {
+	return (string) apply_filters( 'tk_modo_recarga', 'simulado' );
+}
+
+/** ¿Los movimientos de ahora son de prueba? (recargas simuladas o TPV en entorno de pruebas). */
+function tk_es_prueba() {
+	return (bool) apply_filters( 'tk_es_prueba', 'simulado' === tk_modo_recarga() );
 }
 
 /** Formatea céntimos como tokens: 1250 -> "12,50". */

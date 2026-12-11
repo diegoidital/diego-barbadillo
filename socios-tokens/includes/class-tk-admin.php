@@ -100,7 +100,7 @@ class TK_Admin {
 					'user_id'     => $user->ID,
 					'tipo'        => 'ajuste',
 					'importe'     => $imp,
-					'simulado'    => 'simulado' === tk_setting( 'modo_recarga' ) ? 1 : 0,
+					'simulado'    => tk_es_prueba() ? 1 : 0,
 					'referencia'  => $motivo,
 					'clave_unica' => 'ajuste-' . wp_generate_uuid4(),
 					'operador_id' => $me,
@@ -121,7 +121,6 @@ class TK_Admin {
 
 			case 'ajustes':
 				update_option( 'tk_settings', array(
-					'modo_recarga'    => 'simulado', // 'real' llega en la fase 2 con la pasarela.
 					'recarga_min'     => max( 100, self::cents( $p['recarga_min'] ) ),
 					'recarga_max'     => max( 100, self::cents( $p['recarga_max'] ) ),
 					'recarga_rapidas' => preg_replace( '/[^0-9,]/', '', $p['recarga_rapidas'] ),
@@ -153,8 +152,8 @@ class TK_Admin {
 		$ops     = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $m WHERE tipo='cobro' AND creado >= %s", $hoy ) );
 		echo '<div class="wrap"><h1>Tokens · Resumen</h1>';
 		self::notice();
-		if ( 'simulado' === tk_setting( 'modo_recarga' ) ) {
-			echo '<div class="notice notice-warning"><p><strong>Fase de pruebas:</strong> las recargas son simuladas y no mueven dinero real.</p></div>';
+		if ( tk_es_prueba() ) {
+			echo '<div class="notice notice-warning"><p><strong>Fase de pruebas:</strong> ' . ( 'simulado' === tk_modo_recarga() ? 'las recargas son simuladas' : 'las recargas van por el entorno de pruebas del TPV' ) . ' y no mueven dinero real.</p></div>';
 		}
 		echo '<table class="widefat striped" style="max-width:600px"><tbody>';
 		echo '<tr><th>Saldo pendiente de todos los socios</th><td><strong>' . esc_html( tk_fmt( TK_Ledger::total_pending() ) ) . ' tokens</strong></td></tr>';
@@ -411,7 +410,7 @@ class TK_Admin {
 		self::notice();
 		self::form_open( 'ajustes' );
 		echo '<table class="form-table">';
-		echo '<tr><th>Modo de recarga</th><td><strong>Simulado</strong> (fase 1). El cobro real se activa en la fase 2 con la pasarela.</td></tr>';
+		echo '<tr><th>Modo de recarga</th><td><strong>' . ( 'simulado' === tk_modo_recarga() ? 'Simulado' : 'TPV' . ( tk_es_prueba() ? ' (entorno de pruebas)' : ' (real)' ) ) . '</strong>. Se cambia con el plugin «Socios Tokens · TPV», en Tokens → TPV.</td></tr>';
 		echo '<tr><th>Recarga mínima (tokens)</th><td><input name="recarga_min" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_min' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Recarga máxima (tokens)</th><td><input name="recarga_max" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_max' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Botones rápidos</th><td><input name="recarga_rapidas" value="' . esc_attr( tk_setting( 'recarga_rapidas' ) ) . '"> <span class="description">Separados por comas</span></td></tr>';

@@ -65,7 +65,7 @@ class TK_Frontend {
 			'min'       => (int) tk_setting( 'recarga_min' ),
 			'max'       => (int) tk_setting( 'recarga_max' ),
 			'aviso'     => (int) tk_setting( 'aviso_saldo' ),
-			'simulado'  => 'simulado' === tk_setting( 'modo_recarga' ),
+			'simulado'  => 'simulado' === tk_modo_recarga(),
 			'qr'        => TK_Members::qr_token( $uid ),
 			'tarjetas'  => $cards,
 		) );

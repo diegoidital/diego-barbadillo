@@ -137,6 +137,11 @@ class TK_Rest {
 			return new WP_Error( 'tk_vacio', 'No hay productos que cobrar.', array( 'status' => 400 ) );
 		}
 
+		if ( 'simulado' !== tk_modo_recarga() ) {
+			// Un plugin de pago (TPV) prepara el pago y devuelve a dónde enviar al socio.
+			$r = apply_filters( 'tk_recarga_iniciar', null, get_current_user_id(), $importe );
+			return $r ?: new WP_Error( 'tk_modo', 'La recarga no está disponible ahora mismo.', array( 'status' => 503 ) );
+		}
 		$clave = sanitize_text_field( (string) $req->get_param( 'clave' ) );
 		if ( strlen( $clave ) < 8 ) {
 			return new WP_Error( 'tk_clave', 'Falta la clave de la operación.', array( 'status' => 400 ) );
@@ -151,7 +156,7 @@ class TK_Rest {
 			'terminal_id' => self::$ctx['terminal_id'],
 			'soporte'     => $id['soporte'],
 			'detalle'     => $lineas,
-			'simulado'    => 'simulado' === tk_setting( 'modo_recarga' ) ? 1 : 0,
+			'simulado'    => tk_es_prueba() ? 1 : 0,
 		) );
 		if ( is_wp_error( $mov ) ) {
 			return $mov;
@@ -208,9 +213,6 @@ class TK_Rest {
 	 * abonar: el abono lo hará solo la notificación firmada de la pasarela.
 	 */
 	public static function member_recharge( WP_REST_Request $req ) {
-		if ( 'simulado' !== tk_setting( 'modo_recarga' ) ) {
-			return new WP_Error( 'tk_modo', 'Las recargas simuladas están desactivadas.', array( 'status' => 403 ) );
-		}
 		$importe = (int) round( (float) $req->get_param( 'tokens' ) * 100 );
 		$min = (int) tk_setting( 'recarga_min' );
 		$max = (int) tk_setting( 'recarga_max' );
