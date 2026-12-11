@@ -72,7 +72,15 @@ class TK_Import {
 	}
 
 	/** Normaliza una fila y decide qué se hará con ella. */
+	/** «MARÍA JOSÉ» o «maría josé» → «María José»: cada palabra con la primera letra en mayúscula y el resto en minúscula. */
+	private static function nombre_propio( $t ) {
+		$t = trim( preg_replace( '/\s+/u', ' ', (string) $t ) );
+		return '' === $t ? '' : mb_convert_case( mb_strtolower( $t, 'UTF-8' ), MB_CASE_TITLE, 'UTF-8' );
+	}
+
 	private static function revisar( $r ) {
+		$r['nombre']    = self::nombre_propio( $r['nombre'] );
+		$r['apellidos'] = self::nombre_propio( $r['apellidos'] );
 		$r['uid_norm'] = strtoupper( preg_replace( '/[^A-Fa-f0-9]/', '', $r['uid'] ) );
 		$r['socio']    = 'associated' === strtolower( $r['tipo'] );
 		$s             = str_replace( array( '€', ' ' ), '', $r['saldo'] );
