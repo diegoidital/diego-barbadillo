@@ -21,6 +21,8 @@
   function nuevaClave() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9-]/gi, ''); }
   function total() { return productos.reduce(function (s, p) { return s + (carrito[p.id] || 0) * p.precio; }, 0); }
 
+  var abiertas = {}; // categorías desplegadas: se mantienen al añadir productos
+
   function pintar() {
     var h = '<div class="tk-opbar"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno" title="Resumen de lo cobrado por este operador desde que abrió la página">Cierre de turno</button></div>';
     h += '<div class="tk-term"><div class="tk-carta">';
@@ -33,7 +35,11 @@
     });
     orden.forEach(function (c) {
       if (!grupos[c]) return;
-      h += '<h4 class="tk-cat">' + esc(c) + '</h4><div class="tk-grid">';
+      var enPedido = grupos[c].reduce(function (s, p) { return s + (carrito[p.id] || 0); }, 0);
+      var abierta = !!abiertas[c];
+      h += '<button type="button" class="tk-cat' + (abierta ? ' abierta' : '') + '" data-cat="' + esc(c) + '" aria-expanded="' + abierta + '">' +
+        '<span>' + esc(c) + (enPedido ? ' <em class="tk-cat-n">' + enPedido + '</em>' : '') + '</span><span class="tk-cat-f" aria-hidden="true">▾</span></button>' +
+        '<div class="tk-grid"' + (abierta ? '' : ' hidden') + '>';
       grupos[c].forEach(function (p) {
         h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + (p.precio === 100 ? ' token' : ' tokens') + '</small>' +
           (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') + '</button>';
@@ -61,6 +67,15 @@
 
     h += '</div></div>';
     root.innerHTML = h;
+    root.querySelectorAll(".tk-cat").forEach(function (b) {
+      b.onclick = function () {
+        var c = b.dataset.cat, g = b.nextElementSibling;
+        abiertas[c] = !abiertas[c];
+        g.hidden = !abiertas[c];
+        b.classList.toggle("abierta", abiertas[c]);
+        b.setAttribute("aria-expanded", abiertas[c]);
+      };
+    });
 
     root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.p] = (carrito[b.dataset.p] || 0) + 1; clave = null; pintar(); }; });
     root.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.m]--; clave = null; pintar(); }; });

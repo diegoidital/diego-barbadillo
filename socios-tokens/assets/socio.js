@@ -53,7 +53,7 @@
     h += '</div>';
 
     h += '<div class="tk-tabs" role="tablist">';
-    [['recargar', 'Recargar'], ['pagar', 'Pagar'], ['historial', 'Historial']].forEach(function (t) {
+    [['recargar', 'Recargar'], ['pagar', 'Pagar'], ['historial', 'Historial'], ['calendario', 'Calendario']].forEach(function (t) {
       h += '<button type="button" role="tab" class="tk-tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '</button>';
     });
     h += '</div>';
@@ -78,6 +78,7 @@
         '<td class="' + (m.importe < 0 ? 'neg' : 'pos') + '">' + (m.importe > 0 ? '+' : '') + fmt(m.importe) + '</td><td class="tk-hsaldo">Saldo ' + fmt(m.saldo_despues) + '</td></tr>';
     });
     h += '</tbody></table></section>';
+    h += '<section class="tk-panel" data-panel="calendario"' + (tab === 'calendario' ? '' : ' hidden') + '><div id="tk-cal"></div></section>';
     root.innerHTML = h;
 
     root.querySelectorAll('.tk-tab').forEach(function (b) {
@@ -86,9 +87,11 @@
         root.querySelectorAll('.tk-tab').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
         root.querySelectorAll('.tk-panel').forEach(function (p) { p.hidden = p.dataset.panel !== tab; });
         medir();
+        if (tab === 'calendario') calendario();
       };
     });
     medir();
+    if (tab === 'calendario') calendario();
 
     root.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { recargar(+b.dataset.r); }; });
     root.querySelector('#tk-libre-b').onclick = function () { var v = +root.querySelector('#tk-libre').value; if (v) recargar(v); };
@@ -113,6 +116,55 @@
       }
     });
 
+  }
+
+  /* Calendario de eventos (se gestiona en Tokens → Calendario). */
+  var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  var hoyD = new Date(), calY = hoyD.getFullYear(), calM = hoyD.getMonth() + 1, calSel = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function calendario() {
+    var box = root.querySelector('#tk-cal'); if (!box) return;
+    api('/socio/eventos?mes=' + calY + '-' + pad(calM)).then(function (r) {
+      var porDia = {};
+      r.eventos.forEach(function (e) {
+        var d = new Date(e.fecha + 'T12:00:00'), f = new Date((e.fecha_fin || e.fecha) + 'T12:00:00');
+        for (; d <= f; d.setDate(d.getDate() + 1)) (porDia[iso(d)] = porDia[iso(d)] || []).push(e);
+      });
+      var primero = new Date(calY, calM - 1, 1, 12), d = new Date(primero);
+      d.setDate(1 - ((primero.getDay() + 6) % 7)); // lunes
+      var hoy = iso(hoyD);
+      var h = '<div class="tk-cal-nav"><button type="button" data-cm="-1" aria-label="Mes anterior">‹</button><strong>' + MESES[calM - 1] + ' ' + calY + '</strong><button type="button" data-cm="1" aria-label="Mes siguiente">›</button></div>';
+      h += '<table class="tk-cal"><thead><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead><tbody>';
+      for (var s = 0; s < 6; s++) {
+        if (s > 0 && d.getMonth() !== calM - 1) break;
+        h += '<tr>';
+        for (var i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) {
+          var f = iso(d), evs = porDia[f] || [];
+          var cls = (d.getMonth() !== calM - 1 ? 'fuera' : '') + (f === hoy ? ' hoy' : '') + (evs.length ? ' con' : '') + (f === calSel ? ' sel' : '');
+          h += '<td class="' + cls + '"' + (evs.length ? ' data-dia="' + f + '" tabindex="0"' : '') + '><span>' + d.getDate() + '</span>' + (evs.length ? '<i></i>' : '') + '</td>';
+        }
+        h += '</tr>';
+      }
+      h += '</tbody></table>';
+      // Lista: los del día elegido o todos los del mes.
+      var lista = calSel && porDia[calSel] ? porDia[calSel] : r.eventos;
+      h += '<h4 class="tk-cal-t">' + (calSel && porDia[calSel] ? new Date(calSel + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : 'Eventos de ' + MESES[calM - 1].toLowerCase()) + '</h4>';
+      if (!lista.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
+      lista.forEach(function (e) {
+        var fi = new Date(e.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+        var ff = e.fecha_fin ? ' – ' + new Date(e.fecha_fin + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
+        h += '<div class="tk-ev"><div class="tk-ev-f">' + esc(fi + ff) + (e.hora ? '<br>' + esc(e.hora) : '') + '</div><div><strong>' + esc(e.titulo) + '</strong>' +
+          (e.lugar ? '<div class="tk-ev-l">' + esc(e.lugar) + '</div>' : '') + (e.descripcion ? '<div class="tk-ev-d">' + esc(e.descripcion) + '</div>' : '') + '</div></div>';
+      });
+      box.innerHTML = h;
+      box.querySelectorAll('[data-cm]').forEach(function (b) {
+        b.onclick = function () { calM += +b.dataset.cm; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } calSel = null; calendario(); };
+      });
+      box.querySelectorAll('[data-dia]').forEach(function (td) {
+        td.onclick = td.onkeydown = function (ev) { if (ev.type === 'keydown' && ev.key !== 'Enter') return; calSel = calSel === td.dataset.dia ? null : td.dataset.dia; calendario(); };
+      });
+    }).catch(function () { box.innerHTML = '<div class="tk-msg err">No se pudo cargar el calendario.</div>'; });
   }
 
   function load() { api('/socio/saldo').then(render).catch(function () { root.innerHTML = '<div class="tk-msg err">No se pudo cargar el saldo.</div>'; }); }

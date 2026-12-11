@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '4';
+	const VERSION = '5';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -77,6 +77,19 @@ class TK_DB {
 			creado DATETIME NOT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY token_hash (token_hash)
+		) ENGINE=InnoDB $c;" );
+
+		dbDelta( "CREATE TABLE " . self::t( 'eventos' ) . " (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			titulo VARCHAR(150) NOT NULL,
+			fecha DATE NOT NULL,
+			fecha_fin DATE NULL,
+			hora VARCHAR(20) NULL,
+			lugar VARCHAR(150) NULL,
+			descripcion TEXT NULL,
+			creado DATETIME NOT NULL,
+			PRIMARY KEY  (id),
+			KEY fecha (fecha)
 		) ENGINE=InnoDB $c;" );
 
 		// Rol de operador: puede cobrar, no administrar.

@@ -147,3 +147,33 @@
 .tk-login-olv{display:block;text-align:center;margin-top:1em;color:#1F284B}
 .tk-login-ayuda{text-align:center;font-size:.85em;color:#666;margin:.6em 0 0}
 .tk-login-sec{align-self:center;color:#1F284B}
+/* 0.5.0: historial con borde fino */
+#tk-socio .tk-hist{border:1px solid #dfe2ea!important;border-collapse:collapse;width:100%}
+#tk-socio .tk-hist td{border-bottom:1px solid #dfe2ea!important}
+#tk-socio .tk-hist td:first-child{padding-left:1em}
+/* 0.5.0: carta del terminal en categorías desplegables */
+.tk .tk-cat{display:flex;justify-content:space-between;align-items:center;width:100%;background:#1F284B;color:#fff;border:0;border-radius:10px;padding:.75em 1em;margin:0 0 .6em;font-size:1.05em;font-weight:600;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;text-align:left}
+.tk .tk-cat:hover,.tk .tk-cat:focus{background:#1F284B;color:#fff;opacity:.9}
+.tk .tk-cat .tk-cat-f{transition:transform .2s}
+.tk .tk-cat.abierta .tk-cat-f{transform:rotate(180deg)}
+.tk .tk-cat .tk-cat-n{font-style:normal;background:#fff;color:#1F284B;border-radius:999px;padding:0 .55em;margin-left:.5em;font-size:.85em}
+.tk .tk-cat + .tk-grid{margin:0 0 1em}
+.tk [hidden]{display:none!important}
+/* 0.5.0: calendario del socio */
+.tk-cal-nav{display:flex;align-items:center;justify-content:center;gap:1.2em;margin-bottom:.8em;color:#1F284B;font-size:1.15em}
+.tk .tk-cal-nav button{background:#1F284B;color:#fff;border:0;border-radius:8px;width:2.2em;height:2.2em;font-size:1.1em;line-height:1;cursor:pointer;padding:0}
+#tk-socio .tk-cal{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid #dfe2ea!important}
+#tk-socio .tk-cal th{background:#1F284B;color:#fff;padding:.45em 0;text-align:center;font-weight:600}
+#tk-socio .tk-cal td{border:1px solid #dfe2ea!important;text-align:center;height:3em;position:relative;padding:.3em 0!important;color:#1F284B}
+#tk-socio .tk-cal td.fuera{color:#b5b9c6}
+#tk-socio .tk-cal td.hoy span{display:inline-block;min-width:1.8em;border-radius:999px;border:2px solid #1F284B;font-weight:600}
+#tk-socio .tk-cal td.con{cursor:pointer;font-weight:600}
+#tk-socio .tk-cal td.con i{position:absolute;left:50%;bottom:.3em;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#771613}
+#tk-socio .tk-cal td.sel{background:#1F284B!important;color:#fff}
+#tk-socio .tk-cal td.sel i{background:#fff}
+.tk-cal-t{color:#1F284B;margin:1.2em 0 .6em;text-transform:capitalize}
+.tk-ev{display:flex;gap:1em;border:1px solid #dfe2ea;border-radius:10px;padding:.7em 1em;margin-bottom:.6em}
+.tk-ev-f{min-width:5.5em;color:#1F284B;font-weight:600;font-size:.9em}
+.tk-ev-l{font-size:.9em;color:#555}.tk-ev-d{font-size:.9em;margin-top:.3em;white-space:pre-line}
+.tk-cal-vacio{color:#666}
+@media (max-width:600px){.tk-tabs{gap:.5em}.tk .tk-tab{font-size:1em;padding:.3em .2em}}
