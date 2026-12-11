@@ -236,3 +236,5 @@
 .tk .tk-cal-t .tk-cat-f{transition:transform .2s}
 .tk .tk-cal-t.abierta .tk-cat-f{transform:rotate(180deg)}
 .tk .tk-ev-f{white-space:nowrap;min-width:9em}
+/* 0.6.4: barras de categoría del ancho de su texto */
+.tk .tk-cat{width:-moz-fit-content;width:fit-content;max-width:100%;gap:.8em;justify-content:flex-start}
