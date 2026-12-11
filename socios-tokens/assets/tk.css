@@ -281,3 +281,6 @@
 .tk .tk-ley-b.off{opacity:.45}
 .tk .tk-ley-todos{text-decoration:underline;color:#1F284B!important}
 .tk-login .tk-login-admin{margin-top:1.2em}
+/* 0.7.5: bloque de recarga centrado */
+#tk-socio [data-panel="recargar"]{text-align:center}
+#tk-socio [data-panel="recargar"] .tk-row{justify-content:center}
