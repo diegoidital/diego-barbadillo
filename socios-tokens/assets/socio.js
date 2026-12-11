@@ -142,7 +142,6 @@
       else if (e.tipo === 'pago') acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme y pagar ' + fmt(e.precio) + ' tokens con mi saldo</button>';
       else acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme</button>';
     }
-    if (e.tipo === 'pago') acc += '<button type="button" class="tk-ev-b sec" data-qr>Pagar en la barra con mi QR</button><div class="tk-pop-qr" hidden><p>Enséñalo al camarero para que te cobre:</p>' + qrSvg(TKS.qr) + '</div>';
     var w = document.createElement('div');
     w.className = 'tk tk-modal';
     w.innerHTML = '<div class="tk-pop tk-ev-' + esc(e.tipo) + '" role="dialog" aria-modal="true" aria-label="' + esc(e.titulo) + '">' +
@@ -171,8 +170,6 @@
       api('/socio/eventos/' + e.id + '/apuntarse', 'DELETE').then(function () { cerrarPopup(); calendario(); })
         .catch(function (er) { msgBox.innerHTML = '<div class="tk-msg err">' + esc(er.message || 'Error') + '</div>'; des.disabled = false; });
     };
-    var qb = w.querySelector('[data-qr]');
-    if (qb) qb.onclick = function () { var q = w.querySelector('.tk-pop-qr'); q.hidden = !q.hidden; qb.textContent = q.hidden ? 'Pagar en la barra con mi QR' : 'Ocultar QR'; };
   }
   function cerrarPopup() { var m = document.querySelector('.tk-modal'); if (m) m.remove(); }
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrarPopup(); });
