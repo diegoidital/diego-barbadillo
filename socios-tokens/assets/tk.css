@@ -228,3 +228,5 @@
 .tk-modal .tk-ev-b{width:100%;padding:.7em 1em}
 .tk-modal .tk-pop-qr{text-align:center}
 .tk-modal .tk-pop-qr svg{width:220px;height:220px;max-width:100%}
+/* 0.6.2: «Tu saldo es de» en la misma línea */
+.tk-shead .tk-saldo-pre{display:inline;font-size:.5em;font-weight:400;margin:0 .15em 0 0;opacity:.95}

@@ -130,7 +130,7 @@
     if (e.fecha_fin) t += ' – ' + new Date(e.fecha_fin + 'T12:00:00').toLocaleDateString('es-ES', o);
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
-  function tipoTxt(e) { return e.tipo === 'pago' ? 'De pago · ' + fmt(e.precio) + (e.precio === 100 ? ' token' : ' tokens') : TIPO_TXT[e.tipo] || ''; }
+  function tipoTxt(e) { return e.tipo === 'pago' ? fmt(e.precio) + (e.precio === 100 ? ' token' : ' tokens') : e.tipo === 'inscripcion' ? 'Es necesario apuntarse' : ''; }
 
   /* Ventana con el detalle del evento, la inscripción y el QR para pagar en la barra. */
   function popup(e) {
@@ -147,7 +147,7 @@
     w.className = 'tk tk-modal';
     w.innerHTML = '<div class="tk-pop tk-ev-' + esc(e.tipo) + '" role="dialog" aria-modal="true" aria-label="' + esc(e.titulo) + '">' +
       '<button type="button" class="tk-pop-x" aria-label="Cerrar">×</button>' +
-      '<div class="tk-ev-tipo">' + esc(tipoTxt(e)) + '</div><h3>' + esc(e.titulo) + '</h3>' +
+      (tipoTxt(e) ? '<div class="tk-ev-tipo">' + esc(tipoTxt(e)) + '</div>' : '') + '<h3>' + esc(e.titulo) + '</h3>' +
       '<p class="tk-pop-f">' + esc(fechaTxt(e, true)) + (e.hora ? ' · ' + esc(e.hora) : '') + '</p>' +
       (e.lugar ? '<p class="tk-ev-l">📍 ' + esc(e.lugar) + '</p>' : '') +
       (e.descripcion ? '<p class="tk-ev-d">' + esc(e.descripcion) + '</p>' : '') +
@@ -211,7 +211,7 @@
       if (!r.eventos.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
       r.eventos.forEach(function (e) {
         h += '<button type="button" class="tk-ev tk-ev-' + esc(e.tipo) + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? '<br>' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
-          '<span class="tk-ev-tipo">' + esc(tipoTxt(e)) + (e.inscrito ? ' · ✓ Apuntado' : '') + '</span>' + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
+          (tipoTxt(e) || e.inscrito ? '<span class="tk-ev-tipo">' + esc(tipoTxt(e)) + (e.inscrito ? (tipoTxt(e) ? ' · ' : '') + '✓ Apuntado' : '') + '</span>' : '') + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
       });
       box.innerHTML = h;
       box.querySelectorAll('[data-cm]').forEach(function (b) {
