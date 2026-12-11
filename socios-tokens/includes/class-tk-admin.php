@@ -126,6 +126,8 @@ class TK_Admin {
 					'recarga_max'     => max( 100, self::cents( $p['recarga_max'] ) ),
 					'recarga_rapidas' => preg_replace( '/[^0-9,]/', '', $p['recarga_rapidas'] ),
 					'aviso_saldo'     => self::cents( $p['aviso_saldo'] ),
+					'url_socios'      => '/' . trim( sanitize_text_field( $p['url_socios'] ?? '' ), '/' ) . '/',
+					'url_camareros'   => '/' . trim( sanitize_text_field( $p['url_camareros'] ?? '' ), '/' ) . '/',
 					'categorias'      => implode( ',', array_filter( array_map( 'trim', explode( ',', sanitize_text_field( $p['categorias'] ) ) ) ) ),
 				) );
 				self::back( 'tk-ajustes', 'Ajustes guardados.' );
@@ -414,6 +416,8 @@ class TK_Admin {
 		echo '<tr><th>Recarga máxima (tokens)</th><td><input name="recarga_max" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_max' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Botones rápidos</th><td><input name="recarga_rapidas" value="' . esc_attr( tk_setting( 'recarga_rapidas' ) ) . '"> <span class="description">Separados por comas</span></td></tr>';
 		echo '<tr><th>Aviso de poco saldo (igual o menor que, en tokens)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
+		echo '<tr><th>Página del área de socios</th><td>' . esc_html( home_url() ) . '<input name="url_socios" value="' . esc_attr( tk_setting( 'url_socios' ) ) . '"></td></tr>';
+		echo '<tr><th>Página de camareros</th><td>' . esc_html( home_url() ) . '<input name="url_camareros" value="' . esc_attr( tk_setting( 'url_camareros' ) ) . '"> <span class="description">Al entrar, cada uno va a su página. Los administradores van al escritorio.</span></td></tr>';
 		echo '<tr><th>Categorías de productos</th><td><input name="categorias" class="regular-text" value="' . esc_attr( tk_setting( 'categorias' ) ) . '"> <span class="description">Separadas por comas. Aparecen en el desplegable de Productos.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar' );

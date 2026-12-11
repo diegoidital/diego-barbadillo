@@ -137,3 +137,13 @@
 .tk-login-b{display:flex;justify-content:center;gap:1.2em;flex-wrap:wrap}
 .tk-login .tk-login-btn{display:inline-block;background:#1F284B;color:#fff!important;border-radius:12px;padding:.55em 1.4em;font-weight:600;text-decoration:none!important}
 .tk-login .tk-login-btn:hover{opacity:.85}
+/* 0.3.0: formulario de acceso corporativo */
+.tk-login-f{max-width:380px;margin:0 auto;text-align:left;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:1.6em}
+.tk-login-f h2{color:#1F284B;text-align:center;margin:0 0 .8em}
+.tk-login-f label{display:block;font-weight:600;color:#1F284B;margin:.8em 0 .3em}
+.tk-login-f input[type=text],.tk-login-f input[type=password]{width:100%;box-sizing:border-box;padding:.65em;border:1px solid #c3c6d1;border-radius:8px}
+.tk-login-f .tk-login-r{font-weight:400;display:flex;align-items:center;gap:.4em}
+.tk-login-f .tk-login-btn{display:block;width:100%;margin-top:1.2em;border:0;cursor:pointer;font-size:1em}
+.tk-login-olv{display:block;text-align:center;margin-top:1em;color:#1F284B}
+.tk-login-ayuda{text-align:center;font-size:.85em;color:#666;margin:.6em 0 0}
+.tk-login-sec{align-self:center;color:#1F284B}

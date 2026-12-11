@@ -33,16 +33,13 @@ class TK_Frontend {
 		return self::area_socio();
 	}
 
-	/** Mensaje centrado con un botón de acceso por perfil; el login lleva a cada uno a su parte. */
-	private static function aviso_login( $texto, $botones = true ) {
-		wp_enqueue_style( 'tk', TK_URL . 'assets/tk.css', array(), TK_VERSION );
-		$url = esc_url( wp_login_url( get_permalink() ) );
-		$h   = '<div class="tk tk-login"><p class="tk-login-m">' . esc_html( $texto ) . '</p>';
-		if ( $botones ) {
-			$h .= '<div class="tk-login-b"><a class="tk-login-btn" href="' . $url . '">Acceso socios</a>'
-				. '<a class="tk-login-btn" href="' . $url . '">Acceso camareros</a></div>';
+	/** Mensaje centrado y formulario de acceso. Sin formulario si ya tiene sesión. */
+	private static function aviso_login( $texto, $form = true ) {
+		if ( $form && ! is_user_logged_in() ) {
+			return TK_Login::form( array(), $texto );
 		}
-		return $h . '</div>';
+		wp_enqueue_style( 'tk', TK_URL . 'assets/tk.css', array(), TK_VERSION );
+		return '<div class="tk tk-login"><p class="tk-login-m">' . esc_html( $texto ) . '</p></div>';
 	}
 
 	private static function assets( $script, $data ) {

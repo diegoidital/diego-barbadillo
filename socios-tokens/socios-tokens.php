@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Socios Tokens
  * Description: Monedero de tokens para socios (1 token = 1 €): saldo, recargas (simuladas en la fase 1), cobros desde terminal y panel de administración.
- * Version: 0.2.9
+ * Version: 0.3.0
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Idital
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '0.2.9' );
+define( 'TK_VERSION', '0.3.0' );
 define( 'TK_FILE', __FILE__ );
 define( 'TK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL', plugin_dir_url( __FILE__ ) );
@@ -23,6 +23,7 @@ require_once TK_DIR . 'includes/class-tk-rest.php';
 require_once TK_DIR . 'includes/class-tk-admin.php';
 require_once TK_DIR . 'includes/class-tk-import.php';
 require_once TK_DIR . 'includes/class-tk-acceso.php';
+require_once TK_DIR . 'includes/class-tk-login.php';
 require_once TK_DIR . 'includes/class-tk-frontend.php';
 
 register_activation_hook( __FILE__, array( 'TK_DB', 'install' ) );
@@ -34,6 +35,7 @@ add_action( 'plugins_loaded', function () {
 	TK_Rest::init();
 	TK_Admin::init();
 	TK_Acceso::init();
+	TK_Login::init();
 	TK_Frontend::init();
 } );
 
@@ -48,6 +50,8 @@ function tk_setting( $key ) {
 		'recarga_rapidas' => '10,20,50',
 		'aviso_saldo'     => 400,
 		'categorias'      => 'Comida,Bebida,Eventos',
+		'url_socios'      => '/area-de-socios/',
+		'url_camareros'   => '/camareros/',
 	);
 	$opts = get_option( 'tk_settings', array() );
 	return isset( $opts[ $key ] ) ? $opts[ $key ] : $defaults[ $key ];
