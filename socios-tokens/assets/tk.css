@@ -177,3 +177,19 @@
 .tk-ev-l{font-size:.9em;color:#555}.tk-ev-d{font-size:.9em;margin-top:.3em;white-space:pre-line}
 .tk-cal-vacio{color:#666}
 @media (max-width:600px){.tk-tabs{gap:.5em}.tk .tk-tab{font-size:1em;padding:.3em .2em}}
+/* 0.6.0: saludo y eventos con tipo */
+.tk-shead .tk-saldo-pre{display:block;font-size:.4em;font-weight:400;opacity:.9;margin-bottom:.15em}
+#tk-socio .tk-cal td.con i.pago{background:#771613}
+#tk-socio .tk-cal td.con i.inscripcion{background:#D78A1E}
+#tk-socio .tk-cal td.con i.informativo{background:#1F284B}
+#tk-socio .tk-cal td.sel i{background:#fff}
+.tk-ev{border-left:5px solid #1F284B}
+.tk-ev.tk-ev-pago{border-left-color:#771613}
+.tk-ev.tk-ev-inscripcion{border-left-color:#D78A1E}
+.tk-ev-c{flex:1}
+.tk-ev-tipo{font-size:.85em;font-weight:600;color:#1F284B;margin-top:.15em}
+.tk-ev-pago .tk-ev-tipo{color:#771613}.tk-ev-inscripcion .tk-ev-tipo{color:#a2620c}
+.tk-ev-acc{margin-top:.6em;display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.tk .tk-ev-b{background:#1F284B;color:#fff;border:0;border-radius:8px;padding:.45em 1em;cursor:pointer;font-weight:600}
+.tk .tk-ev-b.sec{background:#fff;color:#1F284B;border:1px solid #1F284B}
+.tk-ev-ok{color:#1d7a3a;font-weight:600}

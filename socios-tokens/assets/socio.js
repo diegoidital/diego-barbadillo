@@ -47,7 +47,7 @@
   function render(d) {
     var h = '';
     h += '<div class="tk-shead"><div class="tk-shola">Hola, ' + esc(d.socio) + (d.numero ? ' · socio nº ' + esc(d.numero) : '') + '</div>';
-    h += '<div class="tk-saldo">' + fmt(d.saldo) + ' <small>tokens</small></div>';
+    h += '<div class="tk-saldo"><span class="tk-saldo-pre">Tu saldo es de</span> ' + fmt(d.saldo) + ' <small>tokens</small></div>';
     if (d.saldo <= 0) h += '<div class="tk-aviso">No te queda saldo.</div>';
     else if (d.saldo <= TKS.aviso) h += '<div class="tk-aviso">Te queda poco saldo.</div>';
     h += '</div>';
@@ -142,7 +142,7 @@
         for (var i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) {
           var f = iso(d), evs = porDia[f] || [];
           var cls = (d.getMonth() !== calM - 1 ? 'fuera' : '') + (f === hoy ? ' hoy' : '') + (evs.length ? ' con' : '') + (f === calSel ? ' sel' : '');
-          h += '<td class="' + cls + '"' + (evs.length ? ' data-dia="' + f + '" tabindex="0"' : '') + '><span>' + d.getDate() + '</span>' + (evs.length ? '<i></i>' : '') + '</td>';
+          h += '<td class="' + cls + '"' + (evs.length ? ' data-dia="' + f + '" tabindex="0"' : '') + '><span>' + d.getDate() + '</span>' + (evs.length ? '<i class="' + (evs.some(function (x) { return x.tipo === 'pago'; }) ? 'pago' : evs.some(function (x) { return x.tipo === 'inscripcion'; }) ? 'inscripcion' : 'informativo') + '"></i>' : '') + '</td>';
         }
         h += '</tr>';
       }
@@ -154,12 +154,32 @@
       lista.forEach(function (e) {
         var fi = new Date(e.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
         var ff = e.fecha_fin ? ' – ' + new Date(e.fecha_fin + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : '';
-        h += '<div class="tk-ev"><div class="tk-ev-f">' + esc(fi + ff) + (e.hora ? '<br>' + esc(e.hora) : '') + '</div><div><strong>' + esc(e.titulo) + '</strong>' +
-          (e.lugar ? '<div class="tk-ev-l">' + esc(e.lugar) + '</div>' : '') + (e.descripcion ? '<div class="tk-ev-d">' + esc(e.descripcion) + '</div>' : '') + '</div></div>';
+        var et = e.tipo === 'pago' ? 'De pago · ' + fmt(e.precio) + (e.precio === 100 ? ' token' : ' tokens') : (e.tipo === 'inscripcion' ? 'Gratis · hay que apuntarse' : 'Informativo');
+        var acc = '';
+        if (e.tipo === 'pago' || e.tipo === 'inscripcion') {
+          if (e.inscrito) acc = '<span class="tk-ev-ok">✓ Apuntado</span>' + (e.tipo === 'inscripcion' && !e.pasado ? ' <button type="button" class="tk-ev-b sec" data-des="' + e.id + '">Desapuntarme</button>' : '');
+          else if (!e.pasado) acc = '<button type="button" class="tk-ev-b" data-ap="' + e.id + '" data-precio="' + (e.tipo === 'pago' ? e.precio : 0) + '" data-tit="' + esc(e.titulo) + '">' + (e.tipo === 'pago' ? 'Apuntarme y pagar ' + fmt(e.precio) + ' tokens' : 'Apuntarme') + '</button>';
+        }
+        h += '<div class="tk-ev tk-ev-' + esc(e.tipo) + '"><div class="tk-ev-f">' + esc(fi + ff) + (e.hora ? '<br>' + esc(e.hora) : '') + '</div><div class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
+          '<div class="tk-ev-tipo">' + esc(et) + '</div>' +
+          (e.lugar ? '<div class="tk-ev-l">' + esc(e.lugar) + '</div>' : '') + (e.descripcion ? '<div class="tk-ev-d">' + esc(e.descripcion) + '</div>' : '') +
+          (acc ? '<div class="tk-ev-acc">' + acc + '</div>' : '') + '</div></div>';
       });
       box.innerHTML = h;
       box.querySelectorAll('[data-cm]').forEach(function (b) {
         b.onclick = function () { calM += +b.dataset.cm; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } calSel = null; calendario(); };
+      });
+      box.querySelectorAll('[data-ap]').forEach(function (b) {
+        b.onclick = function () {
+          var p = +b.dataset.precio;
+          if (p && !confirm('Se descontarán ' + fmt(p) + ' tokens de tu saldo para «' + b.dataset.tit + '». ¿Continuar?')) return;
+          b.disabled = true;
+          api('/socio/eventos/' + b.dataset.ap + '/apuntarse', 'POST').then(function () { p ? load() : calendario(); })
+            .catch(function (e) { alert(e.message || 'No se pudo completar.'); b.disabled = false; });
+        };
+      });
+      box.querySelectorAll('[data-des]').forEach(function (b) {
+        b.onclick = function () { b.disabled = true; api('/socio/eventos/' + b.dataset.des + '/apuntarse', 'DELETE').then(calendario).catch(function (e) { alert(e.message || 'Error'); b.disabled = false; }); };
       });
       box.querySelectorAll('[data-dia]').forEach(function (td) {
         td.onclick = td.onkeydown = function (ev) { if (ev.type === 'keydown' && ev.key !== 'Enter') return; calSel = calSel === td.dataset.dia ? null : td.dataset.dia; calendario(); };

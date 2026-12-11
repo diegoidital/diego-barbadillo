@@ -7,6 +7,12 @@ defined( 'ABSPATH' ) || exit;
  */
 class TK_Calendario {
 
+	const TIPOS = array(
+		'pago'        => 'De pago (se paga con tokens al apuntarse)',
+		'inscripcion' => 'Gratis, hay que apuntarse',
+		'informativo' => 'Gratis, solo informativo',
+	);
+
 	const MESES = array( 1 => 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre' );
 
 	public static function init() {
@@ -15,11 +21,16 @@ class TK_Calendario {
 		}, 15 );
 		add_action( 'admin_post_tk_evento', array( __CLASS__, 'guardar' ) );
 		add_action( 'admin_post_tk_evento_borrar', array( __CLASS__, 'borrar' ) );
+		add_action( 'admin_post_tk_eventos_importar', array( __CLASS__, 'importar' ) );
 		add_action( 'rest_api_init', function () {
 			register_rest_route( TK_Rest::NS, '/socio/eventos', array(
 				'methods'             => 'GET',
 				'callback'            => array( __CLASS__, 'rest' ),
 				'permission_callback' => 'is_user_logged_in',
+			) );
+			register_rest_route( TK_Rest::NS, '/socio/eventos/(?P<id>\d+)/apuntarse', array(
+				array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'apuntarse' ), 'permission_callback' => 'is_user_logged_in' ),
+				array( 'methods' => 'DELETE', 'callback' => array( __CLASS__, 'desapuntarse' ), 'permission_callback' => 'is_user_logged_in' ),
 			) );
 		} );
 	}
@@ -30,7 +41,7 @@ class TK_Calendario {
 		$ini = sprintf( '%04d-%02d-01', $y, $m );
 		$fin = gmdate( 'Y-m-t', strtotime( $ini ) );
 		return $wpdb->get_results( $wpdb->prepare(
-			'SELECT id, titulo, fecha, fecha_fin, hora, lugar, descripcion FROM ' . TK_DB::t( 'eventos' ) . ' WHERE fecha <= %s AND COALESCE(fecha_fin, fecha) >= %s ORDER BY fecha, hora, id',
+			'SELECT id, titulo, fecha, fecha_fin, hora, lugar, descripcion, tipo, precio FROM ' . TK_DB::t( 'eventos' ) . ' WHERE fecha <= %s AND COALESCE(fecha_fin, fecha) >= %s ORDER BY fecha, hora, id',
 			$fin, $ini
 		), ARRAY_A );
 	}
@@ -44,7 +55,120 @@ class TK_Calendario {
 
 	public static function rest( WP_REST_Request $req ) {
 		list( $y, $m ) = self::mes_param( $req->get_param( 'mes' ) );
-		return array( 'mes' => sprintf( '%04d-%02d', $y, $m ), 'eventos' => self::del_mes( $y, $m ) );
+		global $wpdb;
+		$ev  = self::del_mes( $y, $m );
+		$uid = get_current_user_id();
+		$mis = $ev ? $wpdb->get_col( $wpdb->prepare( 'SELECT evento_id FROM ' . TK_DB::t( 'inscripciones' ) . ' WHERE user_id = %d', $uid ) ) : array();
+		$hoy = current_time( 'Y-m-d' );
+		foreach ( $ev as &$e ) {
+			$e['precio']   = (int) $e['precio'];
+			$e['inscrito'] = in_array( (string) $e['id'], $mis, true );
+			$e['pasado']   = ( $e['fecha_fin'] ?: $e['fecha'] ) < $hoy;
+		}
+		return array( 'mes' => sprintf( '%04d-%02d', $y, $m ), 'eventos' => $ev );
+	}
+
+	private static function evento( $id ) {
+		global $wpdb;
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . TK_DB::t( 'eventos' ) . ' WHERE id = %d', (int) $id ), ARRAY_A );
+	}
+
+	/** Apuntarse. En los de pago se cobra el precio en tokens del saldo, una sola vez. */
+	public static function apuntarse( WP_REST_Request $req ) {
+		global $wpdb;
+		$e   = self::evento( $req['id'] );
+		$uid = get_current_user_id();
+		if ( ! $e || ! in_array( $e['tipo'], array( 'pago', 'inscripcion' ), true ) ) {
+			return new WP_Error( 'tk_evento', 'En este evento no hace falta apuntarse.', array( 'status' => 400 ) );
+		}
+		if ( $e['fecha'] < current_time( 'Y-m-d' ) ) {
+			return new WP_Error( 'tk_evento', 'Este evento ya ha empezado.', array( 'status' => 400 ) );
+		}
+		$t = TK_DB::t( 'inscripciones' );
+		if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE evento_id = %d AND user_id = %d", $e['id'], $uid ) ) ) {
+			return array( 'ok' => true, 'ya' => true );
+		}
+		$mov_id = null;
+		if ( 'pago' === $e['tipo'] && (int) $e['precio'] > 0 ) {
+			$mov = TK_Ledger::apply( array(
+				'user_id'     => $uid,
+				'tipo'        => 'cobro',
+				'importe'     => -(int) $e['precio'],
+				'simulado'    => tk_es_prueba() ? 1 : 0,
+				'referencia'  => 'Evento: ' . $e['titulo'],
+				'clave_unica' => 'evento-' . $e['id'] . '-' . $uid,
+				'operador_id' => $uid,
+				'soporte'     => 'web',
+				'detalle'     => array( array( 'nombre' => $e['titulo'], 'cantidad' => 1, 'precio' => (int) $e['precio'] ) ),
+			) );
+			if ( is_wp_error( $mov ) ) {
+				return $mov; // p. ej. saldo insuficiente
+			}
+			$mov_id = (int) $mov['id'];
+		}
+		$wpdb->insert( $t, array( 'evento_id' => $e['id'], 'user_id' => $uid, 'movimiento_id' => $mov_id, 'creado' => current_time( 'mysql', true ) ) );
+		return array( 'ok' => true, 'saldo' => TK_Ledger::balance( $uid ) );
+	}
+
+	/** Desapuntarse: solo en los gratuitos. Los de pago se anulan desde la administración (devolución). */
+	public static function desapuntarse( WP_REST_Request $req ) {
+		global $wpdb;
+		$e = self::evento( $req['id'] );
+		if ( ! $e || 'inscripcion' !== $e['tipo'] ) {
+			return new WP_Error( 'tk_evento', 'Para anular un evento de pago, habla con la falla.', array( 'status' => 400 ) );
+		}
+		$wpdb->delete( TK_DB::t( 'inscripciones' ), array( 'evento_id' => $e['id'], 'user_id' => get_current_user_id() ) );
+		return array( 'ok' => true );
+	}
+
+	/** CSV: titulo;fecha;fecha_fin;hora;lugar;tipo;precio;descripcion (fechas AAAA-MM-DD). */
+	public static function importar() {
+		global $wpdb;
+		if ( ! current_user_can( 'tk_gestionar' ) ) {
+			wp_die( 'No autorizado' );
+		}
+		check_admin_referer( 'tk_eventos_importar' );
+		$n = 0;
+		$f = $_FILES['csv']['tmp_name'] ?? '';
+		if ( $f && is_uploaded_file( $f ) ) {
+			$txt = file_get_contents( $f );
+			$txt = preg_replace( '/^\xEF\xBB\xBF/', '', $txt );
+			if ( ! mb_check_encoding( $txt, 'UTF-8' ) ) {
+				$txt = mb_convert_encoding( $txt, 'UTF-8', 'Windows-1252' );
+			}
+			$lineas = preg_split( '/\r\n|\r|\n/', $txt );
+			$sep    = substr_count( $lineas[0], ';' ) >= substr_count( $lineas[0], ',' ) ? ';' : ',';
+			foreach ( array_slice( $lineas, 1 ) as $l ) {
+				if ( '' === trim( $l ) ) {
+					continue;
+				}
+				$c     = array_pad( str_getcsv( $l, $sep ), 8, '' );
+				$fecha = self::fecha_ok( trim( $c[1] ) );
+				if ( ! $fecha || '' === trim( $c[0] ) ) {
+					continue;
+				}
+				$tipo = isset( self::TIPOS[ trim( $c[5] ) ] ) ? trim( $c[5] ) : 'informativo';
+				$dup  = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . TK_DB::t( 'eventos' ) . ' WHERE titulo = %s AND fecha = %s', trim( $c[0] ), $fecha ) );
+				if ( $dup ) {
+					continue; // ya importado
+				}
+				$fin = self::fecha_ok( trim( $c[2] ) );
+				$wpdb->insert( TK_DB::t( 'eventos' ), array(
+					'titulo'      => sanitize_text_field( $c[0] ),
+					'fecha'       => $fecha,
+					'fecha_fin'   => $fin && $fin > $fecha ? $fin : null,
+					'hora'        => sanitize_text_field( $c[3] ),
+					'lugar'       => sanitize_text_field( $c[4] ),
+					'tipo'        => $tipo,
+					'precio'      => 'pago' === $tipo ? (int) round( (float) str_replace( ',', '.', $c[6] ) * 100 ) : 0,
+					'descripcion' => sanitize_textarea_field( $c[7] ),
+					'creado'      => current_time( 'mysql', true ),
+				) );
+				$n++;
+			}
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=tk-calendario&tk_m=imp&n=' . $n ) );
+		exit;
 	}
 
 	private static function fecha_ok( $f ) {
@@ -74,7 +198,16 @@ class TK_Calendario {
 			'hora'        => sanitize_text_field( $p['hora'] ?? '' ),
 			'lugar'       => sanitize_text_field( $p['lugar'] ?? '' ),
 			'descripcion' => sanitize_textarea_field( $p['descripcion'] ?? '' ),
+			'tipo'        => isset( self::TIPOS[ $p['tipo'] ?? '' ] ) ? $p['tipo'] : 'informativo',
+			'precio'      => 0,
 		);
+		if ( 'pago' === $datos['tipo'] ) {
+			if ( ! preg_match( '/^\d+([.,]\d)?$/', trim( $p['precio'] ?? '' ) ) || (float) str_replace( ',', '.', $p['precio'] ) <= 0 ) {
+				wp_safe_redirect( admin_url( 'admin.php?page=tk-calendario&mes=' . $mes . '&tk_m=precio' ) );
+				exit;
+			}
+			$datos['precio'] = (int) round( (float) str_replace( ',', '.', $p['precio'] ) * 100 );
+		}
 		$id = (int) ( $p['id'] ?? 0 );
 		if ( $id ) {
 			$wpdb->update( TK_DB::t( 'eventos' ), $datos, array( 'id' => $id ) );
@@ -111,7 +244,7 @@ class TK_Calendario {
 		$mes_txt   = sprintf( '%04d-%02d', $y, $m );
 
 		echo '<div class="wrap"><h1>Calendario</h1>';
-		$msgs = array( 'ok' => array( 'success', 'Evento guardado.' ), 'borrado' => array( 'success', 'Evento borrado.' ), 'falta' => array( 'error', 'El título y la fecha son obligatorios.' ) );
+		$msgs = array( 'ok' => array( 'success', 'Evento guardado.' ), 'borrado' => array( 'success', 'Evento borrado.' ), 'falta' => array( 'error', 'El título y la fecha son obligatorios.' ), 'precio' => array( 'error', 'Un evento de pago necesita un precio en tokens (máximo 1 decimal).' ), 'imp' => array( 'success', 'Eventos importados: ' . (int) ( $_GET['n'] ?? 0 ) . '. Los que ya existían (mismo título y fecha) no se duplican.' ) );
 		$k    = sanitize_key( $_GET['tk_m'] ?? '' );
 		if ( isset( $msgs[ $k ] ) ) {
 			echo '<div class="notice notice-' . $msgs[ $k ][0] . '"><p>' . esc_html( $msgs[ $k ][1] ) . '</p></div>';
@@ -124,11 +257,11 @@ class TK_Calendario {
 .tkc td.fuera{background:#f6f7f9}.tkc td.hoy{outline:2px solid #1F284B;outline-offset:-2px}
 .tkc .n{display:flex;justify-content:space-between;font-weight:600}.tkc .n a{text-decoration:none;font-weight:400}
 .tkc .ev{display:block;background:#1F284B;color:#fff;border-radius:4px;padding:2px 5px;margin-top:3px;font-size:12px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tkc .ev:hover{color:#fff;opacity:.85}.tkc-form{background:#fff;border:1px solid #dfe2ea;padding:1em 1.5em;margin:1em 0;max-width:720px}
+.tkc .ev:hover{color:#fff;opacity:.85}.tkc .ev-pago{background:#771613}.tkc .ev-inscripcion{background:#D78A1E}.tkc-form{background:#fff;border:1px solid #dfe2ea;padding:1em 1.5em;margin:1em 0;max-width:720px}
 </style>';
 
 		// Formulario (nuevo o edición).
-		$e = $ev_edit ?: array( 'id' => 0, 'titulo' => '', 'fecha' => $dia_nuevo ?: '', 'fecha_fin' => '', 'hora' => '', 'lugar' => '', 'descripcion' => '' );
+		$e = $ev_edit ?: array( 'id' => 0, 'titulo' => '', 'fecha' => $dia_nuevo ?: '', 'fecha_fin' => '', 'hora' => '', 'lugar' => '', 'descripcion' => '', 'tipo' => 'informativo', 'precio' => 0 );
 		echo '<div class="tkc-form" id="tkc-form"><h2>' . ( $e['id'] ? 'Editar evento' : 'Añadir evento' ) . '</h2>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="tk_evento"><input type="hidden" name="id" value="' . (int) $e['id'] . '">';
 		wp_nonce_field( 'tk_evento' );
@@ -137,6 +270,12 @@ class TK_Calendario {
 		echo '<tr><th>Fecha</th><td><input type="date" name="fecha" required value="' . esc_attr( $e['fecha'] ) . '"> hasta <input type="date" name="fecha_fin" value="' . esc_attr( (string) $e['fecha_fin'] ) . '"> <span class="description">«Hasta» solo si dura varios días.</span></td></tr>';
 		echo '<tr><th>Hora</th><td><input name="hora" size="12" placeholder="14:00" value="' . esc_attr( (string) $e['hora'] ) . '"></td></tr>';
 		echo '<tr><th>Lugar</th><td><input name="lugar" class="regular-text" value="' . esc_attr( (string) $e['lugar'] ) . '"></td></tr>';
+		echo '<tr><th>Tipo</th><td>';
+		foreach ( self::TIPOS as $k => $txt ) {
+			echo '<label style="display:block;margin:.2em 0"><input type="radio" name="tipo" value="' . esc_attr( $k ) . '"' . checked( $e['tipo'], $k, false ) . ' onchange="document.getElementById(\'tkc-precio\').hidden=this.value!==\'pago\'"> ' . esc_html( $txt ) . '</label>';
+		}
+		echo '</td></tr>';
+		echo '<tr id="tkc-precio"' . ( 'pago' === $e['tipo'] ? '' : ' hidden' ) . '><th>Precio (tokens)</th><td><input name="precio" size="8" pattern="\\d+([.,]\\d)?" value="' . esc_attr( $e['precio'] ? tk_fmt( $e['precio'] ) : '' ) . '"></td></tr>';
 		echo '<tr><th>Descripción</th><td><textarea name="descripcion" rows="3" class="large-text">' . esc_textarea( (string) $e['descripcion'] ) . '</textarea></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
@@ -149,6 +288,17 @@ class TK_Calendario {
 			wp_nonce_field( 'tk_evento_borrar' );
 			submit_button( 'Borrar evento', 'delete small', 'submit', false );
 			echo '</form>';
+			if ( 'informativo' !== $e['tipo'] ) {
+				$ins = $wpdb->get_results( $wpdb->prepare( 'SELECT i.creado, i.movimiento_id, u.display_name, u.user_email FROM ' . TK_DB::t( 'inscripciones' ) . " i LEFT JOIN {$wpdb->users} u ON u.ID = i.user_id WHERE i.evento_id = %d ORDER BY u.display_name", $e['id'] ), ARRAY_A );
+				echo '<h3>Apuntados: ' . count( $ins ) . ( 'pago' === $e['tipo'] ? ' · ' . esc_html( tk_fmt( count( $ins ) * (int) $e['precio'] ) ) . ' tokens' : '' ) . '</h3>';
+				if ( $ins ) {
+					echo '<table class="widefat striped"><thead><tr><th>Socio</th><th>Email</th><th>Fecha (UTC)</th>' . ( 'pago' === $e['tipo'] ? '<th>Movimiento</th>' : '' ) . '</tr></thead><tbody>';
+					foreach ( $ins as $r ) {
+						echo '<tr><td>' . esc_html( $r['display_name'] ) . '</td><td>' . esc_html( $r['user_email'] ) . '</td><td>' . esc_html( $r['creado'] ) . '</td>' . ( 'pago' === $e['tipo'] ? '<td>#' . (int) $r['movimiento_id'] . '</td>' : '' ) . '</tr>';
+					}
+					echo '</tbody></table><p class="description">Para anular la inscripción de pago de un socio, haz la devolución de su movimiento en Tokens → Movimientos.</p>';
+				}
+			}
 		}
 		echo '</div>';
 
@@ -180,12 +330,17 @@ class TK_Calendario {
 				$cls = ( (int) gmdate( 'n', $d ) !== $m ? 'fuera' : '' ) . ( $f === $hoy ? ' hoy' : '' );
 				echo '<td class="' . $cls . '"><div class="n"><span>' . (int) gmdate( 'j', $d ) . '</span><a href="' . esc_url( add_query_arg( array( 'mes' => $mes_txt, 'dia' => $f ), $base ) . '#tkc-form' ) . '" title="Añadir evento este día">+</a></div>';
 				foreach ( $por_dia[ $f ] ?? array() as $ev ) {
-					echo '<a class="ev" href="' . esc_url( add_query_arg( array( 'mes' => $mes_txt, 'editar' => $ev['id'] ), $base ) . '#tkc-form' ) . '" title="' . esc_attr( $ev['titulo'] ) . '">' . esc_html( ( $ev['hora'] ? $ev['hora'] . ' ' : '' ) . $ev['titulo'] ) . '</a>';
+					echo '<a class="ev ev-' . esc_attr( $ev['tipo'] ) . '" href="' . esc_url( add_query_arg( array( 'mes' => $mes_txt, 'editar' => $ev['id'] ), $base ) . '#tkc-form' ) . '" title="' . esc_attr( $ev['titulo'] ) . '">' . esc_html( ( $ev['hora'] ? $ev['hora'] . ' ' : '' ) . $ev['titulo'] ) . '</a>';
 				}
 				echo '</td>';
 			}
 			echo '</tr>';
 		}
-		echo '</tbody></table><p class="description">Pulsa «+» en un día para añadir un evento, o en un evento para editarlo o borrarlo.</p></div>';
+		echo '</tbody></table><p class="description"><span style="display:inline-block;width:10px;height:10px;background:#771613;border-radius:2px"></span> De pago · <span style="display:inline-block;width:10px;height:10px;background:#D78A1E;border-radius:2px"></span> Hay que apuntarse · <span style="display:inline-block;width:10px;height:10px;background:#1F284B;border-radius:2px"></span> Informativo.</p>';
+		echo '<hr><h2>Importar eventos</h2><form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="tk_eventos_importar">';
+		wp_nonce_field( 'tk_eventos_importar' );
+		echo '<p>CSV con columnas <code>titulo;fecha;fecha_fin;hora;lugar;tipo;precio;descripcion</code>. Fechas AAAA-MM-DD. Tipo: <code>pago</code>, <code>inscripcion</code> o <code>informativo</code>.</p><input type="file" name="csv" accept=".csv,text/csv" required> ';
+		submit_button( 'Importar', 'secondary', 'submit', false );
+		echo '</form><p class="description">Pulsa «+» en un día para añadir un evento, o en un evento para editarlo o borrarlo.</p></div>';
 	}
 }
