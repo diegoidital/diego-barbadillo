@@ -23,7 +23,7 @@ Fase 1: **recargas simuladas**, sin cobro real. Opción B de la propuesta: va en
 
 1. Subir `socios-tokens` a `wp-content/plugins/` y activarlo.
 2. Crear una página con `[tk_socios]`: el socio ve su saldo, la recarga y el historial; quien tiene permiso de cobro ve el terminal. (`[tk_area_socio]` y `[tk_terminal]` siguen disponibles por separado.)
-3. *Tokens → Productos*: añadir la carta.
+3. *Monedero → Productos*: añadir la carta.
 4. Dar el rol **Operador de cobro** a quien cobre y fijar su PIN en su perfil.
 5. Para probar sin tarjetas: el socio recarga desde su área y copia su código; el operador lo pega en el terminal.
 

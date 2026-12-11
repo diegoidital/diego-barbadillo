@@ -2,7 +2,7 @@
 (function () {
   var root = document.getElementById('tk-socio');
   if (!root || !window.TKS) return;
-  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 1 : 0, maximumFractionDigits: 1 }); };
+  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var TIPOS = { recarga: 'Recarga', cobro: 'Pago', devolucion: 'Devolución', ajuste: 'Ajuste' };
   var msg = '';
@@ -33,7 +33,7 @@
           Object.keys(r.redirect.params).forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = r.redirect.params[k]; f.appendChild(i); });
           document.body.appendChild(f); f.submit(); return;
         }
-        msg = '<div class="tk-msg ok">Recarga de ' + fmt(tokens * 100) + ' tokens completada' + (TKS.simulado ? ' (simulada)' : '') + '.</div>'; load(); })
+        msg = '<div class="tk-msg ok">Recarga de ' + fmt(tokens * 100) + ' € completada' + (TKS.simulado ? ' (simulada)' : '') + '.</div>'; load(); })
       .catch(function (e) { msg = '<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'; load(); });
   }
 
@@ -47,7 +47,7 @@
   function render(d) {
     var h = '';
     h += '<div class="tk-shead"><div class="tk-shola">Hola, ' + esc(d.socio) + (d.numero ? ' · socio nº ' + esc(d.numero) : '') + '</div>';
-    h += '<div class="tk-saldo"><span class="tk-saldo-pre">Tu saldo es de</span> ' + fmt(d.saldo) + ' <small>tokens</small></div>';
+    h += '<div class="tk-saldo"><span class="tk-saldo-pre">Tu saldo es de</span> ' + fmt(d.saldo) + ' <small>€</small></div>';
     if (d.saldo <= 0) h += '<div class="tk-aviso">No te queda saldo.</div>';
     else if (d.saldo <= TKS.aviso) h += '<div class="tk-aviso">Te queda poco saldo.</div>';
     h += '</div>';
@@ -60,9 +60,9 @@
     h += msg; msg = '';
 
     h += '<section class="tk-panel" data-panel="recargar"' + (tab === 'recargar' ? '' : ' hidden') + '><div class="tk-row">';
-    TKS.rapidas.forEach(function (n) { h += '<button class="tk-pri" data-r="' + n + '">' + n + ' tokens</button>'; });
+    TKS.rapidas.forEach(function (n) { h += '<button class="tk-pri" data-r="' + n + '">' + n + ' €</button>'; });
     h += '<input type="number" id="tk-libre" min="' + TKS.min / 100 + '" max="' + TKS.max / 100 + '" step="1" placeholder="Otra cantidad" style="width:9em"><button id="tk-libre-b">Recargar</button></div>';
-    h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens.</small></p></section>';
+    h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' €.</small></p></section>';
 
     h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '>' +
       '<p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
@@ -118,38 +118,41 @@
 
   }
 
-  /* Calendario de eventos (se gestiona en Tokens → Calendario). */
+  /* Calendario de eventos (se gestiona en Monedero → Calendario). */
   var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   var hoyD = new Date(), calY = hoyD.getFullYear(), calM = hoyD.getMonth() + 1;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  var TIPO_TXT = { pago: 'De pago', inscripcion: 'Gratis · hay que apuntarse', informativo: 'Informativo' };
   function fechaTxt(e, largo) {
     var o = largo ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' };
     var t = new Date(e.fecha + 'T12:00:00').toLocaleDateString('es-ES', o);
     if (e.fecha_fin) t += ' – ' + new Date(e.fecha_fin + 'T12:00:00').toLocaleDateString('es-ES', o);
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
-  function tipoTxt(e) { return e.tipo === 'pago' ? fmt(e.precio) + (e.precio === 100 ? ' token' : ' tokens') : e.tipo === 'inscripcion' ? 'Es necesario apuntarse' : ''; }
+  // Para el socio solo hay dos categorías: «Apuntarse» (de pago o gratis) e «Informativo».
+  function apuntarse(e) { return e.tipo === 'pago' || e.tipo === 'inscripcion'; }
+  function tipoTxt(e) { return apuntarse(e) ? 'Apuntarse' : 'Informativo'; }
+  function precioTxt(e) { return e.tipo === 'pago' ? 'De pago: ' + fmt(e.precio) + ' €' : 'Gratis'; }
 
   /* Ventana con el detalle del evento, la inscripción y el QR para pagar en la barra. */
   function popup(e) {
     cerrarPopup();
     var acc = '';
     if (e.tipo === 'pago' || e.tipo === 'inscripcion') {
-      if (e.inscrito) acc = '<p class="tk-ev-ok">✓ Estás apuntado</p>' + (e.tipo === 'inscripcion' && !e.pasado ? '<button type="button" class="tk-ev-b sec" data-des>Desapuntarme</button>' : '');
+      if (e.inscrito) acc = '<p class="tk-ev-ok">✔️ Estás apuntado</p>' + (e.tipo === 'inscripcion' && !e.pasado ? '<button type="button" class="tk-ev-b sec" data-des>Desapuntarme</button>' : '');
       else if (e.pasado) acc = '<p class="tk-ev-tipo">Este evento ya ha pasado.</p>';
-      else if (e.tipo === 'pago') acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme y pagar ' + fmt(e.precio) + ' tokens con mi saldo</button>';
+      else if (e.tipo === 'pago') acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme y pagar ' + fmt(e.precio) + ' €</button>';
       else acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme</button>';
     }
     var w = document.createElement('div');
     w.className = 'tk tk-modal';
-    w.innerHTML = '<div class="tk-pop tk-ev-' + esc(e.tipo) + '" role="dialog" aria-modal="true" aria-label="' + esc(e.titulo) + '">' +
+    w.innerHTML = '<div class="tk-pop ' + (apuntarse(e) ? 'tk-ev-apuntarse' : 'tk-ev-informativo') + '" role="dialog" aria-modal="true" aria-label="' + esc(e.titulo) + '">' +
       '<button type="button" class="tk-pop-x" aria-label="Cerrar">×</button>' +
-      (tipoTxt(e) ? '<div class="tk-ev-tipo">' + esc(tipoTxt(e)) + '</div>' : '') + '<h3>' + esc(e.titulo) + '</h3>' +
+      '<div class="tk-ev-tipo">' + esc(tipoTxt(e)) + '</div><h3>' + esc(e.titulo) + '</h3>' +
       '<p class="tk-pop-f">' + esc(fechaTxt(e, true)) + (e.hora ? ' · ' + esc(e.hora) : '') + '</p>' +
       (e.lugar ? '<p class="tk-ev-l">📍 ' + esc(e.lugar) + '</p>' : '') +
       (e.descripcion ? '<p class="tk-ev-d">' + esc(e.descripcion) + '</p>' : '') +
+      (apuntarse(e) ? '<p class="tk-pop-precio">' + esc(precioTxt(e)) + '</p>' : '') +
       '<div class="tk-pop-msg"></div><div class="tk-pop-acc">' + acc + '</div></div>';
     document.body.appendChild(w);
     var msgBox = w.querySelector('.tk-pop-msg');
@@ -158,7 +161,7 @@
     w.querySelector('.tk-pop-x').focus();
     var ap = w.querySelector('[data-ap]');
     if (ap) ap.onclick = function () {
-      if (e.tipo === 'pago' && !confirm('Se descontarán ' + fmt(e.precio) + ' tokens de tu saldo. ¿Continuar?')) return;
+      if (e.tipo === 'pago' && !confirm('Se descontarán ' + fmt(e.precio) + ' € de tu saldo. ¿Continuar?')) return;
       ap.disabled = true;
       api('/socio/eventos/' + e.id + '/apuntarse', 'POST').then(function () {
         cerrarPopup(); e.tipo === 'pago' ? load() : calendario();
@@ -196,20 +199,20 @@
           var f = iso(d), evs = porDia[f] || [];
           h += '<td class="' + (d.getMonth() !== calM - 1 ? 'fuera' : '') + (f === hoy ? ' hoy' : '') + '"><span class="tk-cal-n">' + d.getDate() + '</span>';
           evs.forEach(function (e) {
-            h += '<button type="button" class="tk-cal-ev tk-cal-' + esc(e.tipo) + '" data-ev="' + e.id + '" title="' + esc(e.titulo) + '">' + esc(e.titulo) + '</button>';
+            h += '<button type="button" class="tk-cal-ev ' + (apuntarse(e) ? 'tk-cal-apuntarse' : 'tk-cal-informativo') + (e.inscrito ? ' tk-cal-ok' : '') + '" data-ev="' + e.id + '" title="' + esc((e.inscrito ? 'Apuntado: ' : '') + e.titulo) + '">' + (e.inscrito ? '✔️ ' : '') + esc(e.titulo) + '</button>';
           });
           h += '</td>';
         }
         h += '</tr>';
       }
       h += '</tbody></table>';
-      h += '<div class="tk-cal-ley"><span class="pago"></span>De pago <span class="inscripcion"></span>Hay que apuntarse <span class="informativo"></span>Informativo</div>';
+      h += '<div class="tk-cal-ley"><span class="apuntarse"></span>Apuntarse <span class="informativo"></span>Informativo <b>✔️</b> Apuntado</div>';
       // Lista del mes (útil en el móvil, donde las casillas son pequeñas).
       h += '<button type="button" class="tk-cal-t' + (listaAbierta ? ' abierta' : '') + '" aria-expanded="' + listaAbierta + '"><span>Eventos de ' + MESES[calM - 1].toLowerCase() + ' (' + r.eventos.length + ')</span><span class="tk-cat-f" aria-hidden="true">▾</span></button><div class="tk-cal-lista"' + (listaAbierta ? '' : ' hidden') + '>';
       if (!r.eventos.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
       r.eventos.forEach(function (e) {
-        h += '<button type="button" class="tk-ev tk-ev-' + esc(e.tipo) + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
-          (tipoTxt(e) || e.inscrito ? '<span class="tk-ev-tipo">' + esc(tipoTxt(e)) + (e.inscrito ? (tipoTxt(e) ? ' · ' : '') + '✓ Apuntado' : '') + '</span>' : '') + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
+        h += '<button type="button" class="tk-ev ' + (apuntarse(e) ? 'tk-ev-apuntarse' : 'tk-ev-informativo') + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
+          '<span class="tk-ev-tipo">' + (e.inscrito ? '✔️ Apuntado' : esc(tipoTxt(e))) + '</span>' + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
       });
       h += '</div>';
       box.innerHTML = h;

@@ -6,7 +6,7 @@
 (function () {
   var root = document.getElementById('tk-terminal');
   if (!root || !window.TKT) return;
-  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 1 : 0, maximumFractionDigits: 1 }); };
+  var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false,
     codigoSocio = '', consultado = false; // se conservan al cambiar el pedido
@@ -26,7 +26,7 @@
   function pintar() {
     var h = '<div class="tk-opbar"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno" title="Resumen de lo cobrado por este operador desde que abrió la página">Cierre de turno</button></div>';
     h += '<div class="tk-term"><div class="tk-carta">';
-    // Agrupar por categoría, en el orden de Tokens → Ajustes.
+    // Agrupar por categoría, en el orden de Monedero → Ajustes.
     var grupos = {}, orden = (TKT.categorias || []).slice();
     productos.forEach(function (p) {
       var c = p.categoria || 'Otros';
@@ -41,12 +41,12 @@
         '<span class="tk-cat-t">' + esc(c).replace(/\//g, '/<wbr>') + '</span><span class="tk-cat-f" aria-hidden="true">▾</span></button>' +
         '<div class="tk-grid"' + (abierta ? '' : ' hidden') + '>';
       grupos[c].forEach(function (p) {
-        h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + (p.precio === 100 ? ' token' : ' tokens') + '</small>' +
+        h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + ' €' + '</small>' +
           (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') + '</button>';
       });
       h += '</div>';
     });
-    if (!productos.length) h += '<p>No hay productos.<br>Añádelos en:<br>Tokens → Productos</p>';
+    if (!productos.length) h += '<p>No hay productos.<br>Añádelos en:<br>Monedero → Productos</p>';
     h += '</div><div class="tk-cobro"><table class="tk-pedido">';
     productos.forEach(function (p) {
       var n = carrito[p.id];
@@ -55,7 +55,7 @@
         '<button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
     });
     h += '</table>';
-    h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(total()) + ' tokens</div>' +
+    h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(total()) + ' €</div>' +
       (total() ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
     h += '<h3>Tarjeta o QR del socio</h3><div class="tk-row"><input id="tk-cod" placeholder="Código de tarjeta o QR" style="flex:1" autocomplete="off" value="' + esc(codigoSocio) + '"></div>';
     h += '<div class="tk-row" style="margin-top:.5em">';
@@ -107,18 +107,18 @@
       var ok = s.saldo >= total();
       var nombre = esc(s.socio) + (s.numero ? ' · nº ' + esc(s.numero) : '');
       if (ok) {
-        resultado('<div class="tk-msg ok"><strong>' + nombre + '</strong><br>Saldo: ' + fmt(s.saldo) + ' tokens</div>');
+        resultado('<div class="tk-msg ok"><strong>' + nombre + '</strong><br>Saldo: ' + fmt(s.saldo) + ' €</div>');
       } else {
         resultado('<div class="tk-msg err"><strong>Saldo insuficiente</strong>' +
           '<br>Socio: ' + nombre +
-          '<br>Saldo: ' + fmt(s.saldo) + ' tokens' +
-          '<br>A cobrar: ' + fmt(total()) + ' tokens' +
-          '<br>Faltante: <strong>' + fmt(total() - s.saldo) + ' tokens</strong></div>');
+          '<br>Saldo: ' + fmt(s.saldo) + ' €' +
+          '<br>A cobrar: ' + fmt(total()) + ' €' +
+          '<br>Faltante: <strong>' + fmt(total() - s.saldo) + ' €</strong></div>');
       }
       // Un solo botón: primero identifica al socio; si hay saldo, el mismo botón confirma el cobro.
       var b = root.querySelector('#tk-cobrar');
       if (b) {
-        b.textContent = ok ? 'Confirmar cobro de ' + fmt(total()) + ' tokens' : 'Cobrar';
+        b.textContent = ok ? 'Confirmar cobro de ' + fmt(total()) + ' €' : 'Cobrar';
         b.disabled = !ok;
         b.onclick = ok ? function () { cobrar(codigo); } : function () { consultar(root.querySelector('#tk-cod').value); };
       }
@@ -133,7 +133,7 @@
     resultado('<div class="tk-msg">Cobrando…</div>');
     api('/terminal/cobrar', 'POST', { codigo: codigo, productos: items, clave: clave }).then(function (r) {
       ocupado = false; carrito = {}; clave = null; codigoSocio = ''; consultado = false; pintar();
-      resultado('<div class="tk-pagado">Pagado</div><div>' + esc(r.socio) + ' · ' + fmt(r.total) + ' tokens<br>Saldo restante: <strong>' + fmt(r.saldo) + '</strong></div>');
+      resultado('<div class="tk-pagado">Pagado</div><div>' + esc(r.socio) + ' · ' + fmt(r.total) + ' €<br>Saldo restante: <strong>' + fmt(r.saldo) + '</strong></div>');
     }).catch(function (e) {
       ocupado = false;
       resultado('<div class="tk-msg err">' + esc(e.message || 'Error de conexión. Pulsa de nuevo: no se cobrará dos veces.') + '</div>' +
@@ -168,7 +168,7 @@
 
   function turno() {
     api('/terminal/turno?desde=' + encodeURIComponent(inicioTurno)).then(function (t) {
-      var h = '<div class="tk-msg ok"><strong>Cierre de turno</strong><br>' + t.operaciones + ' operaciones · ' + fmt(t.total) + ' tokens<br>';
+      var h = '<div class="tk-msg ok"><strong>Cierre de turno</strong><br>' + t.operaciones + ' operaciones · ' + fmt(t.total) + ' €<br>';
       t.productos.forEach(function (p) { h += p.cantidad + '× ' + esc(p.nombre) + ' = ' + fmt(p.importe) + '<br>'; });
       resultado(h + '</div>');
     });

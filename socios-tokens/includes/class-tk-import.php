@@ -278,7 +278,7 @@ class TK_Import {
 				$n_err = count( array_filter( $filas, function ( $r ) { return (bool) $r['errores']; } ) );
 				$total = array_sum( array_map( function ( $r ) { return $r['errores'] ? 0 : $r['saldo_c']; }, $filas ) );
 				echo '<h2>Vista previa</h2><p>Todavía no se ha guardado nada.</p>';
-				echo '<p><strong>' . $n_soc . '</strong> socios · <strong>' . $n_sin . '</strong> pulseras sin asignar · <strong>' . $n_err . '</strong> filas con errores (se omitirán) · Saldo total: <strong>' . esc_html( tk_fmt( $total ) ) . ' tokens</strong></p>';
+				echo '<p><strong>' . $n_soc . '</strong> socios · <strong>' . $n_sin . '</strong> pulseras sin asignar · <strong>' . $n_err . '</strong> filas con errores (se omitirán) · Saldo total: <strong>' . esc_html( tk_fmt( $total ) ) . ' €</strong></p>';
 				echo '<form method="post">';
 				wp_nonce_field( 'tk_import_ok' );
 				submit_button( 'Importar ' . ( $n_soc + $n_sin ) . ' filas', 'primary', 'tk_import_ok', false );
@@ -302,7 +302,7 @@ class TK_Import {
 		echo '<p><code>Código pulsera/UUID · Tipo/estado · Saldo · Email · Nombre · Apellidos · Teléfono</code></p>';
 		echo '<ul style="list-style:disc;margin-left:2em"><li><strong>Tipo/estado = associated</strong>: se crea (o actualiza) el usuario con rol <em>Socio</em> por su email, se le vincula la pulsera y se carga su saldo.</li>';
 		echo '<li><strong>Tipo/estado vacío</strong>: pulsera sin asignar. Si tiene saldo, se crea una cuenta «Pulsera …» con ese saldo para que se pueda usar.</li>';
-		echo '<li>Saldo: 1 € = 1 token. Se carga una sola vez por pulsera: repetir la importación no lo duplica.</li>';
+		echo '<li>Saldo en euros. Se carga una sola vez por pulsera: repetir la importación no lo duplica.</li>';
 		echo '<li>Antes de guardar verás una vista previa con lo que se hará en cada fila.</li></ul>';
 		echo '<form method="post" enctype="multipart/form-data">';
 		wp_nonce_field( 'tk_import_subir' );

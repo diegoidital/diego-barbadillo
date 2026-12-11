@@ -2,13 +2,13 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Calendario de eventos: se gestiona en Tokens → Calendario y los socios lo ven
+ * Calendario de eventos: se gestiona en Monedero → Calendario y los socios lo ven
  * en la pestaña «Calendario» de su área.
  */
 class TK_Calendario {
 
 	const TIPOS = array(
-		'pago'        => 'De pago (se paga con tokens al apuntarse)',
+		'pago'        => 'De pago (se paga con el saldo al apuntarse)',
 		'inscripcion' => 'Gratis, hay que apuntarse',
 		'informativo' => 'Gratis, solo informativo',
 	);
@@ -244,7 +244,7 @@ class TK_Calendario {
 		$mes_txt   = sprintf( '%04d-%02d', $y, $m );
 
 		echo '<div class="wrap"><h1>Calendario</h1>';
-		$msgs = array( 'ok' => array( 'success', 'Evento guardado.' ), 'borrado' => array( 'success', 'Evento borrado.' ), 'falta' => array( 'error', 'El título y la fecha son obligatorios.' ), 'precio' => array( 'error', 'Un evento de pago necesita un precio en tokens (máximo 1 decimal).' ), 'imp' => array( 'success', 'Eventos importados: ' . (int) ( $_GET['n'] ?? 0 ) . '. Los que ya existían (mismo título y fecha) no se duplican.' ) );
+		$msgs = array( 'ok' => array( 'success', 'Evento guardado.' ), 'borrado' => array( 'success', 'Evento borrado.' ), 'falta' => array( 'error', 'El título y la fecha son obligatorios.' ), 'precio' => array( 'error', 'Un evento de pago necesita un precio en euros (máximo 1 decimal).' ), 'imp' => array( 'success', 'Eventos importados: ' . (int) ( $_GET['n'] ?? 0 ) . '. Los que ya existían (mismo título y fecha) no se duplican.' ) );
 		$k    = sanitize_key( $_GET['tk_m'] ?? '' );
 		if ( isset( $msgs[ $k ] ) ) {
 			echo '<div class="notice notice-' . $msgs[ $k ][0] . '"><p>' . esc_html( $msgs[ $k ][1] ) . '</p></div>';
@@ -275,7 +275,7 @@ class TK_Calendario {
 			echo '<label style="display:block;margin:.2em 0"><input type="radio" name="tipo" value="' . esc_attr( $k ) . '"' . checked( $e['tipo'], $k, false ) . ' onchange="document.getElementById(\'tkc-precio\').hidden=this.value!==\'pago\'"> ' . esc_html( $txt ) . '</label>';
 		}
 		echo '</td></tr>';
-		echo '<tr id="tkc-precio"' . ( 'pago' === $e['tipo'] ? '' : ' hidden' ) . '><th>Precio (tokens)</th><td><input name="precio" size="8" pattern="\\d+([.,]\\d)?" value="' . esc_attr( $e['precio'] ? tk_fmt( $e['precio'] ) : '' ) . '"></td></tr>';
+		echo '<tr id="tkc-precio"' . ( 'pago' === $e['tipo'] ? '' : ' hidden' ) . '><th>Precio (€)</th><td><input name="precio" size="8" pattern="\\d+([.,]\\d)?" value="' . esc_attr( $e['precio'] ? tk_fmt( $e['precio'] ) : '' ) . '"></td></tr>';
 		echo '<tr><th>Descripción</th><td><textarea name="descripcion" rows="3" class="large-text">' . esc_textarea( (string) $e['descripcion'] ) . '</textarea></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
@@ -290,13 +290,13 @@ class TK_Calendario {
 			echo '</form>';
 			if ( 'informativo' !== $e['tipo'] ) {
 				$ins = $wpdb->get_results( $wpdb->prepare( 'SELECT i.creado, i.movimiento_id, u.display_name, u.user_email FROM ' . TK_DB::t( 'inscripciones' ) . " i LEFT JOIN {$wpdb->users} u ON u.ID = i.user_id WHERE i.evento_id = %d ORDER BY u.display_name", $e['id'] ), ARRAY_A );
-				echo '<h3>Apuntados: ' . count( $ins ) . ( 'pago' === $e['tipo'] ? ' · ' . esc_html( tk_fmt( count( $ins ) * (int) $e['precio'] ) ) . ' tokens' : '' ) . '</h3>';
+				echo '<h3>Apuntados: ' . count( $ins ) . ( 'pago' === $e['tipo'] ? ' · ' . esc_html( tk_fmt( count( $ins ) * (int) $e['precio'] ) ) . ' €' : '' ) . '</h3>';
 				if ( $ins ) {
 					echo '<table class="widefat striped"><thead><tr><th>Socio</th><th>Email</th><th>Fecha (UTC)</th>' . ( 'pago' === $e['tipo'] ? '<th>Movimiento</th>' : '' ) . '</tr></thead><tbody>';
 					foreach ( $ins as $r ) {
 						echo '<tr><td>' . esc_html( $r['display_name'] ) . '</td><td>' . esc_html( $r['user_email'] ) . '</td><td>' . esc_html( $r['creado'] ) . '</td>' . ( 'pago' === $e['tipo'] ? '<td>#' . (int) $r['movimiento_id'] . '</td>' : '' ) . '</tr>';
 					}
-					echo '</tbody></table><p class="description">Para anular la inscripción de pago de un socio, haz la devolución de su movimiento en Tokens → Movimientos.</p>';
+					echo '</tbody></table><p class="description">Para anular la inscripción de pago de un socio, haz la devolución de su movimiento en Monedero → Movimientos.</p>';
 				}
 			}
 		}

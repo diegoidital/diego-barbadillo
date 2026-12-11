@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-/** Panel de administración: Tokens → Resumen, Productos, Tarjetas, Movimientos, Terminales, Ajustes. */
+/** Panel de administración: Monedero → Resumen, Productos, Tarjetas, Movimientos, Terminales, Ajustes. */
 class TK_Admin {
 
 	public static function init() {
@@ -16,7 +16,7 @@ class TK_Admin {
 	}
 
 	public static function menu() {
-		add_menu_page( 'Tokens', 'Tokens', 'tk_gestionar', 'tk', array( __CLASS__, 'page_resumen' ), 'dashicons-tickets-alt', 56 );
+		add_menu_page( 'Monedero', 'Monedero', 'tk_gestionar', 'tk', array( __CLASS__, 'page_resumen' ), 'dashicons-tickets-alt', 56 );
 		add_submenu_page( 'tk', 'Resumen', 'Resumen', 'tk_gestionar', 'tk', array( __CLASS__, 'page_resumen' ) );
 		add_submenu_page( 'tk', 'Productos', 'Productos', 'tk_gestionar', 'tk-productos', array( __CLASS__, 'page_productos' ) );
 		add_submenu_page( 'tk', 'Tarjetas', 'Tarjetas', 'tk_gestionar', 'tk-tarjetas', array( __CLASS__, 'page_tarjetas' ) );
@@ -150,15 +150,15 @@ class TK_Admin {
 		$cobrado = -(int) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(importe),0) FROM $m WHERE tipo='cobro' AND creado >= %s", $hoy ) );
 		$recarg  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(importe),0) FROM $m WHERE tipo='recarga' AND creado >= %s", $hoy ) );
 		$ops     = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $m WHERE tipo='cobro' AND creado >= %s", $hoy ) );
-		echo '<div class="wrap"><h1>Tokens · Resumen</h1>';
+		echo '<div class="wrap"><h1>Monedero · Resumen</h1>';
 		self::notice();
 		if ( tk_es_prueba() ) {
 			echo '<div class="notice notice-warning"><p><strong>Fase de pruebas:</strong> ' . ( 'simulado' === tk_modo_recarga() ? 'las recargas son simuladas' : 'las recargas van por el entorno de pruebas del TPV' ) . ' y no mueven dinero real.</p></div>';
 		}
 		echo '<table class="widefat striped" style="max-width:600px"><tbody>';
-		echo '<tr><th>Saldo pendiente de todos los socios</th><td><strong>' . esc_html( tk_fmt( TK_Ledger::total_pending() ) ) . ' tokens</strong></td></tr>';
-		echo '<tr><th>Cobrado hoy</th><td>' . esc_html( tk_fmt( $cobrado ) ) . ' tokens en ' . (int) $ops . ' operaciones</td></tr>';
-		echo '<tr><th>Recargado hoy</th><td>' . esc_html( tk_fmt( $recarg ) ) . ' tokens</td></tr>';
+		echo '<tr><th>Saldo pendiente de todos los socios</th><td><strong>' . esc_html( tk_fmt( TK_Ledger::total_pending() ) ) . ' €</strong></td></tr>';
+		echo '<tr><th>Cobrado hoy</th><td>' . esc_html( tk_fmt( $cobrado ) ) . ' € en ' . (int) $ops . ' operaciones</td></tr>';
+		echo '<tr><th>Recargado hoy</th><td>' . esc_html( tk_fmt( $recarg ) ) . ' €</td></tr>';
 		echo '</tbody></table>';
 		echo '<h2>Para empezar</h2><ol>';
 		echo '<li>Crea una página con <code>[tk_area_socio]</code> (área de socio) y otra privada con <code>[tk_terminal]</code> (terminal de cobro web).</li>';
@@ -177,10 +177,10 @@ class TK_Admin {
 			'categoria' => in_array( $p['categoria'] ?? '', tk_categorias(), true ) ? $p['categoria'] : '',
 		);
 		if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
-			return new WP_Error( 'tk', 'Nombre, tokens y categoría son obligatorios.' );
+			return new WP_Error( 'tk', 'Nombre, precio y categoría son obligatorios.' );
 		}
 		if ( ! preg_match( '/^\d+([.,]\d)?$/', $precio ) ) {
-			return new WP_Error( 'tk', 'Los tokens admiten como máximo 1 decimal (por ejemplo 1,5).' );
+			return new WP_Error( 'tk', 'El precio admite como máximo 1 decimal (por ejemplo 1,5).' );
 		}
 		return $data;
 	}
@@ -231,14 +231,14 @@ class TK_Admin {
 		self::form_open( 'producto' );
 		echo '<table class="form-table" role="presentation">';
 		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required></td></tr>';
-		echo '<tr><th><label for="tk-precio">Tokens</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
-		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Tokens → Ajustes.</span></td></tr>';
+		echo '<tr><th><label for="tk-precio">Precio (€)</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
+		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Monedero → Ajustes.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
 		echo '</form>';
 
 		echo '<h2>Carta</h2><p class="description">Desmarca «En la carta» para que un producto deje de salir en el cobro. «Editar» lo cambia en su misma línea.</p>';
-		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:7em">Tokens</th><th style="width:12em"></th></tr></thead><tbody>';
+		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:7em">Precio (€)</th><th style="width:12em"></th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
 			echo '<tr data-id="' . (int) $r['id'] . '" data-nombre="' . esc_attr( $r['nombre'] ) . '" data-precio="' . esc_attr( self::precio_txt( $r['precio'] ) ) . '" data-categoria="' . esc_attr( $r['categoria'] ) . '"' . ( $r['activo'] ? '' : ' class="tk-off"' ) . '>';
 			echo '<td><input type="checkbox" class="tk-activo" aria-label="En la carta"' . checked( (int) $r['activo'], 1, false ) . '></td>';
@@ -349,7 +349,7 @@ class TK_Admin {
 		self::notice();
 		echo '<h2>Ajuste manual</h2>';
 		self::form_open( 'ajuste' );
-		echo '<p><input name="socio" placeholder="Usuario o email del socio" required> <input name="importe" placeholder="Tokens (+ o -)" size="10" required> <input name="motivo" placeholder="Motivo (obligatorio)" required size="40"> ';
+		echo '<p><input name="socio" placeholder="Usuario o email del socio" required> <input name="importe" placeholder="Euros (+ o -)" size="10" required> <input name="motivo" placeholder="Motivo (obligatorio)" required size="40"> ';
 		submit_button( 'Registrar ajuste', 'secondary', 'submit', false );
 		echo '</p></form>';
 		echo '<table class="widefat striped"><thead><tr><th>#</th><th>Fecha (UTC)</th><th>Socio</th><th>Tipo</th><th>Importe</th><th>Saldo tras</th><th>Detalle</th><th></th></tr></thead><tbody>';
@@ -410,11 +410,11 @@ class TK_Admin {
 		self::notice();
 		self::form_open( 'ajustes' );
 		echo '<table class="form-table">';
-		echo '<tr><th>Modo de recarga</th><td><strong>' . ( 'simulado' === tk_modo_recarga() ? 'Simulado' : 'TPV' . ( tk_es_prueba() ? ' (entorno de pruebas)' : ' (real)' ) ) . '</strong>. Se cambia con el plugin «Socios Tokens · TPV», en Tokens → TPV.</td></tr>';
-		echo '<tr><th>Recarga mínima (tokens)</th><td><input name="recarga_min" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_min' ) ) ) . '"></td></tr>';
-		echo '<tr><th>Recarga máxima (tokens)</th><td><input name="recarga_max" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_max' ) ) ) . '"></td></tr>';
+		echo '<tr><th>Modo de recarga</th><td><strong>' . ( 'simulado' === tk_modo_recarga() ? 'Simulado' : 'TPV' . ( tk_es_prueba() ? ' (entorno de pruebas)' : ' (real)' ) ) . '</strong>. Se cambia con el plugin «Socios Tokens · TPV», en Monedero → TPV.</td></tr>';
+		echo '<tr><th>Recarga mínima (€)</th><td><input name="recarga_min" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_min' ) ) ) . '"></td></tr>';
+		echo '<tr><th>Recarga máxima (€)</th><td><input name="recarga_max" value="' . esc_attr( tk_fmt( tk_setting( 'recarga_max' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Botones rápidos</th><td><input name="recarga_rapidas" value="' . esc_attr( tk_setting( 'recarga_rapidas' ) ) . '"> <span class="description">Separados por comas</span></td></tr>';
-		echo '<tr><th>Aviso de poco saldo (igual o menor que, en tokens)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
+		echo '<tr><th>Aviso de poco saldo (igual o menor que, en €)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Página del área de socios</th><td>' . esc_html( home_url() ) . '<input name="url_socios" value="' . esc_attr( tk_setting( 'url_socios' ) ) . '"></td></tr>';
 		echo '<tr><th>Página de camareros</th><td>' . esc_html( home_url() ) . '<input name="url_camareros" value="' . esc_attr( tk_setting( 'url_camareros' ) ) . '"> <span class="description">Al entrar, cada uno va a su página. Los administradores van al escritorio.</span></td></tr>';
 		echo '<tr><th>Categorías de productos</th><td><input name="categorias" class="regular-text" value="' . esc_attr( tk_setting( 'categorias' ) ) . '"> <span class="description">Separadas por comas. Aparecen en el desplegable de Productos.</span></td></tr>';
@@ -433,9 +433,9 @@ class TK_Admin {
 		if ( ! current_user_can( 'tk_gestionar' ) ) {
 			return;
 		}
-		echo '<h2>Tokens</h2><table class="form-table">';
-		echo '<tr><th>Saldo</th><td>' . esc_html( tk_fmt( TK_Ledger::balance( $user->ID ) ) ) . ' tokens</td></tr>';
-		echo '<tr><th><label for="tk_saldo_fijar">Poner el saldo en</label></th><td><input id="tk_saldo_fijar" name="tk_saldo_fijar" size="8" pattern="\\d+([.,]\\d)?" placeholder="tokens"> <span class="description">Déjalo vacío para no tocarlo. Se registra un ajuste por la diferencia y queda en Movimientos.</span></td></tr>';
+		echo '<h2>Monedero</h2><table class="form-table">';
+		echo '<tr><th>Saldo</th><td>' . esc_html( tk_fmt( TK_Ledger::balance( $user->ID ) ) ) . ' €</td></tr>';
+		echo '<tr><th><label for="tk_saldo_fijar">Poner el saldo en</label></th><td><input id="tk_saldo_fijar" name="tk_saldo_fijar" size="8" pattern="\\d+([.,]\\d)?" placeholder="€"> <span class="description">Déjalo vacío para no tocarlo. Se registra un ajuste por la diferencia y queda en Movimientos.</span></td></tr>';
 		if ( ! user_can( $user, 'tk_cobrar' ) ) {
 			echo '<tr><th>Acceso</th><td><label><input type="checkbox" name="tk_reset_acceso" value="1"> Restablecer: el teléfono vuelve a ser su contraseña y tendrá que cambiarla al entrar</label></td></tr>';
 		}

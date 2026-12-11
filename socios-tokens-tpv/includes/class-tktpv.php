@@ -96,7 +96,7 @@ class TKTPV {
 			'DS_MERCHANT_URLOK'              => add_query_arg( 'tk_pago', 'ok', $vuelta ),
 			'DS_MERCHANT_URLKO'              => add_query_arg( 'tk_pago', 'ko', $vuelta ),
 			'DS_MERCHANT_CONSUMERLANGUAGE'   => '001',
-			'DS_MERCHANT_PRODUCTDESCRIPTION' => 'Recarga de ' . tk_fmt( $importe ) . ' tokens',
+			'DS_MERCHANT_PRODUCTDESCRIPTION' => 'Recarga de saldo: ' . tk_fmt( $importe ) . ' €',
 			'DS_MERCHANT_MERCHANTNAME'       => self::opt( 'nombre' ),
 		);
 		return array(

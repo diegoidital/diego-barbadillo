@@ -250,3 +250,16 @@
 .tk .tk-cat .tk-cat-f{flex-shrink:0}
 .tk-grid button,.tk-grid button strong,.tk-grid button small{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
 .tk-grid button{height:auto}
+/* 0.7.0: dos categorías para el socio (Apuntarse / Informativo) y ✔️ de apuntado */
+.tk .tk-cal-ev.tk-cal-apuntarse{background:#D78A1E}
+.tk .tk-cal-ev.tk-cal-informativo{background:#1F284B}
+.tk .tk-cal-ev.tk-cal-ok{background:#1d7a3a}
+.tk-cal-ley .apuntarse{background:#D78A1E}
+.tk-cal-ley b{font-weight:400;margin-left:.6em}
+.tk-ev.tk-ev-apuntarse{border-left-color:#D78A1E}
+.tk-ev.tk-ev-informativo{border-left-color:#1F284B}
+.tk-modal .tk-pop.tk-ev-apuntarse{border-top-color:#D78A1E}
+.tk-modal .tk-pop.tk-ev-informativo{border-top-color:#1F284B}
+.tk-ev-apuntarse .tk-ev-tipo{color:#a2620c}
+.tk-modal .tk-pop-precio{font-weight:600;color:#1F284B;background:#f6f7f9;border-radius:8px;padding:.5em .8em;margin:.6em 0 0}
+@media (max-width:600px){.tk .tk-cal-ev.tk-cal-ok{font-size:0}}

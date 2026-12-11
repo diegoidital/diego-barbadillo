@@ -217,7 +217,7 @@ class TK_Rest {
 		$min = (int) tk_setting( 'recarga_min' );
 		$max = (int) tk_setting( 'recarga_max' );
 		if ( $importe < $min || $importe > $max ) {
-			return new WP_Error( 'tk_importe', sprintf( 'La recarga debe estar entre %s y %s tokens.', tk_fmt( $min ), tk_fmt( $max ) ), array( 'status' => 400 ) );
+			return new WP_Error( 'tk_importe', sprintf( 'La recarga debe estar entre %s y %s €.', tk_fmt( $min ), tk_fmt( $max ) ), array( 'status' => 400 ) );
 		}
 		$clave = sanitize_text_field( (string) $req->get_param( 'clave' ) );
 		if ( strlen( $clave ) < 8 ) {
