@@ -139,7 +139,7 @@
     cerrarPopup();
     var acc = '';
     if (e.tipo === 'pago' || e.tipo === 'inscripcion') {
-      if (e.inscrito) acc = '<p class="tk-ev-ok">✔️ Estás apuntado</p>' + (e.tipo === 'inscripcion' && !e.pasado ? '<button type="button" class="tk-ev-b sec" data-des>Desapuntarme</button>' : '');
+      if (e.inscrito) acc = '<p class="tk-ev-ok"><span class="tk-tick">✓</span> Estás apuntado</p>' + (e.tipo === 'inscripcion' && !e.pasado ? '<button type="button" class="tk-ev-b sec" data-des>Desapuntarme</button>' : '');
       else if (e.pasado) acc = '<p class="tk-ev-tipo">Este evento ya ha pasado.</p>';
       else if (e.tipo === 'pago') acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme y pagar ' + fmt(e.precio) + ' €</button>';
       else acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme</button>';
@@ -199,7 +199,7 @@
           var f = iso(d), evs = porDia[f] || [];
           h += '<td class="' + (d.getMonth() !== calM - 1 ? 'fuera' : '') + (f === hoy ? ' hoy' : '') + '"><span class="tk-cal-n">' + d.getDate() + '</span>';
           evs.forEach(function (e) {
-            h += '<button type="button" class="tk-cal-ev ' + (apuntarse(e) ? 'tk-cal-apuntarse' : 'tk-cal-informativo') + (e.inscrito ? ' tk-cal-ok' : '') + '" data-ev="' + e.id + '" title="' + esc((e.inscrito ? 'Apuntado: ' : '') + e.titulo) + '">' + (e.inscrito ? '✔️ ' : '') + esc(e.titulo) + '</button>';
+            h += '<button type="button" class="tk-cal-ev ' + (apuntarse(e) ? 'tk-cal-apuntarse' : 'tk-cal-informativo') + (e.inscrito ? ' tk-cal-ok' : '') + '" data-ev="' + e.id + '" title="' + esc((e.inscrito ? 'Apuntado: ' : '') + e.titulo) + '">' + (e.inscrito ? '<span class="tk-tick">✓</span> ' : '') + esc(e.titulo) + '</button>';
           });
           h += '</td>';
         }
@@ -212,7 +212,7 @@
       if (!r.eventos.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
       r.eventos.forEach(function (e) {
         h += '<button type="button" class="tk-ev ' + (apuntarse(e) ? 'tk-ev-apuntarse' : 'tk-ev-informativo') + (e.inscrito ? ' tk-ev-inscrito' : '') + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
-          '<span class="tk-ev-tipo">' + (e.inscrito ? '✔️ Apuntado' : esc(tipoTxt(e))) + '</span>' + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
+          '<span class="tk-ev-tipo">' + (e.inscrito ? '<span class="tk-tick">✓</span> Apuntado' : esc(tipoTxt(e))) + '</span>' + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
       });
       h += '</div>';
       box.innerHTML = h;

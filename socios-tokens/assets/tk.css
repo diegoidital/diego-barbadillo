@@ -266,3 +266,9 @@
 /* 0.7.1: evento apuntado con recuadro verde */
 .tk .tk-ev.tk-ev-inscrito{border:2px solid #1d7a3a;border-left:5px solid #1d7a3a;background:#f1f9f3}
 .tk .tk-ev.tk-ev-inscrito .tk-ev-tipo{color:#1d7a3a}
+/* 0.7.2: tick blanco en el calendario; borde de la lista según el tipo */
+.tk .tk-cal-ev .tk-tick{color:#fff;font-weight:700}
+.tk .tk-tick{font-weight:700}
+.tk button.tk-ev.tk-ev-apuntarse{border:1px solid #D78A1E!important;border-left:5px solid #D78A1E!important}
+.tk button.tk-ev.tk-ev-informativo{border:1px solid #1F284B!important;border-left:5px solid #1F284B!important}
+.tk button.tk-ev.tk-ev-inscrito{border:2px solid #1d7a3a!important;border-left:5px solid #1d7a3a!important;background:#f1f9f3}
