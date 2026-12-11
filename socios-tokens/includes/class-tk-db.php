@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '2';
+	const VERSION = '3';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -49,7 +49,7 @@ class TK_DB {
 		dbDelta( "CREATE TABLE " . self::t( 'tarjetas' ) . " (
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			user_id BIGINT UNSIGNED NOT NULL,
-			uid VARCHAR(32) NOT NULL,
+			uid VARCHAR(64) NOT NULL,
 			formato VARCHAR(20) NOT NULL DEFAULT 'tarjeta',
 			estado VARCHAR(20) NOT NULL DEFAULT 'activa',
 			creado DATETIME NOT NULL,
@@ -85,6 +85,9 @@ class TK_DB {
 		add_role( 'tk_operador', 'Cobros', array( 'read' => true, 'tk_cobrar' => true ) );
 		if ( ! get_role( 'tk_socio' ) ) {
 			add_role( 'tk_socio', 'Socio', array( 'read' => true ) );
+		}
+		if ( ! get_role( 'tk_sin_asignar' ) ) {
+			add_role( 'tk_sin_asignar', 'Sin asignar', array( 'read' => true ) );
 		}
 		$admin = get_role( 'administrator' );
 		if ( $admin ) {

@@ -26,12 +26,14 @@ class TK_Members {
 	 */
 	public static function identify( $codigo ) {
 		global $wpdb;
-		$codigo = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', (string) $codigo ) );
+		// Códigos alfanuméricos tal cual (p. ej. «TNLGSz64»); la búsqueda no distingue mayúsculas.
+		$codigo = preg_replace( '/[^A-Za-z0-9]/', '', (string) $codigo );
 		if ( '' === $codigo ) {
 			return new WP_Error( 'tk_no_identificado', 'Falta la tarjeta o el QR.', array( 'status' => 400 ) );
 		}
 
-		if ( 0 === strpos( $codigo, 'TK' ) && strlen( $codigo ) === 34 ) {
+		if ( 0 === strpos( strtoupper( $codigo ), 'TK' ) && strlen( $codigo ) === 34 && ctype_xdigit( substr( $codigo, 2 ) ) ) {
+			$codigo = strtoupper( $codigo );
 			$users = get_users( array( 'meta_key' => 'tk_qr', 'meta_value' => $codigo, 'number' => 1, 'fields' => 'ID' ) );
 			if ( $users ) {
 				return array( 'user_id' => (int) $users[0], 'soporte' => 'qr', 'tarjeta_id' => null );
@@ -59,8 +61,8 @@ class TK_Members {
 
 	public static function add_card( $user_id, $uid, $formato = 'tarjeta' ) {
 		global $wpdb;
-		$uid = strtoupper( preg_replace( '/[^A-Fa-f0-9]/', '', (string) $uid ) );
-		if ( strlen( $uid ) < 8 || ! get_userdata( $user_id ) ) {
+		$uid = preg_replace( '/[^A-Za-z0-9]/', '', (string) $uid );
+		if ( strlen( $uid ) < 4 || strlen( $uid ) > 64 || ! get_userdata( $user_id ) ) {
 			return new WP_Error( 'tk_invalido', 'UID o socio no válido.' );
 		}
 		$ok = $wpdb->insert( TK_DB::t( 'tarjetas' ), array(

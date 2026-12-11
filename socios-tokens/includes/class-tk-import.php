@@ -92,7 +92,7 @@ class TK_Import {
 	private static function revisar( $r ) {
 		$r['nombre']    = self::nombre_propio( $r['nombre'] );
 		$r['apellidos'] = self::nombre_propio( $r['apellidos'] );
-		$r['uid_norm'] = strtoupper( preg_replace( '/[^A-Fa-f0-9]/', '', $r['uid'] ) );
+		$r['uid_norm'] = preg_replace( '/[^A-Za-z0-9]/', '', $r['uid'] );
 		$r['socio']    = 'associated' === strtolower( $r['tipo'] );
 		$s             = str_replace( array( '€', ' ' ), '', $r['saldo'] );
 		if ( preg_match( '/^-?\d{1,3}(\.\d{3})+(,\d+)?$/', $s ) ) {
@@ -102,7 +102,7 @@ class TK_Import {
 		$r['email']   = sanitize_email( $r['email'] );
 		$r['errores'] = array();
 
-		if ( strlen( $r['uid_norm'] ) < 8 ) {
+		if ( strlen( $r['uid_norm'] ) < 4 || strlen( $r['uid_norm'] ) > 64 ) {
 			$r['errores'][] = 'Código de pulsera no válido';
 		}
 		if ( '' !== $r['tipo'] && ! $r['socio'] ) {
@@ -120,6 +120,9 @@ class TK_Import {
 		} elseif ( $r['socio'] ) {
 			$u           = get_user_by( 'email', $r['email'] );
 			$r['accion'] = ( $u ? 'Actualizar socio existente' : 'Crear socio' ) . ' y vincular pulsera';
+		} elseif ( is_email( $r['email'] ) ) {
+			$u           = get_user_by( 'email', $r['email'] );
+			$r['accion'] = ( $u ? 'Actualizar usuario existente' : 'Crear usuario «Sin asignar»' ) . ' y vincular pulsera';
 		} else {
 			$r['accion'] = $r['saldo_c'] > 0 ? 'Pulsera sin asignar con saldo (cuenta «Pulsera»)' : 'Pulsera sin asignar (en reserva)';
 		}
@@ -132,8 +135,9 @@ class TK_Import {
 		$tabla = TK_DB::t( 'tarjetas' );
 		$uid   = $r['uid_norm'];
 
-		if ( $r['socio'] ) {
-			$u = get_user_by( 'email', $r['email'] );
+		if ( $r['socio'] || is_email( $r['email'] ) ) {
+			$rol = $r['socio'] ? 'tk_socio' : 'tk_sin_asignar';
+			$u   = get_user_by( 'email', $r['email'] );
 			if ( ! $u ) {
 				$login = sanitize_user( current( explode( '@', $r['email'] ) ), true );
 				$base  = $login ?: 'socio';
@@ -147,7 +151,7 @@ class TK_Import {
 					'first_name' => $r['nombre'],
 					'last_name'  => $r['apellidos'],
 					'display_name' => trim( $r['nombre'] . ' ' . $r['apellidos'] ) ?: $login,
-					'role'       => 'tk_socio',
+					'role'       => $rol,
 				) );
 				if ( is_wp_error( $id ) ) {
 					return 'Error al crear el usuario: ' . $id->get_error_message();
@@ -162,8 +166,13 @@ class TK_Import {
 					$cambios['last_name'] = $r['apellidos'];
 				}
 				wp_update_user( $cambios );
-				if ( ! array_intersect( array( 'administrator', 'tk_operador', 'tk_socio' ), (array) $u->roles ) ) {
-					$u->add_role( 'tk_socio' );
+				$roles = (array) $u->roles;
+				if ( $r['socio'] && in_array( 'tk_sin_asignar', $roles, true ) ) {
+					$u->remove_role( 'tk_sin_asignar' ); // pasa a socio
+					$roles = array_diff( $roles, array( 'tk_sin_asignar' ) );
+				}
+				if ( ! array_intersect( array( 'administrator', 'tk_operador', 'tk_socio', 'tk_sin_asignar' ), $roles ) ) {
+					$u->add_role( $rol );
 				}
 			}
 			$user_id = $u->ID;
@@ -171,7 +180,7 @@ class TK_Import {
 				update_user_meta( $user_id, 'tk_telefono', sanitize_text_field( $r['telefono'] ) );
 			}
 		} else {
-			// Pulsera sin asignar. Si trae saldo, se guarda en una cuenta propia de esa pulsera
+			// Pulsera sin asignar y sin email. Si trae saldo, se guarda en una cuenta propia de esa pulsera
 			// para que se pueda usar ya; al asignarla a un socio se traspasa.
 			if ( $r['saldo_c'] <= 0 ) {
 				$existe = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $tabla WHERE uid = %s", $uid ) );
