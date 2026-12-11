@@ -75,7 +75,18 @@ class TK_Import {
 	/** «MARÍA JOSÉ» o «maría josé» → «María José»: cada palabra con la primera letra en mayúscula y el resto en minúscula. */
 	private static function nombre_propio( $t ) {
 		$t = trim( preg_replace( '/\s+/u', ' ', (string) $t ) );
-		return '' === $t ? '' : mb_convert_case( mb_strtolower( $t, 'UTF-8' ), MB_CASE_TITLE, 'UTF-8' );
+		if ( '' === $t ) {
+			return '';
+		}
+		$t = mb_convert_case( mb_strtolower( $t, 'UTF-8' ), MB_CASE_TITLE, 'UTF-8' );
+		// Partículas en minúscula salvo al principio: «Núñez de la Rosa».
+		$p = explode( ' ', $t );
+		foreach ( $p as $i => $w ) {
+			if ( $i > 0 && in_array( mb_strtolower( $w, 'UTF-8' ), array( 'de', 'del', 'la', 'las', 'los', 'el', 'y', 'i', 'e' ), true ) ) {
+				$p[ $i ] = mb_strtolower( $w, 'UTF-8' );
+			}
+		}
+		return implode( ' ', $p );
 	}
 
 	private static function revisar( $r ) {
