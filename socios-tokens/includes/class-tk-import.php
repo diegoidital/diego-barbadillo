@@ -157,6 +157,10 @@ class TK_Import {
 					return 'Error al crear el usuario: ' . $id->get_error_message();
 				}
 				$u = get_userdata( $id );
+				if ( $r['telefono'] ) {
+					update_user_meta( $id, 'tk_telefono', sanitize_text_field( $r['telefono'] ) );
+					TK_Acceso::poner_inicial( $id );
+				}
 			} else {
 				$cambios = array( 'ID' => $u->ID );
 				if ( $r['nombre'] ) {
@@ -257,7 +261,7 @@ class TK_Import {
 					$ok += $r['errores'] ? 0 : 1;
 					echo '<tr><td>' . (int) $r['linea'] . '</td><td><code>' . esc_html( $r['uid'] ) . '</code></td><td>' . esc_html( $r['email'] ) . '</td><td>' . esc_html( $res ) . '</td></tr>';
 				}
-				echo '</tbody></table><p><strong>' . (int) $ok . '</strong> filas importadas. Los socios nuevos entran con «¿Has olvidado tu contraseña?» usando su email.</p></div>';
+				echo '</tbody></table><p><strong>' . (int) $ok . '</strong> filas importadas. Los usuarios nuevos entran con su email y su teléfono como contraseña, y al entrar tienen que cambiarla.</p></div>';
 				return;
 			}
 		}
@@ -292,6 +296,8 @@ class TK_Import {
 		}
 
 		// Paso 1: subir el archivo.
+		TK_Acceso::bloque_admin();
+		echo '<hr><h2>Importar listado</h2>';
 		echo '<p>Sube el listado en <strong>CSV</strong> (en Excel: Archivo → Guardar como → «CSV UTF-8»). La primera fila debe tener los títulos de las columnas:</p>';
 		echo '<p><code>Código pulsera/UUID · Tipo/estado · Saldo · Email · Nombre · Apellidos · Teléfono</code></p>';
 		echo '<ul style="list-style:disc;margin-left:2em"><li><strong>Tipo/estado = associated</strong>: se crea (o actualiza) el usuario con rol <em>Socio</em> por su email, se le vincula la pulsera y se carga su saldo.</li>';
