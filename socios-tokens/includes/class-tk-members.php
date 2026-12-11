@@ -43,6 +43,9 @@ class TK_Members {
 		if ( ! $t ) {
 			return new WP_Error( 'tk_no_identificado', 'Tarjeta no registrada.', array( 'status' => 404 ) );
 		}
+		if ( 'sin_asignar' === $t['estado'] ) {
+			return new WP_Error( 'tk_sin_asignar', 'Pulsera sin asignar a ningún socio.', array( 'status' => 403 ) );
+		}
 		if ( 'activa' !== $t['estado'] ) {
 			return new WP_Error( 'tk_bloqueada', 'Tarjeta bloqueada.', array( 'status' => 403 ) );
 		}

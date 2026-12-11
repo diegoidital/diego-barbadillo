@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '1';
+	const VERSION = '2';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -80,7 +80,12 @@ class TK_DB {
 		) ENGINE=InnoDB $c;" );
 
 		// Rol de operador: puede cobrar, no administrar.
-		add_role( 'tk_operador', 'Operador de cobro', array( 'read' => true, 'tk_cobrar' => true ) );
+		// Roles: «Socio» (ve su saldo) y «Cobros» (usa el terminal). Se recrean para actualizar el nombre.
+		remove_role( 'tk_operador' );
+		add_role( 'tk_operador', 'Cobros', array( 'read' => true, 'tk_cobrar' => true ) );
+		if ( ! get_role( 'tk_socio' ) ) {
+			add_role( 'tk_socio', 'Socio', array( 'read' => true ) );
+		}
 		$admin = get_role( 'administrator' );
 		if ( $admin ) {
 			$admin->add_cap( 'tk_cobrar' );

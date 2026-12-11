@@ -146,12 +146,20 @@ class TK_Ledger {
 	}
 
 	/**
-	 * Fin de la fase de pruebas: deja a cero los saldos con un ajuste por socio.
+	 * Fin de la fase de pruebas: deshace con un ajuste por socio todo lo simulado,
+	 * dejando el saldo real (por ejemplo, el importado).
 	 * Los movimientos anteriores se conservan para auditoría.
 	 */
 	public static function reset_all( $operador_id ) {
 		global $wpdb;
-		$rows = $wpdb->get_results( 'SELECT user_id, saldo FROM ' . TK_DB::t( 'saldos' ) . ' WHERE saldo <> 0', ARRAY_A );
+		// Cada saldo vuelve a lo que suman sus movimientos reales (p. ej. el saldo importado):
+		// se deshace todo lo hecho en modo de pruebas (recargas simuladas y cobros de prueba).
+		$m    = TK_DB::t( 'movimientos' );
+		$rows = $wpdb->get_results(
+			'SELECT s.user_id, s.saldo - COALESCE((SELECT SUM(importe) FROM ' . $m . ' WHERE user_id = s.user_id AND simulado = 0), 0) AS saldo FROM ' . TK_DB::t( 'saldos' ) . ' s',
+			ARRAY_A
+		);
+		$rows = array_filter( $rows, function ( $r ) { return 0 !== (int) $r['saldo']; } );
 		$lote = gmdate( 'YmdHis' );
 		$n    = 0;
 		foreach ( $rows as $r ) {
@@ -160,7 +168,7 @@ class TK_Ledger {
 				'tipo'              => 'ajuste',
 				'importe'           => -(int) $r['saldo'],
 				'simulado'          => 1,
-				'referencia'        => 'Puesta a cero fin de pruebas',
+				'referencia'        => 'Fin de pruebas: se deshacen los movimientos de prueba',
 				'clave_unica'       => 'reset-' . $lote . '-' . $r['user_id'],
 				'operador_id'       => $operador_id,
 				'permitir_negativo' => true,

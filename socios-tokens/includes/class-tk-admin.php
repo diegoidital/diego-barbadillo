@@ -22,6 +22,7 @@ class TK_Admin {
 		add_submenu_page( 'tk', 'Tarjetas', 'Tarjetas', 'tk_gestionar', 'tk-tarjetas', array( __CLASS__, 'page_tarjetas' ) );
 		add_submenu_page( 'tk', 'Movimientos', 'Movimientos', 'tk_gestionar', 'tk-movimientos', array( __CLASS__, 'page_movimientos' ) );
 		add_submenu_page( 'tk', 'Terminales', 'Terminales', 'tk_gestionar', 'tk-terminales', array( __CLASS__, 'page_terminales' ) );
+		add_submenu_page( 'tk', 'Importar socios', 'Importar socios', 'tk_gestionar', 'tk-importar', array( 'TK_Import', 'page' ) );
 		add_submenu_page( 'tk', 'Ajustes', 'Ajustes', 'tk_gestionar', 'tk-ajustes', array( __CLASS__, 'page_ajustes' ) );
 	}
 
@@ -131,11 +132,11 @@ class TK_Admin {
 				break;
 
 			case 'reset':
-				if ( 'PONER A CERO' !== trim( $p['confirmar'] ) ) {
-					self::back( 'tk-ajustes', 'Escribe PONER A CERO para confirmar.' );
+				if ( 'DESHACER PRUEBAS' !== trim( $p['confirmar'] ) ) {
+					self::back( 'tk-ajustes', 'Escribe DESHACER PRUEBAS para confirmar.' );
 				}
 				$n = TK_Ledger::reset_all( $me );
-				self::back( 'tk-ajustes', sprintf( 'Saldos puestos a cero: %d socios.', $n ) );
+				self::back( 'tk-ajustes', sprintf( 'Movimientos de prueba deshechos: %d socios.', $n ) );
 				break;
 		}
 		self::back( 'tk', 'Acción desconocida.' );
@@ -417,10 +418,10 @@ class TK_Admin {
 		echo '</table>';
 		submit_button( 'Guardar' );
 		echo '</form>';
-		echo '<hr><h2>Fin de la fase de pruebas</h2><p>Pone a cero el saldo de todos los socios con un ajuste. Los movimientos se conservan.</p>';
+		echo '<hr><h2>Fin de la fase de pruebas</h2><p>Deshace todo lo hecho en modo de pruebas (recargas simuladas y cobros de prueba). Cada socio vuelve a su saldo real, por ejemplo el importado del listado. Los movimientos se conservan.</p>';
 		self::form_open( 'reset' );
-		echo '<p><input name="confirmar" placeholder="Escribe PONER A CERO"> ';
-		submit_button( 'Poner saldos a cero', 'delete', 'submit', false );
+		echo '<p><input name="confirmar" placeholder="Escribe DESHACER PRUEBAS"> ';
+		submit_button( 'Deshacer movimientos de prueba', 'delete', 'submit', false );
 		echo '</p></form></div>';
 	}
 
@@ -431,6 +432,7 @@ class TK_Admin {
 		}
 		echo '<h2>Tokens</h2><table class="form-table">';
 		echo '<tr><th>Saldo</th><td>' . esc_html( tk_fmt( TK_Ledger::balance( $user->ID ) ) ) . ' tokens</td></tr>';
+		echo '<tr><th><label for="tk_telefono">Teléfono</label></th><td><input id="tk_telefono" name="tk_telefono" value="' . esc_attr( get_user_meta( $user->ID, 'tk_telefono', true ) ) . '"></td></tr>';
 		echo '<tr><th><label for="tk_numero_socio">Número de socio</label></th><td><input id="tk_numero_socio" name="tk_numero_socio" value="' . esc_attr( get_user_meta( $user->ID, 'tk_numero_socio', true ) ) . '"></td></tr>';
 		if ( user_can( $user, 'tk_cobrar' ) ) {
 			echo '<tr><th><label for="tk_pin">PIN de operador</label></th><td><input id="tk_pin" name="tk_pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password"> <span class="description">4–8 cifras. Déjalo vacío para no cambiarlo.</span></td></tr>';
@@ -442,6 +444,9 @@ class TK_Admin {
 	public static function save_user_fields( $user_id ) {
 		if ( ! current_user_can( 'tk_gestionar' ) || empty( $_POST['tk_user_nonce'] ) || ! wp_verify_nonce( $_POST['tk_user_nonce'], 'tk_user' ) ) {
 			return;
+		}
+		if ( isset( $_POST['tk_telefono'] ) ) {
+			update_user_meta( $user_id, 'tk_telefono', sanitize_text_field( wp_unslash( $_POST['tk_telefono'] ) ) );
 		}
 		if ( isset( $_POST['tk_numero_socio'] ) ) {
 			update_user_meta( $user_id, 'tk_numero_socio', sanitize_text_field( wp_unslash( $_POST['tk_numero_socio'] ) ) );
