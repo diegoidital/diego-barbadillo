@@ -238,3 +238,8 @@
 .tk .tk-ev-f{white-space:nowrap;min-width:9em}
 /* 0.6.4: barras de categoría del ancho de su texto */
 .tk .tk-cat{width:-moz-fit-content;width:fit-content;max-width:100%;gap:.8em;justify-content:flex-start}
+/* 0.6.5: cada categoría ocupa lo mismo que un producto de la carta */
+.tk .tk-carta{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6em;align-content:start}
+.tk .tk-carta > .tk-grid{display:contents}
+.tk .tk-carta > .tk-cat{grid-column-start:1;width:auto;max-width:none;min-height:80px;margin:0;justify-content:space-between}
+.tk .tk-carta > p{grid-column:1/-1}
