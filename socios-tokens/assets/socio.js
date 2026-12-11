@@ -31,7 +31,7 @@
       .catch(function (e) { msg = '<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'; load(); });
   }
 
-  var tab = 'historial';
+  var tab = 'pagar';
 
   function render(d) {
     var h = '';
@@ -48,16 +48,16 @@
     h += '</div>';
     h += msg; msg = '';
 
-    h += '<section class="tk-panel" data-panel="recargar"' + (tab === 'recargar' ? '' : ' hidden') + '><h3>Recargar</h3><div class="tk-row">';
+    h += '<section class="tk-panel" data-panel="recargar"' + (tab === 'recargar' ? '' : ' hidden') + '><div class="tk-row">';
     TKS.rapidas.forEach(function (n) { h += '<button class="tk-pri" data-r="' + n + '">' + n + ' tokens</button>'; });
     h += '<input type="number" id="tk-libre" min="' + TKS.min / 100 + '" max="' + TKS.max / 100 + '" step="1" placeholder="Otra cantidad" style="width:9em"><button id="tk-libre-b">Recargar</button></div>';
     h += '<p><small>Entre ' + fmt(TKS.min) + ' y ' + fmt(TKS.max) + ' tokens.</small></p></section>';
 
-    h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '><h3>Pagar con el móvil</h3>' +
+    h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '>' +
       '<p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
       '<p><button id="tk-qr-b">Generar código nuevo</button> <small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
 
-    h += '<section class="tk-panel" data-panel="historial"' + (tab === 'historial' ? '' : ' hidden') + '><h3>Historial</h3><table class="tk-hist"><tbody>';
+    h += '<section class="tk-panel" data-panel="historial"' + (tab === 'historial' ? '' : ' hidden') + '><table class="tk-hist"><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';
     d.movimientos.forEach(function (m) {
       var det = (m.detalle || []).map(function (l) { return l.cantidad + '× ' + l.nombre; }).join(', ');

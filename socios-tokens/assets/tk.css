@@ -128,3 +128,6 @@
 .tk .tk-tab.on{background:#fff;color:#1F284B}
 .tk-panel h3{margin-top:0}
 @media (max-width:600px){.tk-tabs{gap:.8em}.tk .tk-tab{min-width:0;flex:1}}
+/* 0.2.6: botones de recarga con el azul corporativo */
+#tk-socio .tk-pri,#tk-socio #tk-libre-b{background:#1F284B!important;border-color:#1F284B!important;color:#fff!important}
+#tk-socio .tk-pri:hover,#tk-socio #tk-libre-b:hover{opacity:.85}
