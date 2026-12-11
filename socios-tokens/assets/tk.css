@@ -243,3 +243,10 @@
 .tk .tk-carta > .tk-grid{display:contents}
 .tk .tk-carta > .tk-cat{grid-column-start:1;width:auto;max-width:none;min-height:80px;margin:0;justify-content:space-between}
 .tk .tk-carta > p{grid-column:1/-1}
+/* 0.6.6: los productos empiezan debajo de su categoría; textos sin cortar */
+.tk .tk-carta > .tk-grid > button:first-child{grid-column-start:1}
+.tk .tk-carta > .tk-cat{white-space:normal!important;height:auto;text-align:left;line-height:1.25}
+.tk .tk-cat .tk-cat-t{white-space:normal!important;word-break:normal!important;overflow-wrap:break-word;min-width:0}
+.tk .tk-cat .tk-cat-f{flex-shrink:0}
+.tk-grid button,.tk-grid button strong,.tk-grid button small{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+.tk-grid button{height:auto}
