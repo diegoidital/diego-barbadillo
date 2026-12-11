@@ -177,13 +177,16 @@
   function cerrarPopup() { var m = document.querySelector('.tk-modal'); if (m) m.remove(); }
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrarPopup(); });
 
-  var listaAbierta = false;
+  var listaAbierta = false, filtro = null;
+  // Cada evento tiene un color: verde si ya está apuntado, dorado si hay que apuntarse, azul si es informativo.
+  function grupo(e) { return e.inscrito ? 'apuntado' : apuntarse(e) ? 'apuntarse' : 'informativo'; }
   function calendario() {
     var box = root.querySelector('#tk-cal'); if (!box) return;
     api('/socio/eventos?mes=' + calY + '-' + pad(calM)).then(function (r) {
-      var porDia = {}, porId = {};
+      var porDia = {}, porId = {}, vis = r.eventos.filter(function (e) { return !filtro || grupo(e) === filtro; });
       r.eventos.forEach(function (e) {
         porId[e.id] = e;
+        if (filtro && grupo(e) !== filtro) return;
         var d = new Date(e.fecha + 'T12:00:00'), f = new Date((e.fecha_fin || e.fecha) + 'T12:00:00');
         for (; d <= f; d.setDate(d.getDate() + 1)) (porDia[iso(d)] = porDia[iso(d)] || []).push(e);
       });
@@ -206,11 +209,14 @@
         h += '</tr>';
       }
       h += '</tbody></table>';
-      h += '<div class="tk-cal-ley"><span class="apuntarse"></span>Necesario apuntarse <span class="informativo"></span>Informativo</div>';
+      h += '<div class="tk-cal-ley">' + [['apuntarse', 'Necesario apuntarse'], ['informativo', 'Informativo'], ['apuntado', 'Apuntado']].map(function (g) {
+        return '<button type="button" class="tk-ley-b' + (filtro === g[0] ? ' on' : '') + (filtro && filtro !== g[0] ? ' off' : '') + '" data-filtro="' + g[0] + '" aria-pressed="' + (filtro === g[0]) + '"><span class="' + g[0] + '"></span>' + g[1] + '</button>';
+      }).join('') + (filtro ? '<button type="button" class="tk-ley-todos" data-filtro="">Ver todos</button>' : '') + '</div>';
       // Lista del mes (útil en el móvil, donde las casillas son pequeñas).
-      h += '<button type="button" class="tk-cal-t' + (listaAbierta ? ' abierta' : '') + '" aria-expanded="' + listaAbierta + '"><span>Eventos de ' + MESES[calM - 1].toLowerCase() + ' (' + r.eventos.length + ')</span><span class="tk-cat-f" aria-hidden="true">▾</span></button><div class="tk-cal-lista"' + (listaAbierta ? '' : ' hidden') + '>';
-      if (!r.eventos.length) h += '<p class="tk-cal-vacio">No hay eventos este mes.</p>';
-      r.eventos.forEach(function (e) {
+      h += '<button type="button" class="tk-cal-t' + (listaAbierta ? ' abierta' : '') + '" aria-expanded="' + listaAbierta + '"><span>Eventos de ' + MESES[calM - 1].toLowerCase() + ' (' + vis.length + ')</span><span class="tk-cat-f" aria-hidden="true">▾</span></button><div class="tk-cal-lista"' + (listaAbierta ? '' : ' hidden') + '>';
+      if (!vis.length) h += '<p class="tk-cal-vacio">' + (filtro ? 'No hay eventos de este tipo este mes.' : 'No hay eventos este mes.') + '</p>';
+ r.eventos.forEach(function (e) {
+        if (filtro && grupo(e) !== filtro) return;
         h += '<button type="button" class="tk-ev ' + (apuntarse(e) ? 'tk-ev-apuntarse' : 'tk-ev-informativo') + (e.inscrito ? ' tk-ev-inscrito' : '') + '" data-ev="' + e.id + '"><span class="tk-ev-f">' + esc(fechaTxt(e)) + (e.hora ? ', ' + esc(e.hora) : '') + '</span><span class="tk-ev-c"><strong>' + esc(e.titulo) + '</strong>' +
           '<span class="tk-ev-tipo">' + (e.inscrito ? '<span class="tk-tick">✓</span> Apuntado' : esc(tipoTxt(e))) + '</span>' + (e.lugar ? '<span class="tk-ev-l">' + esc(e.lugar) + '</span>' : '') + '</span></button>';
       });
@@ -224,6 +230,9 @@
       };
       box.querySelectorAll('[data-cm]').forEach(function (b) {
         b.onclick = function () { calM += +b.dataset.cm; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } calendario(); };
+      });
+      box.querySelectorAll('[data-filtro]').forEach(function (b) {
+        b.onclick = function () { filtro = b.dataset.filtro && filtro !== b.dataset.filtro ? b.dataset.filtro : null; calendario(); };
       });
       box.querySelectorAll('[data-ev]').forEach(function (b) { b.onclick = function () { popup(porId[b.dataset.ev]); }; });
     }).catch(function () { box.innerHTML = '<div class="tk-msg err">No se pudo cargar el calendario.</div>'; });
