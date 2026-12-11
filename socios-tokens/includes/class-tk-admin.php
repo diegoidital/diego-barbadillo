@@ -436,6 +436,10 @@ class TK_Admin {
 		}
 		echo '<h2>Tokens</h2><table class="form-table">';
 		echo '<tr><th>Saldo</th><td>' . esc_html( tk_fmt( TK_Ledger::balance( $user->ID ) ) ) . ' tokens</td></tr>';
+		echo '<tr><th><label for="tk_saldo_fijar">Poner el saldo en</label></th><td><input id="tk_saldo_fijar" name="tk_saldo_fijar" size="8" pattern="\\d+([.,]\\d)?" placeholder="tokens"> <span class="description">Déjalo vacío para no tocarlo. Se registra un ajuste por la diferencia y queda en Movimientos.</span></td></tr>';
+		if ( ! user_can( $user, 'tk_cobrar' ) ) {
+			echo '<tr><th>Acceso</th><td><label><input type="checkbox" name="tk_reset_acceso" value="1"> Restablecer: el teléfono vuelve a ser su contraseña y tendrá que cambiarla al entrar</label></td></tr>';
+		}
 		echo '<tr><th><label for="tk_telefono">Teléfono</label></th><td><input id="tk_telefono" name="tk_telefono" value="' . esc_attr( get_user_meta( $user->ID, 'tk_telefono', true ) ) . '"></td></tr>';
 		echo '<tr><th><label for="tk_numero_socio">Número de socio</label></th><td><input id="tk_numero_socio" name="tk_numero_socio" value="' . esc_attr( get_user_meta( $user->ID, 'tk_numero_socio', true ) ) . '"></td></tr>';
 		if ( user_can( $user, 'tk_cobrar' ) ) {
@@ -454,6 +458,29 @@ class TK_Admin {
 		}
 		if ( isset( $_POST['tk_numero_socio'] ) ) {
 			update_user_meta( $user_id, 'tk_numero_socio', sanitize_text_field( wp_unslash( $_POST['tk_numero_socio'] ) ) );
+		}
+		$fijar = isset( $_POST['tk_saldo_fijar'] ) ? trim( wp_unslash( $_POST['tk_saldo_fijar'] ) ) : '';
+		if ( '' !== $fijar && preg_match( '/^\d+([.,]\d)?$/', $fijar ) ) {
+			$dif = self::cents( $fijar ) - TK_Ledger::balance( $user_id );
+			if ( $dif ) {
+				TK_Ledger::apply( array(
+					'user_id'           => $user_id,
+					'tipo'              => 'ajuste',
+					'importe'           => $dif,
+					'simulado'          => 0,
+					'referencia'        => 'Saldo fijado en ' . $fijar . ' desde el perfil',
+					'clave_unica'       => 'ajuste-' . wp_generate_uuid4(),
+					'operador_id'       => get_current_user_id(),
+					'permitir_negativo' => true,
+				) );
+			}
+		}
+		if ( ! empty( $_POST['tk_reset_acceso'] ) && ! user_can( $user_id, 'tk_cobrar' ) ) {
+			if ( ! TK_Acceso::poner_inicial( $user_id ) ) {
+				add_action( 'user_profile_update_errors', function ( $errors ) {
+					$errors->add( 'tk_tel', 'No se ha restablecido el acceso: el usuario no tiene un teléfono válido.' );
+				} );
+			}
 		}
 		if ( ! empty( $_POST['tk_pin'] ) && preg_match( '/^[0-9]{4,8}$/', $_POST['tk_pin'] ) ) {
 			TK_Members::set_pin( $user_id, $_POST['tk_pin'] );
