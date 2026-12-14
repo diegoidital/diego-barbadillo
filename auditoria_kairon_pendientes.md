@@ -45,7 +45,13 @@ _Actualizado: 14 de diciembre de 2026_
 - **Recomendación (para fase SEO):** elegir una página canónica por intención y poner `noindex,follow` (reversible, no borra ni redirige) en las landings de campaña que duplican, para que sigan vivas para anuncios/HubSpot pero dejen de canibalizar. `/black-friday-2025/` → noindex.
 - **Decisión del cliente:** NO se aplica ahora. Se deja como está y **se pasa a Lorena para el trabajo de SEO** (incluye decidir la principal de FUNDAE/empresas).
 
-### #8 a #10 — pendientes de revisar
-- #8 Scroll lateral en móvil; `/kairon-adultos/` mide el doble del ancho.
+### #8 — Scroll lateral / "doble ancho" en móvil
+- **Causa raíz probada:** el banner de cookies de **Complianz** se pinta en móvil como grid de 3 columnas (~226 px × 3 = **740 px**). Su CSS móvil (1 columna) llega tarde porque Complianz carga ese CSS por JavaScript de forma asíncrona: el banner nace ancho, dispara el "shrink-to-fit" del navegador (viewport → 740 px) y queda fijado. Efecto dominó: Elementor pasa a 2 columnas al "ver" 740 px y la página se ve a mitad de tamaño.
+- **Evidencia:** sin JS → 390 px; con JS → 740 px; bloqueando Complianz → 390 px; ocultando el banner → 390 px. Parches CSS externos (acotar ancho, forzar 1 columna, overflow:hidden, precargar el CSS del banner en head) NO reducen el viewport una vez fijado. Solo `display:none` lo evita (no válido legalmente).
+- **No se arregla con CSS añadido por fuera.** El fix debe estar en Complianz (que el banner nazca responsive). Complianz GDPR Premium **7.5.6.1**, banner_version 48.
+- **Recomendación (mantenimiento):** actualizar Complianz a la última versión y regenerar el banner (corrige también el `{title}` del #5), o reducir el ancho del banner en Complianz → Apariencia y volver a guardar. Con copia de seguridad previa.
+- **Estado:** diagnosticado; fix vía Complianz en la próxima actualización de plugins.
+
+### #9 a #10 — pendientes de revisar
 - #9 Sin datos estructurados; NAP (nombre, dirección, teléfono) distinto según la página.
 - #10 9 páginas sin meta description y 6 sin H1.
