@@ -58,5 +58,7 @@ _Actualizado: 14 de diciembre de 2026_
 - **NAP (contacto) — coherente:** tel `91 903 29 25`, WhatsApp `654 15 38 72`, email `hola@kaironparticular.com`, iguales en portada/contacto/aviso-legal/quiénes-somos. Matices: `/empresas/` no muestra contacto; el aviso legal aún cita el dominio antiguo `kaironenglish.com`.
 - **Estado:** diagnosticado. Enriquecer `Organization` (NAP + sameAs) y añadir `Course` a las fichas es trabajo de **datos estructurados/SEO** → a Lorena (hay skill de Idital para el JSON-LD local). La dirección/teléfono oficiales a publicar son decisión de negocio.
 
-### #10 — pendiente de revisar
-- #10 9 páginas sin meta description y 6 sin H1.
+### #10 — Metadatos y encabezados (meta description / H1)
+- **Sin meta description (verificado hoy):** `/frances/`, `/italiano/`, `/landing-english/`, `/empresas/`, `/que-curso-necesitas/`, landing FUNDAE (`/cursos-de-ingles-bonificados-fundae-para-empresas/`). Ya corregida: landing-11. `/shop/` es 301 (no cuenta).
+- **Sin H1 (0 etiquetas `<h1>`):** portada `/`, `/clases-de-prueba/`, `/que-curso-necesitas/`, `/blog/`. Ya corregidas: `/certificacion-toeic/` y `/certificacion-360lpt/` (1 H1 cada una).
+- **Estado:** diagnosticado. On-page SEO: redactar 6 meta descriptions y marcar como H1 el encabezado principal (Elementor) en 4 páginas → fase SEO de Lorena (skill `seo-onpage`). La aplicación de los H1 toca diseño (confirmar antes). Claude puede redactar las meta descriptions como entregable.
