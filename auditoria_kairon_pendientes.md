@@ -17,8 +17,14 @@ _Actualizado: 14 de diciembre de 2026_
 - `/frances/` y `/italiano/`: **resuelto a mano** por el cliente — todos los botones a `#formulario1`, un solo formulario válido que sí se pinta. Verificado en vivo.
 - **PENDIENTE / APUNTE**: `https://kaironparticular.com/landing-english/#formulario1` **no tiene formulario porque está eliminado de HubSpot** (usaba `54b0a4c0…` en sus dos cajas; no se pinta ninguno).
 
-### #4 a #10 — pendientes de revisar
-- #4 Enlaces legales (aviso legal, privacidad, cookies) a `#`, también en el checkbox del formulario (landing -11 y landing FUNDAE). Riesgo RGPD.
+### #4 — Enlaces legales a `#` (riesgo RGPD)
+- Origen: pie de página propio de las landings (widget HTML de Elementor), con "Aviso legal / Privacidad / Cookies" dejados en `#`. No era el banner ni el formulario.
+- Decisión: "Privacidad" y el consentimiento → `/condiciones-de-uso/` (no existe `/politica-de-privacidad/`, da 404).
+- **Landing -11** (post 22025, widget 732646f): **resuelto**. Pie → /aviso-legal/, /condiciones-de-uso/, /politica-de-cookies/. Copia: `/root/elem_22025_preLegal_20261214_101103.json`.
+- **Landing FUNDAE**: el cliente lo da por cambiado.
+- **Pendiente (HubSpot)**: el "acepto la política de privacidad" del checkbox de la landing -11 está dentro del formulario de HubSpot → se cambia en HubSpot (afecta a todas las landings que usan ese formulario).
+
+### #5 a #10 — pendientes de revisar
 - #5 Banner de cookies con variables sin rellenar (`{title}`, `{vendor_count}`).
 - #6 Meta description errónea (Big Data) y botones de compartir hacia otra web (ficha Kairon Kids 3 clases).
 - #7 Cuatro URLs para FUNDAE y tres para clases de inglés compiten entre sí.
