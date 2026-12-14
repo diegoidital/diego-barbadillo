@@ -52,6 +52,11 @@ _Actualizado: 14 de diciembre de 2026_
 - **Recomendación (mantenimiento):** actualizar Complianz a la última versión y regenerar el banner (corrige también el `{title}` del #5), o reducir el ancho del banner en Complianz → Apariencia y volver a guardar. Con copia de seguridad previa.
 - **Estado:** diagnosticado; fix vía Complianz en la próxima actualización de plugins.
 
-### #9 a #10 — pendientes de revisar
-- #9 Sin datos estructurados; NAP (nombre, dirección, teléfono) distinto según la página.
+### #9 — Datos estructurados y NAP
+- **Datos estructurados (estado actual, verificado):** Yoast ya emite en todas las páginas `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `ImageObject`; además `FAQPage` en `/empresas/` y `CollectionPage` en inglés. La afirmación del PDF ("no se detectan Organization/BreadcrumbList/FAQPage") está **desactualizada**.
+- **Lo que falta:** la `Organization` es mínima (solo `name`, `url`, `logo`) → sin `telephone`, `address`, `email` ni `sameAs`. No hay schema `Course` en las 30 fichas de curso.
+- **NAP (contacto) — coherente:** tel `91 903 29 25`, WhatsApp `654 15 38 72`, email `hola@kaironparticular.com`, iguales en portada/contacto/aviso-legal/quiénes-somos. Matices: `/empresas/` no muestra contacto; el aviso legal aún cita el dominio antiguo `kaironenglish.com`.
+- **Estado:** diagnosticado. Enriquecer `Organization` (NAP + sameAs) y añadir `Course` a las fichas es trabajo de **datos estructurados/SEO** → a Lorena (hay skill de Idital para el JSON-LD local). La dirección/teléfono oficiales a publicar son decisión de negocio.
+
+### #10 — pendiente de revisar
 - #10 9 páginas sin meta description y 6 sin H1.
