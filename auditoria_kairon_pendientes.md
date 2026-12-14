@@ -24,8 +24,12 @@ _Actualizado: 14 de diciembre de 2026_
 - **Landing FUNDAE**: el cliente lo da por cambiado.
 - **Pendiente (HubSpot)**: el "acepto la política de privacidad" del checkbox de la landing -11 está dentro del formulario de HubSpot → se cambia en HubSpot (afecta a todas las landings que usan ese formulario).
 
-### #5 a #10 — pendientes de revisar
-- #5 Banner de cookies con variables sin rellenar (`{title}`, `{vendor_count}`).
+### #5 — Banner de cookies con variables sin rellenar ({title}, {vendor_count})
+- **Sin impacto real.** El banner VISIBLE (variante `banner-a optin`) renderiza bien todos los enlaces: Política de Cookies → /politica-de-cookies/, Condiciones de uso → /condiciones-de-uso/, Aviso legal → /aviso-legal/, y "Gestionar 1422 proveedores" con el número relleno.
+- El literal `{title}` y los enlaces `#` solo existen en una **copia oculta** del banner (`cmplz-hidden`) que Complianz deja en el DOM y que nunca se muestra al visitante.
+- Documentos legales correctamente asignados en Complianz (verificado por el cliente). Purgar caché no lo cambia (no es caché, es markup duplicado interno del plugin). Se corregirá solo al actualizar Complianz. **Prioridad baja / cerrado.**
+
+### #6 a #10 — pendientes de revisar
 - #6 Meta description errónea (Big Data) y botones de compartir hacia otra web (ficha Kairon Kids 3 clases).
 - #7 Cuatro URLs para FUNDAE y tres para clases de inglés compiten entre sí.
 - #8 Scroll lateral en móvil; `/kairon-adultos/` mide el doble del ancho.
