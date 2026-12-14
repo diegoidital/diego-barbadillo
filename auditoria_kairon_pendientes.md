@@ -2,63 +2,89 @@
 
 _Actualizado: 14 de diciembre de 2026_
 
-## Estado de los puntos
+La auditoría (PDF, 5 páginas) tiene **4 bloques**: 1 Botones/enlaces/carrusel · 2 Responsive · 3 SEO técnico · 4 Ortografía. Este archivo sigue el estado de cada sub-ítem.
 
-### #1 — Barra de administración visible en la landing FUNDAE
-- Causa: la página 22023 tenía un widget HTML con 4 documentos WordPress completos incrustados (capturados con sesión de Jorge abierta), con la barra de admin dentro.
-- Preparado el fragmento limpio para el widget (sin doctype/html/head/body). **Pendiente** de inyectarlo (subir `fundae_frag.html` al servidor y ejecutar el script).
+Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · 🔵 a fase SEO/Lorena · ⚪ decisión de negocio/cliente · ❎ sin impacto real
 
-### #2 — Carrusel de la home
-- Error de JavaScript (`Cannot set properties of null`): **resuelto**. No era el carrusel; era el snippet "Force check card" de Stripe en `hello-elementor-child/functions.php` (hook `wp_footer` sin comprobar que el elemento existe). Protegido con `if(el){...}`. Copia: `functions.php.bak_20261214`.
-- **Pendiente**: el carrusel Slider Revolution en sí (sale en blanco ~5 s y muestra siempre la diapositiva de FUNDAE; 5 diapositivas, 2 vacías y 2 con el mismo ID).
+---
 
-### #3 — Botones que apuntan a formularios que no existen
-- Causa raíz: el formulario de HubSpot `54b0a4c0-2ac4-4782-972a-558437cde180` está **eliminado en HubSpot** (devuelve 404 en `forms.hsforms.com/embed/v3/form/8618784/54b0a4c0.../json`). Dejaba en blanco el primer formulario.
-- `/frances/` y `/italiano/`: **resuelto a mano** por el cliente — todos los botones a `#formulario1`, un solo formulario válido que sí se pinta. Verificado en vivo.
-- **PENDIENTE / APUNTE**: `https://kaironparticular.com/landing-english/#formulario1` **no tiene formulario porque está eliminado de HubSpot** (usaba `54b0a4c0…` en sus dos cajas; no se pinta ninguno).
+## Bloque 1 — Botones, enlaces y carrusel
 
-### #4 — Enlaces legales a `#` (riesgo RGPD)
-- Origen: pie de página propio de las landings (widget HTML de Elementor), con "Aviso legal / Privacidad / Cookies" dejados en `#`. No era el banner ni el formulario.
-- Decisión: "Privacidad" y el consentimiento → `/condiciones-de-uso/` (no existe `/politica-de-privacidad/`, da 404).
-- **Landing -11** (post 22025, widget 732646f): **resuelto**. Pie → /aviso-legal/, /condiciones-de-uso/, /politica-de-cookies/. Copia: `/root/elem_22025_preLegal_20261214_101103.json`.
-- **Landing FUNDAE**: el cliente lo da por cambiado.
-- **Pendiente (HubSpot)**: el "acepto la política de privacidad" del checkbox de la landing -11 está dentro del formulario de HubSpot → se cambia en HubSpot (afecta a todas las landings que usan ese formulario).
+### Carrusel de la home (Slider Revolution)
+- ✅ Error JS `Cannot set properties of null`: NO era el carrusel; era el snippet "Force check card" de Stripe en `hello-elementor-child/functions.php` (hook `wp_footer`). Protegido con `if(el){...}`. Copia: `functions.php.bak_20261214`.
+- 🟡 El carrusel en sí: cabecera en blanco ~5 s (hueco 571 px), muestra siempre la diapositiva FUNDAE, 5 diapositivas (2 vacías y 2 con el mismo ID), en móvil la 1ª es FUNDAE (home dirigida a particulares). Config de Slider Revolution: limpiar diapositivas vacías/duplicadas y poner una diapositiva de particulares la primera.
 
-### #5 — Banner de cookies con variables sin rellenar ({title}, {vendor_count})
-- **Sin impacto real.** El banner VISIBLE (variante `banner-a optin`) renderiza bien todos los enlaces: Política de Cookies → /politica-de-cookies/, Condiciones de uso → /condiciones-de-uso/, Aviso legal → /aviso-legal/, y "Gestionar 1422 proveedores" con el número relleno.
-- El literal `{title}` y los enlaces `#` solo existen en una **copia oculta** del banner (`cmplz-hidden`) que Complianz deja en el DOM y que nunca se muestra al visitante.
-- Documentos legales correctamente asignados en Complianz (verificado por el cliente). Purgar caché no lo cambia (no es caché, es markup duplicado interno del plugin). Se corregirá solo al actualizar Complianz. **Prioridad baja / cerrado.**
+### Botones a sitio equivocado o inexistente
+- ✅ `/frances/` · `/italiano/`: los 5 botones iban a `#formulario1`/`#formulario2` (inexistentes). Resuelto a mano por el cliente: todos a `#formulario1`. Verificado.
+- 🟡/⚪ `/landing-english/#formulario1`: no pinta formulario porque el form de HubSpot `54b0a4c0…` está **eliminado en HubSpot** (404). El form de HubSpot no aparece (0 px) si no se aceptan cookies. Decisión en HubSpot/marketing.
+- 🟡 `/kairon-kids/`: "Descubre nuestros cursos" → `#clases-kids` (ancla inexistente). "Escoge este programa" (2 botones) sin enlace.
+- 🟡 Fichas de curso: "Contactar" lleva al cuestionario `/que-curso-necesitas/` (debería `/contacto/`). "Seleccionar" de cada plan sin destino (debería el pago del plan).
+- 🟡 `/kairon-adultos/` · `/quienes-somos/`: "¿Qué curso necesitas?" lleva a `/cursos-de-idiomas/` (debería `/que-curso-necesitas/`). En `/kairon-adultos/` los dos "Comienza ahora" van a sitios distintos (debería un destino único).
+- 🟡 `/kairon-empresas/`: "Comienza ahora" lleva a `info.kaironenglish.com` (dominio antiguo). Debería formulario propio.
+- ✅ Landing -11 y FUNDAE: enlaces legales a `#`. Landing-11 resuelto (pie → /aviso-legal/, /condiciones-de-uso/, /politica-de-cookies/; copia `/root/elem_22025_preLegal_20261214_101103.json`). FUNDAE dado por cambiado por el cliente.
+  - 🟡 (HubSpot) el "acepto la política de privacidad" del checkbox va dentro del form de HubSpot.
+- 🟡 Pie de TODAS las páginas: "Clases particulares de inglés online", "Clases de idiomas para niños" y "Formación… (FUNDAE)" son **texto sin enlace**. Deben enlazar a su página.
+- 🟡 Menú y pie: Francés e Italiano a veces van a `/frances/` `/italiano/` (landings) y otras a `/cursos-de-idiomas/…`. Unificar destino.
+- 🟡 Botón de WhatsApp: mensaje predefinido **duplicado** ("…en la¡Hola! Acabo de ver…"). Una sola frase.
+- 🟡 `/clases-de-prueba/`: ofrece **Alemán**, que no existe como curso. Quitarlo.
 
-### #6 — Datos de demo "Big Data" en las fichas de curso
-- Causa: la plantilla de fichas `hello-elementor-child/single-cursos_de_idiomas.php` traía los botones de compartir (Facebook/Twitter/LinkedIn) y el `data-social-share-config` **hardcodeados** al curso externo `https://kairon.etic.com.mx/courses/learn-big-data-the-hadoop-ecosystem-masterclass/`. Afectaba a TODAS las fichas.
-- **Resuelto**: líneas 174/176/179/182 pasadas a dinámicas con `get_permalink()` / `get_the_title()` (e imagen con `get_the_post_thumbnail_url()`). Verificado en vivo: comparten la URL real de cada ficha, 0 rastro de `kairon.etic.com.mx`. Copia: `single-cursos_de_idiomas.php.bak_share_20261214_115417`.
-- Meta description errónea (texto Big Data en inglés) en `/cursos-de-idiomas/ingles/kairon-kids-3-semanas-ingles/`: salía del `post_excerpt` de demo del curso (ID 7163; única ficha afectada de 30). **Resuelto**: extracto vaciado (queda solo la meta de Yoast). Backup: `/root/excerpt_7163_backup_20261214_120345.txt`.
-- **Pendiente (HubSpot / otro punto)**: mensaje de WhatsApp duplicado ("¡Hola! Acabo de ver en la¡Hola! Acabo de ver…").
+### Restos de plantilla visibles
+- 🟡 Códigos sueltos como texto (`FEB493C8-2412-…`) en `/empresas/`, `/landing-english/`, `/kairon-adultos/`, `/kairon-empresas/`.
+- 🟡 Shortcode sin renderizar `[elementor-template id="7172"]` en `/cursos-de-idiomas/ingles/`.
+- 🟡 Contadores en 0 ("0+ alumnos", "0/5 reseñas") en `/empresas/` y `/landing-english/` (Google lee el 0).
+- 🟡 Widget de reseñas con "Google star 1…5" como texto en `/kairon-empresas/`; cuenta atrás vacía en `/black-friday-2025/`.
+- 🟡 Mensaje "¡Hecho, !" sin el nombre tras enviar el formulario de la landing -11.
 
-### #7 — URLs que compiten entre sí (canibalización SEO)
-- **Diagnóstico (verificado en vivo):** todas las URLs están `index, follow` con canonical propio → compiten de verdad. Grupos:
-  - Inglés: `/cursos-de-idiomas/ingles/` (principal natural, title "Clases Particulares de Inglés Online") vs `/landing-english/` y `/clases-particulares-de-ingles-online-11/`.
-  - Francés/Italiano: `/cursos-de-idiomas/frances|italiano/` vs `/frances/` y `/italiano/` (landings de campaña).
-  - FUNDAE/empresas: `/empresas/`, `/kairon-empresas/`, `/cursos-de-ingles-bonificados-fundae-para-empresas/` (+ subdominio `academia.kaironparticular.com`).
-  - `/black-friday-2025/`: promo caducada, aún indexable (title "Landing Black").
-  - `/shop/`: ya resuelto (301 → `/cursos-de-idiomas/`); el sitemap lo lista pero la redirección funciona.
-- **Recomendación (para fase SEO):** elegir una página canónica por intención y poner `noindex,follow` (reversible, no borra ni redirige) en las landings de campaña que duplican, para que sigan vivas para anuncios/HubSpot pero dejen de canibalizar. `/black-friday-2025/` → noindex.
-- **Decisión del cliente:** NO se aplica ahora. Se deja como está y **se pasa a Lorena para el trabajo de SEO** (incluye decidir la principal de FUNDAE/empresas).
+---
 
-### #8 — Scroll lateral / "doble ancho" en móvil
-- **Causa raíz probada:** el banner de cookies de **Complianz** se pinta en móvil como grid de 3 columnas (~226 px × 3 = **740 px**). Su CSS móvil (1 columna) llega tarde porque Complianz carga ese CSS por JavaScript de forma asíncrona: el banner nace ancho, dispara el "shrink-to-fit" del navegador (viewport → 740 px) y queda fijado. Efecto dominó: Elementor pasa a 2 columnas al "ver" 740 px y la página se ve a mitad de tamaño.
-- **Evidencia:** sin JS → 390 px; con JS → 740 px; bloqueando Complianz → 390 px; ocultando el banner → 390 px. Parches CSS externos (acotar ancho, forzar 1 columna, overflow:hidden, precargar el CSS del banner en head) NO reducen el viewport una vez fijado. Solo `display:none` lo evita (no válido legalmente).
-- **No se arregla con CSS añadido por fuera.** El fix debe estar en Complianz (que el banner nazca responsive). Complianz GDPR Premium **7.5.6.1**, banner_version 48.
-- **Recomendación (mantenimiento):** actualizar Complianz a la última versión y regenerar el banner (corrige también el `{title}` del #5), o reducir el ancho del banner en Complianz → Apariencia y volver a guardar. Con copia de seguridad previa.
-- **Estado:** diagnosticado; fix vía Complianz en la próxima actualización de plugins.
+## Bloque 2 — Responsive (móvil/tablet; escritorio OK)
+- 🟡 `/kairon-adultos/`: el carrusel de testimonios no se recorta (página 673 px en móvil de 356 px útiles; 1.457 px en tablet) y se mueve de lado.
+- 🟡 Landing FUNDAE: la barra de admin y la franja de logos ensanchan a 426 px. (La barra de admin es el #1: fragmento limpio preparado, **pendiente de inyectar**.)
+- 🟡 `/certificacion-toeic/`: la tabla comparativa mide 420 px y se sale de pantalla.
+- 🟡 Header "0 Carrito" sobresale 17 px (scroll lateral en todas). En tablet se ven a la vez el menú de escritorio y la hamburguesa.
+- 🟡 Header: barra superior + header fijo de dos filas; enlaces de 21 px de alto; 30–58 objetivos táctiles por página por debajo de 32 px.
+- 🟡 WhatsApp y "Gestionar consentimiento" (236×50 px) fijos abajo tapan contenido.
+- 🟡/🔵 Páginas de servicio: H1 a 56 px en móvil (media pantalla). Home mide 23.894 px (~29 pantallas).
+- 🟡 Casi todas: 8 de 9 imágenes sin `srcset`; icono de WhatsApp es imagen de 2.555 px mostrada a 53 px.
 
-### #9 — Datos estructurados y NAP
-- **Datos estructurados (estado actual, verificado):** Yoast ya emite en todas las páginas `Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `ImageObject`; además `FAQPage` en `/empresas/` y `CollectionPage` en inglés. La afirmación del PDF ("no se detectan Organization/BreadcrumbList/FAQPage") está **desactualizada**.
-- **Lo que falta:** la `Organization` es mínima (solo `name`, `url`, `logo`) → sin `telephone`, `address`, `email` ni `sameAs`. No hay schema `Course` en las 30 fichas de curso.
-- **NAP (contacto) — coherente:** tel `91 903 29 25`, WhatsApp `654 15 38 72`, email `hola@kaironparticular.com`, iguales en portada/contacto/aviso-legal/quiénes-somos. Matices: `/empresas/` no muestra contacto; el aviso legal aún cita el dominio antiguo `kaironenglish.com`.
-- **Estado:** diagnosticado. Enriquecer `Organization` (NAP + sameAs) y añadir `Course` a las fichas es trabajo de **datos estructurados/SEO** → a Lorena (hay skill de Idital para el JSON-LD local). La dirección/teléfono oficiales a publicar son decisión de negocio.
+### "Doble ancho" en móvil (era el antiguo #8)
+- **Causa raíz probada:** el banner de cookies de Complianz (modo **TCF/IAB**) se pinta en móvil como grid de 3 columnas (~226×3 = **740 px**) → infla el viewport y queda "pegado" (Chromium no lo recalcula salvo quitar el banner del DOM). El cambio center→bottom no lo arregla (en móvil ya es barra inferior) y se **revirtió** a `center`. Ningún parche CSS externo lo corrige de forma fiable.
+- Complianz está **actualizado** (según cliente), así que la vía definitiva es **desactivar el modo TCF** del banner (no hay vendors TCF; se usa HubSpot/GTM) → el banner se pinta normal, sin la rejilla ancha. **Propuesto, pendiente de visto bueno** (afecta al consentimiento de todos). Backup posición: `/root/cmplz_banner_1_position_backup.txt`.
 
-### #10 — Metadatos y encabezados (meta description / H1)
-- **Sin meta description (verificado hoy):** `/frances/`, `/italiano/`, `/landing-english/`, `/empresas/`, `/que-curso-necesitas/`, landing FUNDAE (`/cursos-de-ingles-bonificados-fundae-para-empresas/`). Ya corregida: landing-11. `/shop/` es 301 (no cuenta).
-- **Sin H1 (0 etiquetas `<h1>`):** portada `/`, `/clases-de-prueba/`, `/que-curso-necesitas/`, `/blog/`. Ya corregidas: `/certificacion-toeic/` y `/certificacion-360lpt/` (1 H1 cada una).
-- **Estado:** diagnosticado. On-page SEO: redactar 6 meta descriptions y marcar como H1 el encabezado principal (Elementor) en 4 páginas → fase SEO de Lorena (skill `seo-onpage`). La aplicación de los H1 toca diseño (confirmar antes). Claude puede redactar las meta descriptions como entregable.
+---
+
+## Bloque 3 — SEO técnico
+- 🔵 Indexación/canibalización: `/black-friday-2025/` (promo caducada, indexable, "Landing Black"), `/shop/` (✅ ya 301 → `/cursos-de-idiomas/`), landings de campaña que compiten, 4 URLs FUNDAE para la misma búsqueda, 3 URLs de inglés (una con "-11"), 26 fichas sin cambios desde enero 2025 y casi duplicadas. **Decisión del cliente: se deja como está y pasa a Lorena (SEO).**
+- 🔵/⚪ Metadatos y encabezados → Bloque "antiguo #10": faltan 6 meta descriptions y 4 H1 (ver abajo). Claude puede redactar las meta descriptions; aplicar H1 toca diseño.
+- 🔵 Datos estructurados (antiguo #9): Yoast ya emite Organization/WebSite/WebPage/BreadcrumbList/ImageObject (+ FAQPage en /empresas/). Falta enriquecer `Organization` con NAP+sameAs y añadir `Course` a las fichas. A Lorena (skill JSON-LD).
+- ⚪ Contenido: el blog no publica desde 29 abr 2024 y sin autor; la ficha Kids tiene tres precios distintos; la garantía aparece como "14 días" y como "14 días o 4 clases". Decisión de negocio/contenido.
+
+### Metadatos — detalle (verificado)
+- 🟡/🔵 Sin meta description: `/frances/`, `/italiano/`, `/landing-english/`, `/empresas/`, `/que-curso-necesitas/`, landing FUNDAE. ✅ Ya: landing-11. (`/shop/` es 301.)
+- ⚪ Meta description errónea: ✅ ficha Kids 3 clases (texto Big Data) resuelta (extracto 7163 vaciado; backup `/root/excerpt_7163_backup_20261214_120345.txt`). Falta `/certificacion-360lpt/` (dice A1-C2 en meta y A1-C1 en texto).
+- 🟡/🔵 Sin H1: portada `/`, `/clases-de-prueba/`, `/que-curso-necesitas/`, `/blog/`. En `/landing-english/`, `/frances/`, `/empresas/` el H1 es la etiqueta pequeña de 12-14 px. Jerarquía rota (H2/H4 antes del H1) en `/kairon-kids/`, `/kairon-empresas/`, `/contacto/`, `/quienes-somos/`. ✅ Ya: `/certificacion-toeic/` y `/certificacion-360lpt/`.
+- 🟡 Imágenes con `alt` vacío en la mayoría (banderas, iconos, banners, logo).
+
+### Big Data en fichas (antiguo #6) — ✅ resuelto
+- Botones de compartir hardcodeados al curso externo `kairon.etic.com.mx/...big-data...` en `single-cursos_de_idiomas.php` (líneas 174/176/179/182) → dinámicos con `get_permalink()`/`get_the_title()`. Copia `...bak_share_20261214_115417`.
+
+---
+
+## Bloque 4 — Ortografía (texto; cambios en widgets de Elementor)
+Tabla "pone → debe poner". Pendiente de aplicar (🟡). Cambios de texto, bajo riesgo, con copia de seguridad del `_elementor_data` de cada página antes de tocar.
+
+| Dónde | Pone | Debe poner |
+|---|---|---|
+| `/que-curso-necesitas/` y menú | Frances | Francés |
+| `/preguntas-frecuentes/` | sera · tendre · algun · ¿Como · ¡Si! · diras | será · tendré · algún · ¿Cómo · ¡Sí! · dirás |
+| FAQ, `/empresas/`, `/landing-english/` | el el tratamiento · metodología (ok) | el tratamiento · metodología |
+| `/kairon-adultos/` | se adaptada a ti · confimación · Tu tienes | se adapta a ti · confirmación · Tú tienes |
+| `/kairon-adultos/`, `/quienes-somos/` | Contrate los servicios | Contraté los servicios |
+| `/certificacion-toeic/`, `/certificacion-360lpt/` | estas listo · recomendara · marcara · ¿Donde · Seleccion | estás listo · recomendará · marcará · ¿Dónde · Selección |
+| `/kairon-kids/` | contínua · la área · mesSin · 116.89 € | continúa · el área · mes Sin · 116,89 € |
+| `/kairon-empresas/` | expande tu objetivos · infografia · como funciona | expande tus objetivos · infografía · cómo funciona |
+| `/empresas/` (página de inglés) | el francés que usas… · trabajar tu francés | el inglés que usas… · trabajar tu inglés |
+| `/quienes-somos/` | Tres testimonios firmados como "Ángela Piedrola" | El nombre de cada alumno |
+| `/aviso-legal/` | terceos · l red · ser reserva · kaironenglish.com | terceros · la red · se reserva · kaironparticular.com |
+
+Nota: `kaironenglish.com` en `/aviso-legal/` coincide con el dominio antiguo del `/kairon-empresas/` "Comienza ahora" → revisar todas las apariciones de `kaironenglish.com`.
