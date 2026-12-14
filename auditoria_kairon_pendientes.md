@@ -35,8 +35,17 @@ _Actualizado: 14 de diciembre de 2026_
 - Meta description errónea (texto Big Data en inglés) en `/cursos-de-idiomas/ingles/kairon-kids-3-semanas-ingles/`: salía del `post_excerpt` de demo del curso (ID 7163; única ficha afectada de 30). **Resuelto**: extracto vaciado (queda solo la meta de Yoast). Backup: `/root/excerpt_7163_backup_20261214_120345.txt`.
 - **Pendiente (HubSpot / otro punto)**: mensaje de WhatsApp duplicado ("¡Hola! Acabo de ver en la¡Hola! Acabo de ver…").
 
-### #7 a #10 — pendientes de revisar
-- #7 Cuatro URLs para FUNDAE y tres para clases de inglés compiten entre sí.
+### #7 — URLs que compiten entre sí (canibalización SEO)
+- **Diagnóstico (verificado en vivo):** todas las URLs están `index, follow` con canonical propio → compiten de verdad. Grupos:
+  - Inglés: `/cursos-de-idiomas/ingles/` (principal natural, title "Clases Particulares de Inglés Online") vs `/landing-english/` y `/clases-particulares-de-ingles-online-11/`.
+  - Francés/Italiano: `/cursos-de-idiomas/frances|italiano/` vs `/frances/` y `/italiano/` (landings de campaña).
+  - FUNDAE/empresas: `/empresas/`, `/kairon-empresas/`, `/cursos-de-ingles-bonificados-fundae-para-empresas/` (+ subdominio `academia.kaironparticular.com`).
+  - `/black-friday-2025/`: promo caducada, aún indexable (title "Landing Black").
+  - `/shop/`: ya resuelto (301 → `/cursos-de-idiomas/`); el sitemap lo lista pero la redirección funciona.
+- **Recomendación (para fase SEO):** elegir una página canónica por intención y poner `noindex,follow` (reversible, no borra ni redirige) en las landings de campaña que duplican, para que sigan vivas para anuncios/HubSpot pero dejen de canibalizar. `/black-friday-2025/` → noindex.
+- **Decisión del cliente:** NO se aplica ahora. Se deja como está y **se pasa a Lorena para el trabajo de SEO** (incluye decidir la principal de FUNDAE/empresas).
+
+### #8 a #10 — pendientes de revisar
 - #8 Scroll lateral en móvil; `/kairon-adultos/` mide el doble del ancho.
 - #9 Sin datos estructurados; NAP (nombre, dirección, teléfono) distinto según la página.
 - #10 9 páginas sin meta description y 6 sin H1.
