@@ -29,8 +29,13 @@ _Actualizado: 14 de diciembre de 2026_
 - El literal `{title}` y los enlaces `#` solo existen en una **copia oculta** del banner (`cmplz-hidden`) que Complianz deja en el DOM y que nunca se muestra al visitante.
 - Documentos legales correctamente asignados en Complianz (verificado por el cliente). Purgar caché no lo cambia (no es caché, es markup duplicado interno del plugin). Se corregirá solo al actualizar Complianz. **Prioridad baja / cerrado.**
 
-### #6 a #10 — pendientes de revisar
-- #6 Meta description errónea (Big Data) y botones de compartir hacia otra web (ficha Kairon Kids 3 clases).
+### #6 — Datos de demo "Big Data" en las fichas de curso
+- Causa: la plantilla de fichas `hello-elementor-child/single-cursos_de_idiomas.php` traía los botones de compartir (Facebook/Twitter/LinkedIn) y el `data-social-share-config` **hardcodeados** al curso externo `https://kairon.etic.com.mx/courses/learn-big-data-the-hadoop-ecosystem-masterclass/`. Afectaba a TODAS las fichas.
+- **Resuelto**: líneas 174/176/179/182 pasadas a dinámicas con `get_permalink()` / `get_the_title()` (e imagen con `get_the_post_thumbnail_url()`). Verificado en vivo: comparten la URL real de cada ficha, 0 rastro de `kairon.etic.com.mx`. Copia: `single-cursos_de_idiomas.php.bak_share_20261214_115417`.
+- Meta description errónea (texto Big Data en inglés) en `/cursos-de-idiomas/ingles/kairon-kids-3-semanas-ingles/`: salía del `post_excerpt` de demo del curso (ID 7163; única ficha afectada de 30). **Resuelto**: extracto vaciado (queda solo la meta de Yoast). Backup: `/root/excerpt_7163_backup_20261214_120345.txt`.
+- **Pendiente (HubSpot / otro punto)**: mensaje de WhatsApp duplicado ("¡Hola! Acabo de ver en la¡Hola! Acabo de ver…").
+
+### #7 a #10 — pendientes de revisar
 - #7 Cuatro URLs para FUNDAE y tres para clases de inglés compiten entre sí.
 - #8 Scroll lateral en móvil; `/kairon-adultos/` mide el doble del ancho.
 - #9 Sin datos estructurados; NAP (nombre, dirección, teléfono) distinto según la página.
