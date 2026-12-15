@@ -407,3 +407,7 @@
 .tk-com-i .tk-ev-b{width:100%}
 .tk-com-ok{margin:.4em 0 0;color:#2e7d32;font-size:.9em}
 .tk .tk-link{background:none!important;border:0!important;padding:0!important;min-height:0!important;color:#1F284B!important;text-decoration:underline;cursor:pointer;font:inherit}
+/* 0.9.11: sin el rosa del tema al pulsar o pasar por encima */
+.tk .tk-cant button:hover,.tk .tk-cant button:focus,.tk .tk-cant button:active,
+.tk .tk-slide-nav button:hover,.tk .tk-slide-nav button:focus,.tk .tk-slide-nav button:active,
+#tk-socio .tk-cant button:hover,#tk-socio .tk-cant button:focus,#tk-socio .tk-cant button:active{background:#1F284B!important;color:#fff!important;border-color:#1F284B!important;outline:none}
