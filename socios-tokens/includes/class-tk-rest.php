@@ -87,6 +87,7 @@ class TK_Rest {
 	public static function catalog() {
 		global $wpdb;
 		$rows = $wpdb->get_results( 'SELECT id, nombre, precio, categoria, publico FROM ' . TK_DB::t( 'productos' ) . ' WHERE activo = 1 ORDER BY categoria, orden, nombre', ARRAY_A );
+		$rows = array_values( array_filter( $rows, function ( $r ) { return 'app' !== tk_cat_venta( (string) $r['categoria'] ); } ) );
 		foreach ( $rows as &$r ) {
 			$r['id']     = (int) $r['id'];
 			$r['precio'] = (int) $r['precio'];
@@ -147,6 +148,9 @@ class TK_Rest {
 			$p = $wpdb->get_row( $wpdb->prepare( 'SELECT id, nombre, precio, publico, evento_id, categoria FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d AND activo = 1', $pid ), ARRAY_A );
 			if ( ! $p ) {
 				return new WP_Error( 'tk_producto', 'Producto no disponible.', array( 'status' => 400 ) );
+			}
+			if ( 'app' === tk_cat_venta( (string) $p['categoria'] ) ) {
+				return new WP_Error( 'tk_producto', '«' . $p['nombre'] . '» solo se compra desde la app del socio.', array( 'status' => 400 ) );
 			}
 			if ( ! tk_producto_permitido( $p['publico'], $perfil ) ) {
 				return new WP_Error( 'tk_producto', '«' . $p['nombre'] . '» no está disponible para socios ' . ( 'infantil' === $perfil ? 'infantiles' : 'adultos' ) . '.', array( 'status' => 400 ) );
@@ -244,6 +248,9 @@ class TK_Rest {
 	 * abonar: el abono lo hará solo la notificación firmada de la pasarela.
 	 */
 	public static function member_recharge( WP_REST_Request $req ) {
+		if ( ! tk_pestana_ok( get_current_user_id(), 'recargar' ) ) {
+			return new WP_Error( 'tk_pestana', 'La recarga no está disponible para tu perfil.', array( 'status' => 403 ) );
+		}
 		$importe = (int) round( (float) $req->get_param( 'tokens' ) * 100 );
 		$min = (int) tk_setting( 'recarga_min' );
 		$max = (int) tk_setting( 'recarga_max' );

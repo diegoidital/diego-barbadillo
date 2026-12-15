@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Socios Tokens
  * Description: Monedero de tokens para socios (1 token = 1 €): saldo, recargas (simuladas en la fase 1), cobros desde terminal y panel de administración.
- * Version: 0.9.8
+ * Version: 0.9.9
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Idital
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '0.9.8' );
+define( 'TK_VERSION', '0.9.9' );
 define( 'TK_FILE', __FILE__ );
 define( 'TK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL', plugin_dir_url( __FILE__ ) );
@@ -22,6 +22,7 @@ require_once TK_DIR . 'includes/class-tk-members.php';
 require_once TK_DIR . 'includes/class-tk-rest.php';
 require_once TK_DIR . 'includes/class-tk-admin.php';
 require_once TK_DIR . 'includes/class-tk-informes.php';
+require_once TK_DIR . 'includes/class-tk-comidas.php';
 require_once TK_DIR . 'includes/class-tk-import.php';
 require_once TK_DIR . 'includes/class-tk-acceso.php';
 require_once TK_DIR . 'includes/class-tk-login.php';
@@ -37,6 +38,7 @@ add_action( 'plugins_loaded', function () {
 	TK_Rest::init();
 	TK_Admin::init();
 	TK_Informes::init();
+	TK_Comidas::init();
 	TK_Acceso::init();
 	TK_Login::init();
 	TK_Calendario::init();
@@ -57,6 +59,8 @@ function tk_setting( $key ) {
 		'url_socios'      => '/area-de-socios/',
 		'url_camareros'   => '/camareros/',
 		'cat_publico'     => array( 'Alcoholes' => 'adulto' ), // «Para» por defecto de cada categoría
+		'cat_venta'       => array(), // dónde se vende cada categoría: barra | app | ambos
+		'pestanas'        => array(), // pestañas del área de socio activas en cada perfil
 		'cat_ticket'      => null, // categorías cuyos productos dan un QR por unidad (null: las que se llaman «Comida…»)
 	);
 	$opts = get_option( 'tk_settings', array() );
@@ -108,6 +112,32 @@ function tk_cat_publico( $cat ) {
 function tk_cat_ticket( $cat ) {
 	$m = tk_setting( 'cat_ticket' );
 	return is_array( $m ) ? ! empty( $m[ $cat ] ) : (bool) preg_match( '/^comida/i', (string) $cat );
+}
+
+/** Dónde se vende una categoría: 'barra', 'app' o 'ambos'. Las de QR (comidas), por defecto solo en la app. */
+function tk_cat_venta( $cat ) {
+	$m = (array) tk_setting( 'cat_venta' );
+	return $m[ $cat ] ?? ( tk_cat_ticket( $cat ) ? 'app' : 'barra' );
+}
+
+/** Pestañas del área de socio. */
+function tk_pestanas() {
+	return array( 'recargar' => 'Recargar', 'pagar' => 'Pagar', 'misqr' => 'Mis QR', 'historial' => 'Historial', 'calendario' => 'Calendario (eventos)', 'comidas' => 'Comidas (dentro de Calendario)' );
+}
+
+/** Pestañas activas para un perfil (adulto | infantil). Por defecto, todas; el infantil, sin calendario de eventos. */
+function tk_pestanas_perfil( $perfil ) {
+	$m = (array) tk_setting( 'pestanas' );
+	if ( isset( $m[ $perfil ] ) ) {
+		return array_values( array_intersect( array_keys( tk_pestanas() ), (array) $m[ $perfil ] ) );
+	}
+	$todas = array_keys( tk_pestanas() );
+	return 'infantil' === $perfil ? array_values( array_diff( $todas, array( 'calendario' ) ) ) : $todas;
+}
+
+/** ¿Tiene el usuario activa esa pestaña? Los administradores, siempre. */
+function tk_pestana_ok( $user_id, $tab ) {
+	return user_can( $user_id, 'tk_gestionar' ) || in_array( $tab, tk_pestanas_perfil( tk_perfil( $user_id ) ), true );
 }
 
 function tk_categorias() {

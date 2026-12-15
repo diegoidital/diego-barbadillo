@@ -149,6 +149,8 @@ class TK_Admin {
 				$pub     = (array) ( $p['cat_pub'] ?? array() );
 				$aplicar = (array) ( $p['cat_aplicar'] ?? array() );
 				$conqr   = (array) ( $p['cat_ticket'] ?? array() );
+				$venta   = (array) ( $p['cat_venta'] ?? array() );
+				$vmap    = array();
 				$tick    = array();
 				$lista   = array();
 				$mapa    = array();
@@ -161,6 +163,10 @@ class TK_Admin {
 					$v          = in_array( $pub[ $i ] ?? '', array( 'adulto', 'infantil', 'ambos' ), true ) ? $pub[ $i ] : 'ambos';
 					$mapa[ $n ] = $v;
 					$tick[ $n ] = ! empty( $conqr[ $i ] );
+					$vmap[ $n ] = in_array( $venta[ $i ] ?? '', array( 'barra', 'app', 'ambos' ), true ) ? $venta[ $i ] : 'barra';
+					if ( 'barra' !== $vmap[ $n ] ) {
+						$tick[ $n ] = true; // lo comprado en la app se recoge con su QR
+					}
 					$o          = $orig[ $i ] ?? '';
 					if ( '' !== $o && $o !== $n ) { // renombrada: sus productos la siguen
 						$wpdb->update( $tp, array( 'categoria' => $n ), array( 'categoria' => $o ) );
@@ -172,7 +178,7 @@ class TK_Admin {
 				if ( ! $lista ) {
 					self::back( 'tk-categorias', 'Tiene que haber al menos una categoría.' );
 				}
-				update_option( 'tk_settings', array_merge( (array) get_option( 'tk_settings', array() ), array( 'categorias' => implode( ',', $lista ), 'cat_publico' => $mapa, 'cat_ticket' => $tick ) ) );
+				update_option( 'tk_settings', array_merge( (array) get_option( 'tk_settings', array() ), array( 'categorias' => implode( ',', $lista ), 'cat_publico' => $mapa, 'cat_ticket' => $tick, 'cat_venta' => $vmap ) ) );
 				self::back( 'tk-categorias', 'Categorías guardadas.' );
 				break;
 
@@ -249,6 +255,14 @@ class TK_Admin {
 		$h = '<option value="">Sin ticket</option>';
 		foreach ( self::eventos_ticket() as $id => $t ) {
 			$h .= '<option value="' . $id . '"' . selected( (int) $sel, $id, false ) . '>' . esc_html( $t ) . '</option>';
+		}
+		return $h;
+	}
+
+	private static function venta_opts( $sel ) {
+		$h = '';
+		foreach ( array( 'barra' => 'Barra', 'app' => 'App del socio', 'ambos' => 'Barra y app' ) as $k => $t ) {
+			$h .= '<option value="' . $k . '"' . selected( $sel, $k, false ) . '>' . $t . '</option>';
 		}
 		return $h;
 	}
@@ -427,15 +441,16 @@ class TK_Admin {
 		}
 		echo '<div class="wrap"><h1>Categorías de productos</h1>';
 		self::notice();
-		echo '<p class="description">El orden de esta lista es el de la carta en el cobro. «Para» es el valor que se pone solo al crear un producto de esa categoría.</p>';
+		echo '<p class="description">El orden de esta lista es el de la carta en el cobro. «Para» es el valor que se pone solo al crear un producto de esa categoría. «Se vende en»: <strong>Barra</strong>, solo en /camareros/; <strong>App del socio</strong>, solo en la pestaña Calendario → Comidas (con su QR); <strong>Barra y app</strong>, en los dos.</p>';
 		self::form_open( 'categorias' );
-		echo '<table class="widefat striped tk-cats"><thead><tr><th style="width:5em">Orden</th><th>Nombre</th><th style="width:10em">Para (por defecto)</th><th style="width:8em">Ticket QR</th><th>Productos</th><th></th></tr></thead><tbody>';
+		echo '<table class="widefat striped tk-cats"><thead><tr><th style="width:5em">Orden</th><th>Nombre</th><th style="width:10em">Para (por defecto)</th><th style="width:8em">Ticket QR</th><th style="width:9em">Se vende en</th><th>Productos</th><th></th></tr></thead><tbody>';
 		$fila = function ( $c, $i ) use ( $cuenta ) {
 			$n = $cuenta[ $c ] ?? 0;
 			return '<tr><td><button type="button" class="button button-small tk-up" aria-label="Subir">↑</button> <button type="button" class="button button-small tk-down" aria-label="Bajar">↓</button></td>'
 				. '<td><input type="hidden" name="cat_orig[]" value="' . esc_attr( $c ) . '"><input name="cat_nombre[]" class="regular-text" value="' . esc_attr( $c ) . '" placeholder="Nombre de la categoría"></td>'
 				. '<td><select name="cat_pub[]">' . self::publico_opts( '' === $c ? 'ambos' : tk_cat_publico( $c ) ) . '</select></td>'
 				. '<td><label><input type="checkbox" name="cat_ticket[' . $i . ']" value="1"' . checked( '' !== $c && tk_cat_ticket( $c ), true, false ) . '> Un QR por unidad</label></td>'
+				. '<td><select name="cat_venta[]">' . self::venta_opts( '' === $c ? 'barra' : tk_cat_venta( $c ) ) . '</select></td>'
 				. '<td>' . ( $n ? $n . ' · <label><input type="checkbox" name="cat_aplicar[' . $i . ']" value="1"> Aplicar «Para» a sus ' . $n . ' productos</label>' : '—' ) . '</td>'
 				. '<td>' . ( $n ? '<span class="description">Con productos: no se puede quitar</span>' : '<button type="button" class="button-link-delete tk-del">Quitar</button>' ) . '</td></tr>';
 		};

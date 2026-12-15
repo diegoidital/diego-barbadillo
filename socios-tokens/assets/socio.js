@@ -44,11 +44,14 @@
       .catch(function (e) { msg = '<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'; load(); });
   }
 
-  var tab = 'pagar';
+  var TABS = TKS.tabs || ['recargar', 'pagar', 'misqr', 'historial', 'calendario', 'comidas'];
+  function on(t) { return TABS.indexOf(t) > -1; }
+  var hayCal = on('calendario') || on('comidas'); // Comidas va dentro de la pestaña Calendario
+  var tab = on('pagar') ? 'pagar' : (TABS.filter(function (t) { return t !== 'comidas'; })[0] || (hayCal ? 'calendario' : ''));
   // Vuelta del TPV: ?tk_pago=ok | ko
   var vuelta = new URLSearchParams(location.search).get('tk_pago');
-  if (vuelta === 'ok') { msg = '<div class="tk-msg ok">Pago recibido. El saldo se actualiza en unos segundos.</div>'; tab = 'historial'; setTimeout(function () { load(); }, 4000); }
-  if (vuelta === 'ko') { msg = '<div class="tk-msg err">El pago no se ha completado. No se ha cobrado nada.</div>'; tab = 'recargar'; }
+  if (vuelta === 'ok') { msg = '<div class="tk-msg ok">Pago recibido. El saldo se actualiza en unos segundos.</div>'; tab = on('historial') ? 'historial' : tab; setTimeout(function () { load(); }, 4000); }
+  if (vuelta === 'ko') { msg = '<div class="tk-msg err">El pago no se ha completado. No se ha cobrado nada.</div>'; tab = on('recargar') ? 'recargar' : tab; }
   if (vuelta) history.replaceState(null, '', location.pathname);
 
   function render(d) {
@@ -60,7 +63,8 @@
     h += '</div>';
 
     h += '<div class="tk-tabs" role="tablist">';
-    [['recargar', 'Recargar'], ['pagar', 'Pagar'], ['misqr', 'Mis QR'], ['historial', 'Historial'], ['calendario', 'Calendario']].forEach(function (t) {
+    [['recargar', 'Recargar'], ['pagar', 'Pagar'], ['misqr', 'Mis QR'], ['historial', 'Historial'], ['calendario', on('calendario') ? 'Calendario' : 'Comidas']].forEach(function (t) {
+      if (t[0] === 'calendario' ? !hayCal : !on(t[0])) return;
       h += '<button type="button" role="tab" class="tk-tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '</button>';
     });
     h += '</div>';
@@ -86,7 +90,7 @@
         '<td class="' + (m.importe < 0 ? 'neg' : 'pos') + '">' + (m.importe > 0 ? '+' : '') + fmt(m.importe) + '</td><td class="tk-hsaldo">Saldo ' + fmt(m.saldo_despues) + '</td></tr>';
     });
     h += '</tbody></table></section>';
-    h += '<section class="tk-panel" data-panel="calendario"' + (tab === 'calendario' ? '' : ' hidden') + '><div id="tk-cal"></div></section>';
+    h += '<section class="tk-panel" data-panel="calendario"' + (tab === 'calendario' ? '' : ' hidden') + '>' + (on('comidas') ? '<div id="tk-com"></div>' : '') + (on('calendario') ? '<div id="tk-cal"></div>' : '') + '</section>';
     root.innerHTML = h;
 
     root.querySelectorAll('.tk-tab').forEach(function (b) {
@@ -95,11 +99,11 @@
         root.querySelectorAll('.tk-tab').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
         root.querySelectorAll('.tk-panel').forEach(function (p) { p.hidden = p.dataset.panel !== tab; });
         medir();
-        if (tab === 'calendario') calendario();
+        if (tab === 'calendario') { calendario(); comidas(); }
       };
     });
     medir();
-    if (tab === 'calendario') calendario();
+    if (tab === 'calendario') { calendario(); comidas(); }
     entradas();
 
     root.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { recargar(+b.dataset.r); }; });
@@ -299,6 +303,57 @@
       });
       box.querySelectorAll('[data-ev]').forEach(function (b) { b.onclick = function () { popup(porId[b.dataset.ev]); }; });
     }).catch(function () { box.innerHTML = '<div class="tk-msg err">No se pudo cargar el calendario.</div>'; });
+  }
+
+  /* Comidas a la venta en la app (no son eventos del calendario): un QR por unidad. */
+  var comCant = {};
+  function comidas() {
+    var box = root.querySelector('#tk-com'); if (!box) return;
+    api('/socio/comidas').then(function (r) {
+      if (!r.comidas.length) { box.innerHTML = on('calendario') ? '' : '<p class="tk-cal-vacio">Ahora mismo no hay comidas a la venta.</p>'; return; }
+      var h = '<h3 class="tk-com-t">Comidas</h3><div class="tk-com">';
+      r.comidas.forEach(function (c) {
+        var n = Math.min(comCant[c.id] || 1, Math.max(c.max, 1));
+        h += '<div class="tk-com-i" data-c="' + c.id + '"><div class="tk-com-cab"><strong>' + esc(c.nombre) + '</strong><span>' + fmt(c.precio) + ' €</span></div>' +
+          (c.tengo ? '<p class="tk-com-ok"><span class="tk-tick">✓</span> Tienes ' + c.tengo + ' QR sin usar · <button type="button" class="tk-link" data-verqr="' + c.id + '">Ver</button></p>' : '') +
+          (c.max > 0 ? '<div class="tk-cant"><button type="button" data-cc="-1" aria-label="Una menos">−</button><strong>' + n + '</strong><button type="button" data-cc="1" aria-label="Una más">+</button></div>' +
+            '<button type="button" class="tk-ev-b" data-comprar>Comprar por ' + fmt(c.precio * n) + ' €</button>'
+            : '<p class="tk-ev-tipo">Ya tienes el máximo de esta comida.</p>') +
+          '<div class="tk-pop-msg"></div></div>';
+      });
+      box.innerHTML = h + '</div>';
+      r.comidas.forEach(function (c) {
+        var el = box.querySelector('[data-c="' + c.id + '"]'), clv = clave();
+        el.querySelectorAll('[data-cc]').forEach(function (b) {
+          b.onclick = function () {
+            comCant[c.id] = Math.max(1, Math.min(c.max, (comCant[c.id] || 1) + +b.dataset.cc));
+            el.querySelector('.tk-cant strong').textContent = comCant[c.id];
+            el.querySelector('[data-comprar]').textContent = 'Comprar por ' + fmt(c.precio * comCant[c.id]) + ' €';
+          };
+        });
+        var vq = el.querySelector('[data-verqr]');
+        if (vq) vq.onclick = function () { verQr(c.nombre); };
+        var bt = el.querySelector('[data-comprar]');
+        if (bt) bt.onclick = function () {
+          var n = comCant[c.id] || 1;
+          if (!confirm('Se descontarán ' + fmt(c.precio * n) + ' € de tu saldo por ' + n + '× ' + c.nombre + '. ¿Continuar?')) return;
+          bt.disabled = true;
+          api('/socio/comidas/' + c.id + '/comprar', 'POST', { cantidad: n, clave: clv }).then(function (res) {
+            comCant[c.id] = 1;
+            popup({ tipo: 'comida', titulo: c.nombre, inscrito: true, soloTicket: true, precio: null,
+              tickets: (res.tickets || []).map(function (k) { return { codigo: k, validado: null }; }) });
+            load();
+          }).catch(function (er) { el.querySelector('.tk-pop-msg').innerHTML = '<div class="tk-msg err">' + esc(er.message || 'No se pudo comprar.') + '</div>'; bt.disabled = false; });
+        };
+      });
+    }).catch(function () { box.innerHTML = ''; });
+  }
+  // Abre los QR sin usar de una comida comprada en la app.
+  function verQr(nombre) {
+    api('/socio/entradas').then(function (r) {
+      var t = r.entradas.filter(function (x) { return !x.id && x.titulo === nombre && !x.validado; });
+      if (t.length) popup({ tipo: 'comida', titulo: nombre, inscrito: true, soloTicket: true, tickets: t.map(function (x) { return { codigo: x.codigo, validado: null }; }) });
+    });
   }
 
   /* Mis entradas y comidas: cada una abre su ticket con QR. */

@@ -65,6 +65,9 @@ class TK_Calendario {
 	}
 
 	public static function rest( WP_REST_Request $req ) {
+		if ( ! tk_pestana_ok( get_current_user_id(), 'calendario' ) ) {
+			return array( 'mes' => '', 'eventos' => array() );
+		}
 		list( $y, $m ) = self::mes_param( $req->get_param( 'mes' ) );
 		global $wpdb;
 		$ev  = self::del_mes( $y, $m );
@@ -94,6 +97,9 @@ class TK_Calendario {
 	/** Apuntarse. En los de pago se cobra el precio en tokens del saldo, una sola vez. */
 	public static function apuntarse( WP_REST_Request $req ) {
 		global $wpdb;
+		if ( ! tk_pestana_ok( get_current_user_id(), 'calendario' ) ) {
+			return new WP_Error( 'tk_pestana', 'El calendario no está disponible para tu perfil.', array( 'status' => 403 ) );
+		}
 		$e   = self::evento( $req['id'] );
 		$uid = get_current_user_id();
 		if ( ! $e || ! in_array( $e['tipo'], array( 'pago', 'comida', 'inscripcion' ), true ) ) {

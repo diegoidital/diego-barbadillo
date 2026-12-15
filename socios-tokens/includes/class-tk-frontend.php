@@ -68,6 +68,7 @@ class TK_Frontend {
 			'simulado'  => 'simulado' === tk_modo_recarga(),
 			'qr'        => TK_Members::qr_token( $uid ),
 			'tarjetas'  => $cards,
+			'tabs'      => user_can( $uid, 'tk_gestionar' ) ? array_keys( tk_pestanas() ) : tk_pestanas_perfil( tk_perfil( $uid ) ),
 		) );
 		return '<div id="tk-socio" class="tk">Cargando…</div>';
 	}
