@@ -17,9 +17,9 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 ### Botones a sitio equivocado o inexistente
 - ✅ `/frances/` · `/italiano/`: los 5 botones iban a `#formulario1`/`#formulario2` (inexistentes). Resuelto a mano por el cliente: todos a `#formulario1`. Verificado.
 - 🟡/⚪ `/landing-english/#formulario1`: no pinta formulario porque el form de HubSpot `54b0a4c0…` está **eliminado en HubSpot** (404). El form de HubSpot no aparece (0 px) si no se aceptan cookies. Decisión en HubSpot/marketing.
-- ✅ `/kairon-kids/`: "Descubre nuestros cursos" → `#clases-kids` (ancla inexistente) **corregido** a `/cursos-de-idiomas/`. Backup `/root/elem_6554_b1_*.json`. (Pendiente: "Escoge este programa" (2 botones) sin enlace.)
-- 🟡 Fichas de curso: "Contactar" lleva al cuestionario `/que-curso-necesitas/` (debería `/contacto/`). "Seleccionar" de cada plan sin destino (debería el pago del plan).
-- 🟡 `/kairon-adultos/` · `/quienes-somos/`: "¿Qué curso necesitas?" lleva a `/cursos-de-idiomas/` (debería `/que-curso-necesitas/`). En `/kairon-adultos/` los dos "Comienza ahora" van a sitios distintos (debería un destino único).
+- ✅ `/kairon-kids/`: "Descubre nuestros cursos" → `#clases-kids` (ancla inexistente) **corregido** a `/cursos-de-idiomas/`. "Escoge este programa" (x2) y "Contactar" (sin enlace) **corregidos** → `/cursos-de-idiomas/` y `/contacto/`. Backups `/root/elem_6554_b1_*.json`, `/root/elem_6554_b1fix2_*.json`.
+- ✅/🟡 Fichas de curso: botones "Contactar" (adultos/quiénes-somos/kids) sin enlace → `/contacto/` **corregido**. "Seleccionar" de cada plan (x11, en la plantilla `single-cursos_de_idiomas.php`) sin destino → **pendiente**: mapear cada plan a su producto/pago (decisión del cliente: mapear). Requiere cruzar fichas con productos WooCommerce.
+- ✅ `/kairon-adultos/` · `/quienes-somos/`: "¿Qué curso necesitas?" → `/que-curso-necesitas/`; "Comienza ahora"/"¡Comienza ahora!" unificados a `/cursos-de-idiomas/`; "Visitar blog" → `/blog/`. **Corregido** (editor JSON por texto de botón). Backups `/root/elem_7297_b1fix2_*.json`, `/root/elem_6425_b1fix2_*.json`. Verificado en vivo (0 botones sin enlace).
 - ✅ `/kairon-empresas/`: "Comienza ahora" (x3) iba a `info.kaironenglish.com/formulario-idiomas-fundae-particular` (dominio antiguo) → **corregido** a `/empresas/`. Backup `/root/elem_6663_b1_*.json`.
 - ✅ **Dominio antiguo `info.kaironenglish.com` cerrado en lo publicado:** CTA del blog `/formulario-blog` (8 entradas) → `/contacto/`; `/formulario-idiomas` en preguntas-ingles y 10-adivinanzas → `/contacto/`, en que-es-fundae y transforma-tu-equipo-empresarial → `/empresas/`. Backups `/root/elem_<id>_b1*.json`. (Las revisiones/autoguardados no se tocaron.)
 - ✅ Landing -11 y FUNDAE: enlaces legales a `#`. Landing-11 resuelto (pie → /aviso-legal/, /condiciones-de-uso/, /politica-de-cookies/; copia `/root/elem_22025_preLegal_20261214_101103.json`). FUNDAE dado por cambiado por el cliente.
@@ -28,7 +28,7 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 - 🟡 Pie de TODAS las páginas: "Clases particulares de inglés online", "Clases de idiomas para niños" y "Formación… (FUNDAE)" son **texto sin enlace**. Deben enlazar a su página.
 - 🟡 Menú y pie: Francés e Italiano a veces van a `/frances/` `/italiano/` (landings) y otras a `/cursos-de-idiomas/…`. Unificar destino.
 - 🟡 Botón de WhatsApp: mensaje predefinido **duplicado** ("…en la¡Hola! Acabo de ver…"). Una sola frase.
-- 🟡 `/clases-de-prueba/`: ofrece **Alemán**, que no existe como curso. Quitarlo.
+- 🟡 (HubSpot) `/clases-de-prueba/`: ofrece **Alemán**, que no existe como curso. Es un campo del **formulario de HubSpot** → se quita en HubSpot, no en WordPress.
 
 ### Restos de plantilla visibles
 - ❎ Códigos sueltos `FEB493C8-2412-…`: NO es un formulario de HubSpot ni texto visible; es el `<title>` de un **SVG** (icono exportado de Sketch) en 19 elementos publicados. Tooltip/accesibilidad, no cuerpo visible. Limpieza opcional (quitar ese `<title>`), cosmética.
