@@ -31,11 +31,11 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 - 🟡 `/clases-de-prueba/`: ofrece **Alemán**, que no existe como curso. Quitarlo.
 
 ### Restos de plantilla visibles
-- 🟡 Códigos sueltos como texto (`FEB493C8-2412-…`) en `/empresas/`, `/landing-english/`, `/kairon-adultos/`, `/kairon-empresas/`.
-- 🟡 Shortcode sin renderizar `[elementor-template id="7172"]` en `/cursos-de-idiomas/ingles/`.
-- 🟡 Contadores en 0 ("0+ alumnos", "0/5 reseñas") en `/empresas/` y `/landing-english/` (Google lee el 0).
-- 🟡 Widget de reseñas con "Google star 1…5" como texto en `/kairon-empresas/`; cuenta atrás vacía en `/black-friday-2025/`.
-- 🟡 Mensaje "¡Hecho, !" sin el nombre tras enviar el formulario de la landing -11.
+- ❎ Códigos sueltos `FEB493C8-2412-…`: NO es un formulario de HubSpot ni texto visible; es el `<title>` de un **SVG** (icono exportado de Sketch) en 19 elementos publicados. Tooltip/accesibilidad, no cuerpo visible. Limpieza opcional (quitar ese `<title>`), cosmética.
+- ✅ Shortcode `[elementor-template id="7172"]` en `/cursos-de-idiomas/ingles/`: **no reproducible** — 0 en la página en vivo y no existe en BD (post_content, _elementor_data, términos ni opciones). Ya quitado.
+- ✅ Contadores "0+ alumnos / 0/5 reseñas" en `/empresas/` y `/landing-english/`: **resueltos** — ya muestran cifras reales (`data-to-value` = 3000 alumnos, 4.8 y 5).
+- ❎ "Google star 1…5" en `/kairon-empresas/`: son el `title`/`alt` de los iconos de estrella del widget de reseñas (no texto visible). Cosmético. Cuenta atrás vacía en `/black-friday-2025/`: página que va a noindex (SEO/Lorena).
+- 🟡 Mensaje "¡Hecho, !" sin el nombre tras enviar el formulario de la landing -11 (es del formulario HubSpot).
 
 ---
 
