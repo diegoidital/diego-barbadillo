@@ -128,9 +128,20 @@ class TK_Informes {
 	public static function page_vendidos() {
 		global $wpdb;
 		$periodos = array( '1' => 'Hoy', '7' => 'Últimos 7 días', '30' => 'Últimos 30 días', '365' => 'Último año', 'todo' => 'Todo' );
-		$per      = isset( $_GET['periodo'] ) && isset( $periodos[ $_GET['periodo'] ] ) ? (string) $_GET['periodo'] : '30';
+		$per      = isset( $_GET['periodo'] ) && ( isset( $periodos[ $_GET['periodo'] ] ) || 'fechas' === $_GET['periodo'] ) ? (string) $_GET['periodo'] : '30';
 		$where    = "tipo = 'cobro'";
-		if ( 'todo' !== $per ) {
+		$orden    = isset( $_GET['orden'] ) && 'importe' === $_GET['orden'] ? 'importe' : 'uds';
+		$f_desde  = isset( $_GET['desde'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $_GET['desde'] ) ? $_GET['desde'] : '';
+		$f_hasta  = isset( $_GET['hasta'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $_GET['hasta'] ) ? $_GET['hasta'] : '';
+		if ( 'fechas' === $per ) {
+			// Fechas personalizadas, en hora local, ambos días incluidos.
+			if ( $f_desde ) {
+				$where .= $wpdb->prepare( ' AND creado >= %s', get_gmt_from_date( $f_desde . ' 00:00:00' ) );
+			}
+			if ( $f_hasta ) {
+				$where .= $wpdb->prepare( ' AND creado <= %s', get_gmt_from_date( $f_hasta . ' 23:59:59' ) );
+			}
+		} elseif ( 'todo' !== $per ) {
 			$desde  = '1' === $per ? get_gmt_from_date( current_time( 'Y-m-d' ) . ' 00:00:00' ) : gmdate( 'Y-m-d H:i:s', time() - (int) $per * DAY_IN_SECONDS );
 			$where .= $wpdb->prepare( ' AND creado >= %s', $desde );
 		}
@@ -165,7 +176,6 @@ class TK_Informes {
 				$uds   += $q;
 			}
 		}
-		$orden = isset( $_GET['orden'] ) && 'importe' === $_GET['orden'] ? 'importe' : 'uds';
 		uasort( $prod, function ( $a, $b ) use ( $orden ) { return $b[ $orden ] <=> $a[ $orden ]; } );
 		$max = $prod ? max( array_column( $prod, $orden ) ) : 0;
 
@@ -176,11 +186,13 @@ class TK_Informes {
 			echo '<li><a href="' . esc_url( add_query_arg( array( 'periodo' => $k, 'orden' => $orden ), $base ) ) . '"' . ( (string) $k === $per ? ' class="current"' : '' ) . '>' . esc_html( $txt ) . '</a>' . ( ++$i < count( $periodos ) ? ' |' : '' ) . '</li>';
 		}
 		echo '</ul><br class="clear">';
+		echo '<form method="get" class="tk-fechas"><input type="hidden" name="page" value="tk-vendidos"><input type="hidden" name="periodo" value="fechas"><input type="hidden" name="orden" value="' . esc_attr( $orden ) . '">';
+		echo '<label>Desde <input type="date" name="desde" value="' . esc_attr( $f_desde ) . '"></label> <label>Hasta <input type="date" name="hasta" value="' . esc_attr( $f_hasta ) . '"></label> <button class="button' . ( 'fechas' === $per ? ' button-primary' : '' ) . '">Ver estas fechas</button></form>';
 
 		echo '<div class="tk-kpis"><div><span>Ventas</span><strong>' . esc_html( tk_fmt( $total ) ) . ' €</strong></div><div><span>Unidades</span><strong>' . (int) $uds . '</strong></div><div><span>Cobros</span><strong>' . (int) $ops . '</strong></div></div>';
 
-		$link = function ( $o, $txt ) use ( $base, $per, $orden ) {
-			return '<a href="' . esc_url( add_query_arg( array( 'periodo' => $per, 'orden' => $o ), $base ) ) . '">' . $txt . ( $o === $orden ? ' ▼' : '' ) . '</a>';
+		$link = function ( $o, $txt ) use ( $base, $per, $orden, $f_desde, $f_hasta ) {
+			return '<a href="' . esc_url( add_query_arg( array( 'periodo' => $per, 'orden' => $o, 'desde' => $f_desde, 'hasta' => $f_hasta ), $base ) ) . '">' . $txt . ( $o === $orden ? ' ▼' : '' ) . '</a>';
 		};
 		echo '<table class="widefat striped tk-vend"><thead><tr><th style="width:3em">#</th><th>Producto</th><th>' . $link( 'uds', 'Unidades' ) . '</th><th>Adultos</th><th>Infantil</th><th>' . $link( 'importe', 'Importe (€)' ) . '</th><th style="width:30%"></th></tr></thead><tbody>';
 		if ( ! $prod ) {
@@ -193,7 +205,7 @@ class TK_Informes {
 			echo '<td><div class="tk-bar"><i style="width:' . (int) $w . '%"></i></div></td></tr>';
 		}
 		echo '</tbody></table><p class="description">No cuenta los cobros devueltos. Incluye los cobros de prueba mientras la web esté en modo de pruebas.</p>';
-		echo '<style>.tk-kpis{display:flex;gap:1em;margin:1em 0}.tk-kpis div{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:.8em 1.2em;min-width:9em}.tk-kpis span{display:block;color:#646970}.tk-kpis strong{font-size:1.6em;color:#1F284B}.tk-bar{background:#f0f0f1;border-radius:4px;height:14px}.tk-bar i{display:block;height:100%;background:#1F284B;border-radius:4px}</style>';
+		echo '<style>.tk-fechas{margin:.8em 0}.tk-fechas label{margin-right:.6em}.tk-kpis{display:flex;flex-wrap:wrap;gap:1em;margin:1em 0}.tk-kpis div{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:.8em 1.2em;min-width:9em}.tk-kpis span{display:block;color:#646970}.tk-kpis strong{font-size:1.6em;color:#1F284B}.tk-bar{background:#f0f0f1;border-radius:4px;height:14px}.tk-bar i{display:block;height:100%;background:#1F284B;border-radius:4px}</style>';
 		echo '</div>';
 	}
 }

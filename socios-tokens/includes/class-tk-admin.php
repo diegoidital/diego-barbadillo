@@ -251,7 +251,7 @@ class TK_Admin {
 		echo '<table class="form-table" role="presentation">';
 		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required></td></tr>';
 		echo '<tr><th><label for="tk-precio">Precio (€)</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
-		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Monedero → Ajustes.</span></td></tr>';
+		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required onchange="document.getElementById(\'tk-pub\').value=this.value===\'Alcoholes\'?\'adulto\':\'ambos\'"><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Monedero → Ajustes.</span></td></tr>';
 		echo '<tr><th><label for="tk-pub">Para</label></th><td><select id="tk-pub" name="publico">' . self::publico_opts( 'ambos' ) . '</select> <span class="description">Quién puede comprarlo. En el cobro solo salen los productos del perfil del socio.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );

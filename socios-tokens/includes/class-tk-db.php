@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '7';
+	const VERSION = '8';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -100,9 +100,13 @@ class TK_DB {
 			evento_id BIGINT UNSIGNED NOT NULL,
 			user_id BIGINT UNSIGNED NOT NULL,
 			movimiento_id BIGINT UNSIGNED NULL,
+			codigo VARCHAR(40) NULL,
+			validado DATETIME NULL,
+			validado_por BIGINT UNSIGNED NULL,
 			creado DATETIME NOT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY evento_user (evento_id,user_id),
+			UNIQUE KEY codigo (codigo),
 			KEY user_id (user_id)
 		) ENGINE=InnoDB $c;" );
 
@@ -122,6 +126,16 @@ class TK_DB {
 		if ( $admin ) {
 			$admin->add_cap( 'tk_cobrar' );
 			$admin->add_cap( 'tk_gestionar' );
+		}
+
+		global $wpdb;
+		// Tickets para las inscripciones anteriores a los QR.
+		foreach ( (array) $wpdb->get_col( 'SELECT id FROM ' . self::t( 'inscripciones' ) . ' WHERE codigo IS NULL' ) as $iid ) {
+			$wpdb->update( self::t( 'inscripciones' ), array( 'codigo' => TK_Calendario::nuevo_codigo() ), array( 'id' => (int) $iid ) );
+		}
+		// Una vez: los Alcoholes, solo para adultos; el resto, para todos.
+		if ( (int) get_option( 'tk_db_version' ) < 8 ) {
+			$wpdb->query( 'UPDATE ' . self::t( 'productos' ) . " SET publico = IF(categoria = 'Alcoholes', 'adulto', 'ambos')" );
 		}
 
 		update_option( 'tk_db_version', self::VERSION );

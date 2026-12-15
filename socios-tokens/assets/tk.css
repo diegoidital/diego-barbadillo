@@ -297,3 +297,56 @@
 .tk .tk-socio-sel button{flex-shrink:0}
 .tk .tk-perfil{display:inline-block;margin-left:.5em;padding:.05em .55em;border-radius:999px;font-size:.8em;font-weight:600;color:#fff;background:#1F284B;vertical-align:middle}
 .tk .tk-perfil-infantil{background:#D78A1E}
+/* 0.9.0: comidas y tickets con QR */
+.tk .tk-cal-ev.tk-cal-comida{background:#771613}
+.tk-cal-ley .comida{background:#771613}
+.tk-ev.tk-ev-comida{border-left-color:#771613}
+.tk-modal .tk-pop.tk-ev-comida{border-top-color:#771613}
+.tk-ev-comida .tk-ev-tipo{color:#771613}
+.tk button.tk-ev.tk-ev-comida{border:1px solid #771613!important;border-left:5px solid #771613!important}
+.tk button.tk-ev.tk-ev-usado{opacity:.55}
+.tk .tk-cal-ev.tk-cal-ok{background:#2e7d32}
+.tk-ticket-qr{text-align:center;margin:.6em 0}
+.tk-ticket-qr .tk-qr-img{max-width:220px;margin:0 auto}
+.tk-ticket-qr .tk-qr-img svg{width:100%;height:auto}
+.tk-ticket-qr .tk-qr-img.usado{opacity:.25}
+#tk-socio .tk-entr-t{margin:1.5em 0 .6em;font-size:1.05em;color:#1F284B;text-align:left}
+.tk .tk-ident-sub{margin:-.3em 0 .8em;color:#646970;font-size:.9em}
+.tk .tk-ticket{display:flex;flex-direction:column;gap:.2em;border-radius:10px;padding:1em;margin-top:1em;color:#fff;text-align:center}
+.tk .tk-ticket strong{font-size:1.5em}
+.tk .tk-ticket.ok{background:#2e7d32}
+.tk .tk-ticket.err{background:#b32d2e}
+
+/* 0.9.0: móvil sin scroll lateral, márgenes mínimos y botones cómodos */
+.tk,.tk *{box-sizing:border-box}
+.tk{max-width:100%;overflow-wrap:anywhere}
+.tk img,.tk svg,.tk video{max-width:100%}
+@media (max-width:600px){
+  #tk-socio,#tk-terminal,.tk-login{padding-left:12px;padding-right:12px}
+  .tk .tk-row{flex-wrap:wrap}
+  .tk .tk-row>input{min-width:0;flex:1 1 100%}
+  .tk button,.tk .button{min-height:44px}
+  .tk .tk-cal-ev{min-height:0}
+  .tk-tabs{gap:4px}
+  .tk-tabs .tk-tab{flex:1 1 0;min-width:0;padding-left:.3em!important;padding-right:.3em!important;font-size:.9em}
+  .tk table{width:100%;table-layout:fixed}
+  .tk-hist td{word-break:break-word}
+  .tk-modal .tk-pop{width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto}
+  .tk .tk-term{grid-template-columns:1fr!important}
+  .tk .tk-socio-sel{flex-wrap:wrap}
+}
+@media (max-width:600px){
+  .tk-tabs .tk-tab{overflow-wrap:normal;word-break:keep-all;font-size:.8em;letter-spacing:-.01em}
+  /* Historial en móvil: fecha arriba; concepto, importe y saldo debajo */
+  .tk-hist,.tk-hist tbody{display:block}
+  .tk-hist tr{display:grid;grid-template-columns:1fr auto;gap:.15em .8em;padding:.6em .7em}
+  .tk-hist td{display:block;padding:0!important;white-space:normal!important}
+  .tk-hist td:first-child{grid-column:1/-1;font-size:.8em;color:#646970}
+  .tk-hist td:nth-child(2){grid-column:1;min-width:0}
+  .tk-hist td:nth-child(3){grid-column:2;grid-row:2;text-align:right}
+  .tk-hist td.tk-hsaldo{grid-column:2;text-align:right;font-size:.85em}
+  .tk .tk-pedido td:first-child{width:62%}
+  .tk .tk-pedido td:nth-child(2){width:18%;text-align:right}
+  .tk .tk-pedido td.tk-ops{width:20%;text-align:right}
+}
+@media (max-width:600px){.tk-hist td{border:0!important}.tk-hist tr+tr{border-top:1px solid #e3e5ea}}

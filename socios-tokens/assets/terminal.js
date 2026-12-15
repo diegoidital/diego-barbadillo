@@ -59,7 +59,7 @@
 
   /* Paso 1: identificar al socio con la pulsera, la tarjeta o el QR. */
   function pantallaSocio() {
-    var h = '<div class="tk-ident"><h3>Escanea la pulsera o el QR del socio</h3>' +
+    var h = '<div class="tk-ident"><h3>Escanea la pulsera o el QR del socio</h3><p class="tk-ident-sub">También valida los tickets de eventos y comidas.</p>' +
       '<div class="tk-row"><input id="tk-cod" placeholder="Código de pulsera o QR" style="flex:1" autocomplete="off"></div>' +
       '<div class="tk-row" style="margin-top:.5em">';
     if ('NDEFReader' in window) h += '<button id="tk-nfc">Leer pulsera (NFC)</button>';
@@ -120,11 +120,24 @@
   function consultar(codigo) {
     codigo = (codigo || '').trim();
     if (!codigo || ocupado) return;
+    if (/^TKE[0-9A-F]{24}$/i.test(codigo)) return validarEntrada(codigo);
     resultado('<div class="tk-msg">Buscando socio…</div>');
     api('/terminal/consultar', 'POST', { codigo: codigo }).then(function (s) {
       socio = { codigo: codigo, socio: s.socio, numero: s.numero, saldo: s.saldo, perfil: s.perfil || 'adulto' };
       carrito = {}; clave = null; aviso = ''; pintar();
     }).catch(function (e) { resultado('<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'); });
+  }
+
+  /* Ticket de un evento o de una comida: cada QR vale una sola vez. */
+  function validarEntrada(codigo) {
+    resultado('<div class="tk-msg">Comprobando ticket…</div>');
+    api('/terminal/entrada', 'POST', { codigo: codigo }).then(function (r) {
+      var que = r.tipo === 'comida' ? 'Comida' : 'Entrada';
+      aviso = r.valido
+        ? '<div class="tk-ticket ok"><strong>' + que + ' válida</strong><span>' + esc(r.evento) + '</span><span>' + esc(r.socio) + (r.perfil === 'infantil' ? ' · Infantil' : '') + '</span></div>'
+        : '<div class="tk-ticket err"><strong>' + que + ' no válida</strong><span>' + esc(r.motivo) + '</span><span>' + esc(r.evento) + ' · ' + esc(r.socio) + '</span></div>';
+      socio = null; pintar();
+    }).catch(function (e) { aviso = '<div class="tk-ticket err"><strong>Ticket no válido</strong><span>' + esc(e.message || 'Error') + '</span></div>'; socio = null; pintar(); });
   }
 
   /* Cobro. La misma clave se reutiliza en reintentos para no cobrar dos veces. */
