@@ -382,3 +382,6 @@
 .tk .tk-socio-sel{margin-top:1em}
 /* 0.9.4: pestaña Mis QR; cinco pestañas en el móvil */
 @media (max-width:600px){.tk-tabs .tk-tab{font-size:.72em;padding-left:.15em!important;padding-right:.15em!important}}
+/* 0.9.7: descargar QR */
+.tk-qr-dl{display:inline-block;margin:.5em auto 0;padding:.55em 1.1em;border:1px solid #1F284B;border-radius:6px;color:#1F284B!important;text-decoration:none!important;font-weight:600;min-height:44px;line-height:1.7}
+.tk-qr-dl-p{text-align:center;margin:.4em 0}

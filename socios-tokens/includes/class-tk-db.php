@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '10';
+	const VERSION = '11';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -102,6 +102,8 @@ class TK_DB {
 			user_id BIGINT UNSIGNED NOT NULL,
 			movimiento_id BIGINT UNSIGNED NULL,
 			codigo VARCHAR(40) NULL,
+			producto_id BIGINT UNSIGNED NULL,
+			titulo VARCHAR(120) NULL,
 			validado DATETIME NULL,
 			validado_por BIGINT UNSIGNED NULL,
 			creado DATETIME NOT NULL,
@@ -142,6 +144,32 @@ class TK_DB {
 		// Una vez: los Alcoholes, solo para adultos; el resto, para todos.
 		if ( (int) get_option( 'tk_db_version' ) < 8 ) {
 			$wpdb->query( 'UPDATE ' . self::t( 'productos' ) . " SET publico = IF(categoria = 'Alcoholes', 'adulto', 'ambos')" );
+		}
+
+		// Una vez: QR para las comidas ya cobradas en la barra antes de que existieran (sin devolver).
+		if ( (int) get_option( 'tk_db_version' ) < 11 ) {
+			$prods = array();
+			foreach ( $wpdb->get_results( 'SELECT id, nombre, categoria FROM ' . self::t( 'productos' ), ARRAY_A ) as $pr ) {
+				if ( tk_cat_ticket( $pr['categoria'] ) ) {
+					$prods[ (int) $pr['id'] ] = $pr['nombre'];
+				}
+			}
+			$tm = self::t( 'movimientos' );
+			$ti = self::t( 'inscripciones' );
+			if ( $prods ) {
+				foreach ( $wpdb->get_results( "SELECT id, user_id, detalle, creado FROM $tm WHERE tipo = 'cobro' AND clave_unica LIKE 'cobro-%'", ARRAY_A ) as $m ) {
+					if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $tm WHERE clave_unica = %s", 'devolucion-' . $m['id'] ) )
+						|| $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $ti WHERE movimiento_id = %d", $m['id'] ) ) ) {
+						continue;
+					}
+					foreach ( (array) json_decode( (string) $m['detalle'], true ) as $l ) {
+						$pid = (int) ( $l['id'] ?? 0 );
+						for ( $n = 0; isset( $prods[ $pid ] ) && $n < (int) $l['cantidad']; $n++ ) {
+							$wpdb->insert( $ti, array( 'evento_id' => 0, 'producto_id' => $pid, 'titulo' => $prods[ $pid ], 'user_id' => (int) $m['user_id'], 'movimiento_id' => (int) $m['id'], 'codigo' => TK_Calendario::nuevo_codigo(), 'creado' => $m['creado'] ) );
+						}
+					}
+				}
+			}
 		}
 
 		update_option( 'tk_db_version', self::VERSION );

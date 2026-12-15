@@ -148,6 +148,8 @@ class TK_Admin {
 				$orig    = array_map( 'sanitize_text_field', (array) ( $p['cat_orig'] ?? array() ) );
 				$pub     = (array) ( $p['cat_pub'] ?? array() );
 				$aplicar = (array) ( $p['cat_aplicar'] ?? array() );
+				$conqr   = (array) ( $p['cat_ticket'] ?? array() );
+				$tick    = array();
 				$lista   = array();
 				$mapa    = array();
 				foreach ( $nombres as $i => $n ) {
@@ -158,6 +160,7 @@ class TK_Admin {
 					$lista[]    = $n;
 					$v          = in_array( $pub[ $i ] ?? '', array( 'adulto', 'infantil', 'ambos' ), true ) ? $pub[ $i ] : 'ambos';
 					$mapa[ $n ] = $v;
+					$tick[ $n ] = ! empty( $conqr[ $i ] );
 					$o          = $orig[ $i ] ?? '';
 					if ( '' !== $o && $o !== $n ) { // renombrada: sus productos la siguen
 						$wpdb->update( $tp, array( 'categoria' => $n ), array( 'categoria' => $o ) );
@@ -169,7 +172,7 @@ class TK_Admin {
 				if ( ! $lista ) {
 					self::back( 'tk-categorias', 'Tiene que haber al menos una categoría.' );
 				}
-				update_option( 'tk_settings', array_merge( (array) get_option( 'tk_settings', array() ), array( 'categorias' => implode( ',', $lista ), 'cat_publico' => $mapa ) ) );
+				update_option( 'tk_settings', array_merge( (array) get_option( 'tk_settings', array() ), array( 'categorias' => implode( ',', $lista ), 'cat_publico' => $mapa, 'cat_ticket' => $tick ) ) );
 				self::back( 'tk-categorias', 'Categorías guardadas.' );
 				break;
 
@@ -310,7 +313,7 @@ class TK_Admin {
 		echo '<tr><th><label for="tk-precio">Precio (€)</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
 		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required onchange="var m=' . esc_attr( wp_json_encode( (object) tk_setting( 'cat_publico' ) ) ) . ';document.getElementById(\'tk-pub\').value=m[this.value]||\'ambos\'"><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías, su orden y a quién van por defecto se cambian en Productos → Categorías.</span></td></tr>';
 		echo '<tr><th><label for="tk-pub">Para</label></th><td><select id="tk-pub" name="publico">' . self::publico_opts( 'ambos' ) . '</select> <span class="description">Quién puede comprarlo. En el cobro solo salen los productos del perfil del socio.</span></td></tr>';
-		echo '<tr><th><label for="tk-ev">Ticket QR</label></th><td><select id="tk-ev" name="evento_id">' . self::ticket_opts( 0 ) . '</select> <span class="description">Para comidas y eventos: al cobrarlo en la barra, el socio recibe un QR por unidad en «Mis QR», que se valida al recoger la comida o al entrar. Las comidas se crean en Monedero → Calendario.</span></td></tr>';
+		echo '<tr><th><label for="tk-ev">Ticket QR</label></th><td><select id="tk-ev" name="evento_id">' . self::ticket_opts( 0 ) . '</select> <span class="description">Opcional. Los productos de categorías con «Ticket QR» (por ejemplo Comidas) ya dan un QR por unidad sin elegir nada. Vincúlalo a un evento del calendario solo si el QR debe valer únicamente ese día.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
 		echo '</form>';
@@ -421,12 +424,13 @@ class TK_Admin {
 		self::notice();
 		echo '<p class="description">El orden de esta lista es el de la carta en el cobro. «Para» es el valor que se pone solo al crear un producto de esa categoría.</p>';
 		self::form_open( 'categorias' );
-		echo '<table class="widefat striped tk-cats"><thead><tr><th style="width:5em">Orden</th><th>Nombre</th><th style="width:10em">Para (por defecto)</th><th>Productos</th><th></th></tr></thead><tbody>';
+		echo '<table class="widefat striped tk-cats"><thead><tr><th style="width:5em">Orden</th><th>Nombre</th><th style="width:10em">Para (por defecto)</th><th style="width:8em">Ticket QR</th><th>Productos</th><th></th></tr></thead><tbody>';
 		$fila = function ( $c, $i ) use ( $cuenta ) {
 			$n = $cuenta[ $c ] ?? 0;
 			return '<tr><td><button type="button" class="button button-small tk-up" aria-label="Subir">↑</button> <button type="button" class="button button-small tk-down" aria-label="Bajar">↓</button></td>'
 				. '<td><input type="hidden" name="cat_orig[]" value="' . esc_attr( $c ) . '"><input name="cat_nombre[]" class="regular-text" value="' . esc_attr( $c ) . '" placeholder="Nombre de la categoría"></td>'
 				. '<td><select name="cat_pub[]">' . self::publico_opts( '' === $c ? 'ambos' : tk_cat_publico( $c ) ) . '</select></td>'
+				. '<td><label><input type="checkbox" name="cat_ticket[' . $i . ']" value="1"' . checked( '' !== $c && tk_cat_ticket( $c ), true, false ) . '> Un QR por unidad</label></td>'
 				. '<td>' . ( $n ? $n . ' · <label><input type="checkbox" name="cat_aplicar[' . $i . ']" value="1"> Aplicar «Para» a sus ' . $n . ' productos</label>' : '—' ) . '</td>'
 				. '<td>' . ( $n ? '<span class="description">Con productos: no se puede quitar</span>' : '<button type="button" class="button-link-delete tk-del">Quitar</button>' ) . '</td></tr>';
 		};
@@ -442,9 +446,9 @@ class TK_Admin {
 (function () {
 	var tb = document.querySelector('.tk-cats tbody'), nueva = <?php echo wp_json_encode( $fila( '', 0 ) ); ?>;
 	function reindex() { // las casillas «Aplicar» van con su fila
-		tb.querySelectorAll('tr').forEach(function (tr, i) { var c = tr.querySelector('[name^="cat_aplicar"]'); if (c) c.name = 'cat_aplicar[' + i + ']'; });
+		tb.querySelectorAll('tr').forEach(function (tr, i) { var c = tr.querySelector('[name^="cat_aplicar"]'); if (c) c.name = 'cat_aplicar[' + i + ']'; tr.querySelector('[name^="cat_ticket"]').name = 'cat_ticket[' + i + ']'; });
 	}
-	document.getElementById('tk-cat-add').onclick = function () { tb.insertAdjacentHTML('beforeend', nueva); tb.lastElementChild.querySelector('[name="cat_nombre[]"]').focus(); };
+	document.getElementById('tk-cat-add').onclick = function () { tb.insertAdjacentHTML('beforeend', nueva); reindex(); tb.lastElementChild.querySelector('[name="cat_nombre[]"]').focus(); };
 	tb.addEventListener('click', function (e) {
 		var tr = e.target.closest('tr'); if (!tr) return;
 		if (e.target.classList.contains('tk-up') && tr.previousElementSibling) tb.insertBefore(tr, tr.previousElementSibling);

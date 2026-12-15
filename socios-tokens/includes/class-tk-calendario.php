@@ -150,11 +150,14 @@ class TK_Calendario {
 	public static function entradas() {
 		global $wpdb;
 		$rows = $wpdb->get_results( $wpdb->prepare(
-			'SELECT e.id, e.titulo, e.fecha, e.fecha_fin, e.hora, e.lugar, e.tipo, i.codigo, i.validado FROM ' . TK_DB::t( 'inscripciones' ) . ' i JOIN ' . TK_DB::t( 'eventos' ) . ' e ON e.id = i.evento_id WHERE i.user_id = %d AND COALESCE(e.fecha_fin, e.fecha) >= %s ORDER BY e.fecha, e.hora',
-			get_current_user_id(), current_time( 'Y-m-d' )
+			// Tickets de eventos (hasta que pasa el evento) y de productos de la carta (sin usar o usados hace menos de 2 días).
+			'SELECT i.evento_id AS id, COALESCE(e.titulo, i.titulo) AS titulo, e.fecha, e.fecha_fin, e.hora, e.lugar, COALESCE(e.tipo, \'comida\') AS tipo, i.codigo, i.validado, i.creado FROM ' . TK_DB::t( 'inscripciones' ) . ' i LEFT JOIN ' . TK_DB::t( 'eventos' ) . ' e ON e.id = i.evento_id WHERE i.user_id = %d AND ( ( e.id IS NOT NULL AND COALESCE(e.fecha_fin, e.fecha) >= %s ) OR ( e.id IS NULL AND ( i.validado IS NULL OR i.validado >= %s ) ) ) ORDER BY e.fecha IS NULL, e.fecha, e.hora, i.id',
+			get_current_user_id(), current_time( 'Y-m-d' ), gmdate( 'Y-m-d H:i:s', time() - 2 * DAY_IN_SECONDS )
 		), ARRAY_A );
 		foreach ( $rows as &$r ) {
 			$r['validado'] = $r['validado'] ? get_date_from_gmt( $r['validado'], 'd/m H:i' ) : null;
+			$r['comprado'] = get_date_from_gmt( $r['creado'], 'd/m H:i' );
+			unset( $r['creado'] );
 		}
 		return array( 'entradas' => $rows );
 	}
@@ -168,11 +171,11 @@ class TK_Calendario {
 		if ( ! $i ) {
 			return new WP_Error( 'tk_ticket', 'Este QR no corresponde a ninguna entrada.', array( 'status' => 404 ) );
 		}
-		$e    = self::evento( $i['evento_id'] );
+		$e    = $i['evento_id'] ? self::evento( $i['evento_id'] ) : null;
 		$u    = get_userdata( $i['user_id'] );
 		$base = array(
-			'evento' => $e ? $e['titulo'] : '',
-			'tipo'   => $e ? $e['tipo'] : '',
+			'evento' => $e ? $e['titulo'] : (string) $i['titulo'],
+			'tipo'   => $e ? $e['tipo'] : 'comida',
 			'fecha'  => $e ? $e['fecha'] : '',
 			'socio'  => $u ? $u->display_name : '',
 			'perfil' => tk_perfil( (int) $i['user_id'] ),

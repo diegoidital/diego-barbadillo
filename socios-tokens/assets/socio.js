@@ -18,6 +18,13 @@
   function clave() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9-]/gi, ''); }
 
   /* QR del código de pago, dibujado en el navegador (sin servicios externos). */
+  /* Imagen del QR para descargarla y guardarla en el móvil. */
+  function qrDescarga(texto, nombre) {
+    if (typeof qrcode !== 'function') return '';
+    var q = qrcode(0, 'M'); q.addData(texto); q.make();
+    return '<a class="tk-qr-dl" download="' + esc(nombre || 'qr') + '.gif" href="' + q.createDataURL(10, 4) + '">Descargar QR</a>';
+  }
+
   function qrSvg(texto) {
     if (typeof qrcode !== 'function') return '';
     var q = qrcode(0, 'M'); q.addData(texto); q.make();
@@ -66,7 +73,7 @@
 
     h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '>' +
       '<p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
-      '<p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
+      '<p class="tk-qr-dl-p">' + qrDescarga(TKS.qr, 'mi-qr-de-pago') + '</p><p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
     h += '<section class="tk-panel" data-panel="misqr"' + (tab === 'misqr' ? '' : ' hidden') + '><div id="tk-entr"></div></section>';
 
     h += '<section class="tk-panel" data-panel="historial"' + (tab === 'historial' ? '' : ' hidden') + '><table class="tk-hist"><tbody>';
@@ -99,7 +106,7 @@
     root.querySelector('#tk-libre-b').onclick = function () { var v = +root.querySelector('#tk-libre').value; if (v) recargar(v); };
     root.querySelector('#tk-qr-b').onclick = function () {
       if (!confirm('El código anterior dejará de funcionar. ¿Continuar?')) return;
-      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; root.querySelector('.tk-qr-img').innerHTML = qrSvg(r.qr); });
+      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; root.querySelector('.tk-qr-img').innerHTML = qrSvg(r.qr); root.querySelector('.tk-qr-dl-p').innerHTML = qrDescarga(r.qr, 'mi-qr-de-pago'); });
     };
   }
 
@@ -126,6 +133,7 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function fechaTxt(e, largo) {
+    if (!e.fecha) return e.comprado ? 'Comprada el ' + e.comprado : '';
     var o = largo ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' };
     var t = new Date(e.fecha + 'T12:00:00').toLocaleDateString('es-ES', o);
     if (e.fecha_fin) t += ' – ' + new Date(e.fecha_fin + 'T12:00:00').toLocaleDateString('es-ES', o);
@@ -144,7 +152,8 @@
     e.tickets.forEach(function (t, i) {
       h += '<div class="tk-ticket-qr">' + (n > 1 ? '<p class="tk-ticket-n">' + (e.tipo === 'comida' ? 'Comida ' : 'Entrada ') + (i + 1) + ' de ' + n + '</p>' : '') +
         (t.validado ? '<p class="tk-ev-tipo">Usado el ' + esc(t.validado) + '</p>' : '') +
-        '<div class="tk-qr-img' + (t.validado ? ' usado' : '') + '">' + qrSvg(t.codigo) + '</div></div>';
+        '<div class="tk-qr-img' + (t.validado ? ' usado' : '') + '">' + qrSvg(t.codigo) + '</div>' +
+        (t.validado ? '' : qrDescarga(t.codigo, (e.titulo || 'ticket').replace(/[^a-z0-9áéíóúñ]+/gi, '-') + (n > 1 ? '-' + (i + 1) : ''))) + '</div>';
     });
     return h;
   }
@@ -175,7 +184,7 @@
       '<p class="tk-pop-f">' + esc(fechaTxt(e, true)) + (e.hora ? ' · ' + esc(e.hora) : '') + '</p>' +
       (e.lugar ? '<p class="tk-ev-l">📍 ' + esc(e.lugar) + '</p>' : '') +
       (e.descripcion ? '<p class="tk-ev-d">' + esc(e.descripcion) + '</p>' : '') +
-      (apuntarse(e) ? '<p class="tk-pop-precio">' + esc(precioTxt(e)) + '</p>' : '') +
+      (apuntarse(e) && e.precio != null ? '<p class="tk-pop-precio">' + esc(precioTxt(e)) + '</p>' : '') +
       '<div class="tk-pop-msg"></div><div class="tk-pop-acc">' + acc + '</div></div>';
     document.body.appendChild(w);
     var msgBox = w.querySelector('.tk-pop-msg');

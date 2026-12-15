@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Socios Tokens
  * Description: Monedero de tokens para socios (1 token = 1 €): saldo, recargas (simuladas en la fase 1), cobros desde terminal y panel de administración.
- * Version: 0.9.6
+ * Version: 0.9.7
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Idital
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '0.9.6' );
+define( 'TK_VERSION', '0.9.7' );
 define( 'TK_FILE', __FILE__ );
 define( 'TK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL', plugin_dir_url( __FILE__ ) );
@@ -57,6 +57,7 @@ function tk_setting( $key ) {
 		'url_socios'      => '/area-de-socios/',
 		'url_camareros'   => '/camareros/',
 		'cat_publico'     => array( 'Alcoholes' => 'adulto' ), // «Para» por defecto de cada categoría
+		'cat_ticket'      => null, // categorías cuyos productos dan un QR por unidad (null: las que se llaman «Comida…»)
 	);
 	$opts = get_option( 'tk_settings', array() );
 	return isset( $opts[ $key ] ) ? $opts[ $key ] : $defaults[ $key ];
@@ -101,6 +102,12 @@ function tk_producto_permitido( $publico, $perfil ) {
 function tk_cat_publico( $cat ) {
 	$m = (array) tk_setting( 'cat_publico' );
 	return $m[ $cat ] ?? 'ambos';
+}
+
+/** ¿Los productos de esta categoría dan un ticket QR por unidad? */
+function tk_cat_ticket( $cat ) {
+	$m = tk_setting( 'cat_ticket' );
+	return is_array( $m ) ? ! empty( $m[ $cat ] ) : (bool) preg_match( '/^comida/i', (string) $cat );
 }
 
 function tk_categorias() {
