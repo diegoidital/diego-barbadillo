@@ -40,14 +40,15 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 ---
 
 ## Bloque 2 — Responsive (móvil/tablet; escritorio OK)
-- 🟡 `/kairon-adultos/`: el carrusel de testimonios no se recorta (página 673 px en móvil de 356 px útiles; 1.457 px en tablet) y se mueve de lado.
-- 🟡 Landing FUNDAE: la barra de admin y la franja de logos ensanchan a 426 px. (La barra de admin es el #1: fragmento limpio preparado, **pendiente de inyectar**.)
-- 🟡 `/certificacion-toeic/`: la tabla comparativa mide 420 px y se sale de pantalla.
-- 🟡 Header "0 Carrito" sobresale 17 px (scroll lateral en todas). En tablet se ven a la vez el menú de escritorio y la hamburguesa.
-- 🟡 Header: barra superior + header fijo de dos filas; enlaces de 21 px de alto; 30–58 objetivos táctiles por página por debajo de 32 px.
-- 🟡 WhatsApp y "Gestionar consentimiento" (236×50 px) fijos abajo tapan contenido.
-- 🟡/🔵 Páginas de servicio: H1 a 56 px en móvil (media pantalla). Home mide 23.894 px (~29 pantallas).
-- 🟡 Casi todas: 8 de 9 imágenes sin `srcset`; icono de WhatsApp es imagen de 2.555 px mostrada a 53 px.
+Los arreglos CSS van en el **"CSS adicional" del tema** (bloque con marcador `KAIRON-FIX`, vía `wp_update_custom_css_post`), reversible y sin tocar archivos PHP. Script: `/root/b2_css.php`. Backups: `/root/custom_css_backup_*.txt`.
+- ✅ **A — Scroll lateral global**: el culpable era la fila de enlaces legales del pie (icon-list **inline**, 402 px). Regla: `flex-wrap:wrap` en móvil. Verificado: lista 328 px, `docWidth=390` en home y toeic.
+- ✅ **C — `/certificacion-toeic/`** tabla de 420 px: `overflow-x:auto` en el contenedor de la tabla (`:has(table)`) + `min-width:100%` a la tabla. Verificado: contenedor deslizable (scrollW 420 > clientW 292), `docWidth=390`.
+- ✅ **D — `/kairon-adultos/`** carrusel de testimonios desbordaba a 740 px (contenedores flex sin recorte en la sección `982f781`) y arrastraba al banner: `overflow-x:hidden` en esa sección en móvil. Verificado: `docWidth=390`, testimonios apilados y completos (nada cortado).
+- 🟡 **E — Header/tipografías**: header fijo de dos filas; enlaces de 21 px; 30–58 objetivos táctiles < 32 px; H1 a 56 px en móvil; en tablet conviven menú de escritorio y hamburguesa. Pendiente (diseño). Nota: botón "Iniciar **sesion**" del tema sin tilde (→ "sesión").
+- 🟡 **F — Imágenes**: 8 de 9 sin `srcset`; icono de WhatsApp es imagen de 2.555 px mostrada a 53 px. Pendiente (rendimiento).
+- 🟡 **B — Landing FUNDAE** (aparte): la barra de admin de WordPress incrustada en el widget HTML ensancha a 426 px. Fragmento limpio preparado, **pendiente de inyectar** (al final del Bloque 2).
+- 🟡 WhatsApp y "Gestionar consentimiento" fijos abajo tapan contenido (pendiente, menor).
+- 🔵 Home mide 23.894 px (~29 pantallas) → longitud de página, a valorar con marketing/SEO.
 
 ### "Doble ancho" en móvil (era el antiguo #8)
 - **Causa raíz probada:** el banner de cookies de Complianz (modo **TCF/IAB**) se pinta en móvil como grid de 3 columnas (~226×3 = **740 px**) → infla el viewport y queda "pegado" (Chromium no lo recalcula salvo quitar el banner del DOM). El cambio center→bottom no lo arregla (en móvil ya es barra inferior) y se **revirtió** a `center`. Ningún parche CSS externo lo corrige de forma fiable.
