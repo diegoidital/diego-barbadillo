@@ -142,11 +142,6 @@ class TK_Rest {
 			return new WP_Error( 'tk_vacio', 'No hay productos que cobrar.', array( 'status' => 400 ) );
 		}
 
-		if ( 'simulado' !== tk_modo_recarga() ) {
-			// Un plugin de pago (TPV) prepara el pago y devuelve a dónde enviar al socio.
-			$r = apply_filters( 'tk_recarga_iniciar', null, get_current_user_id(), $importe );
-			return $r ?: new WP_Error( 'tk_modo', 'La recarga no está disponible ahora mismo.', array( 'status' => 503 ) );
-		}
 		$clave = sanitize_text_field( (string) $req->get_param( 'clave' ) );
 		if ( strlen( $clave ) < 8 ) {
 			return new WP_Error( 'tk_clave', 'Falta la clave de la operación.', array( 'status' => 400 ) );
@@ -223,6 +218,11 @@ class TK_Rest {
 		$max = (int) tk_setting( 'recarga_max' );
 		if ( $importe < $min || $importe > $max ) {
 			return new WP_Error( 'tk_importe', sprintf( 'La recarga debe estar entre %s y %s €.', tk_fmt( $min ), tk_fmt( $max ) ), array( 'status' => 400 ) );
+		}
+		if ( 'simulado' !== tk_modo_recarga() ) {
+			// Un plugin de pago (TPV) prepara el pago y devuelve a dónde enviar al socio.
+			$r = apply_filters( 'tk_recarga_iniciar', null, get_current_user_id(), $importe );
+			return $r ?: new WP_Error( 'tk_modo', 'La recarga no está disponible ahora mismo.', array( 'status' => 503 ) );
 		}
 		$clave = sanitize_text_field( (string) $req->get_param( 'clave' ) );
 		if ( strlen( $clave ) < 8 ) {

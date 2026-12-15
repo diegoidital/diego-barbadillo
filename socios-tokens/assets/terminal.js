@@ -166,6 +166,7 @@
     var items = carta().filter(function (p) { return carrito[p.id]; }).map(function (p) { return { id: p.id, cantidad: carrito[p.id] }; });
     var b = root.querySelector('#tk-cobrar'); b.disabled = true; b.textContent = 'Pagando…';
     api('/terminal/cobrar', 'POST', { codigo: socio.codigo, productos: items, clave: clave }).then(function (r) {
+      if (!r || !r.pagado) throw { message: 'El cobro no se ha completado. No se ha descontado nada.' };
       ocupado = false; carrito = {}; clave = null; socio = null; aviso = '';
       pagado = r; pintar();
     }).catch(function (e) {
