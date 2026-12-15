@@ -51,7 +51,7 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 
 ### "Doble ancho" en móvil (era el antiguo #8)
 - **Causa raíz probada:** el banner de cookies de Complianz (modo **TCF/IAB**) se pinta en móvil como grid de 3 columnas (~226×3 = **740 px**) → infla el viewport y queda "pegado" (Chromium no lo recalcula salvo quitar el banner del DOM). El cambio center→bottom no lo arregla (en móvil ya es barra inferior) y se **revirtió** a `center`. Ningún parche CSS externo lo corrige de forma fiable.
-- Complianz está **actualizado** (según cliente), así que la vía definitiva es **desactivar el modo TCF** del banner (no hay vendors TCF; se usa HubSpot/GTM) → el banner se pinta normal, sin la rejilla ancha. **Propuesto, pendiente de visto bueno** (afecta al consentimiento de todos). Backup posición: `/root/cmplz_banner_1_position_backup.txt`.
+- ✅ **RESUELTO (15 dic):** desactivado el modo TCF/IAB. Causa exacta: `cmplz_options['uses_ad_cookies_personalized']` = `'tcf'` (con `uses_ad_cookies='yes'`). Cambiado a `'no'` → `cmplz_tcf_active()` pasa de true a false. Verificado en iPhone: el documento mide **390px = viewport** (antes ~740). Backup completo de `cmplz_options`: `/root/cmplz_options_backup_20261215_094820.txt`. Reversible con `cmplz_tcf_off.php REVERT`. (El cambio center→bottom previo se había revertido; posición sigue `center`.)
 
 ---
 
