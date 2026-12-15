@@ -15,6 +15,35 @@
     }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); });
   }
 
+  /* Carrusel táctil: se desliza con el dedo; puntos y flechas para quien no deslice. */
+  function navSlides(n) {
+    var h = '<div class="tk-slide-nav"><button type="button" class="tk-slide-b" data-sl="-1" aria-label="Anterior">‹</button><span class="tk-dots">';
+    for (var i = 0; i < n; i++) h += '<i' + (i ? '' : ' class="on"') + '></i>';
+    return h + '</span><button type="button" class="tk-slide-b" data-sl="1" aria-label="Siguiente">›</button></div>';
+  }
+  function slider(w) {
+    var sl = w.querySelector('.tk-slide'); if (!sl) return;
+    var dots = w.querySelectorAll('.tk-dots i');
+    function paso() { var c = sl.children[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(sl).columnGap) || 0) : sl.clientWidth; }
+    sl.addEventListener('scroll', function () {
+      var k = Math.round(sl.scrollLeft / paso());
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+    }, { passive: true });
+    w.querySelectorAll('[data-sl]').forEach(function (b) {
+      b.onclick = function () { sl.scrollBy({ left: +b.dataset.sl * paso(), behavior: 'smooth' }); };
+    });
+  }
+  /* Deslizar a izquierda o derecha sobre un elemento (p. ej. cambiar de mes). */
+  function swipe(el, fn) {
+    var x0 = null, y0 = 0;
+    el.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', function (ev) {
+      if (x0 === null) return;
+      var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) fn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   function clave() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9-]/gi, ''); }
 
   /* QR del código de pago, dibujado en el navegador (sin servicios externos). */
@@ -23,6 +52,15 @@
     if (typeof qrcode !== 'function') return '';
     var q = qrcode(0, 'M'); q.addData(texto); q.make();
     return '<a class="tk-qr-dl" download="' + esc(nombre || 'qr') + '.gif" href="' + q.createDataURL(10, 4) + '">Descargar QR</a>';
+  }
+
+  /* Botones para guardar el QR en Apple Wallet o Google Wallet (plugin aparte). */
+  function walletHtml(codigo) {
+    var w = TKS.wallet; if (!w || !(w.apple || w.google)) return '';
+    var q = '?_wpnonce=' + encodeURIComponent(TKS.nonce), h = '<p class="tk-wallet">';
+    if (w.apple) h += '<a href="' + w.url + '/apple/' + encodeURIComponent(codigo) + q + '">Añadir a Apple Wallet</a>';
+    if (w.google) h += '<a href="' + w.url + '/google/' + encodeURIComponent(codigo) + q + '" target="_blank" rel="noopener">Añadir a Google Wallet</a>';
+    return h + '</p>';
   }
 
   function qrSvg(texto) {
@@ -77,7 +115,7 @@
 
     h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '>' +
       '<p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
-      '<p class="tk-qr-dl-p">' + qrDescarga(TKS.qr, 'mi-qr-de-pago') + '</p><p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
+      '<p class="tk-qr-dl-p">' + qrDescarga(TKS.qr, 'mi-qr-de-pago') + '</p><div class="tk-wal-p">' + walletHtml(TKS.qr) + '</div><p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
     h += '<section class="tk-panel" data-panel="misqr"' + (tab === 'misqr' ? '' : ' hidden') + '><div id="tk-entr"></div></section>';
 
     h += '<section class="tk-panel" data-panel="historial"' + (tab === 'historial' ? '' : ' hidden') + '><table class="tk-hist"><tbody>';
@@ -110,7 +148,7 @@
     root.querySelector('#tk-libre-b').onclick = function () { var v = +root.querySelector('#tk-libre').value; if (v) recargar(v); };
     root.querySelector('#tk-qr-b').onclick = function () {
       if (!confirm('El código anterior dejará de funcionar. ¿Continuar?')) return;
-      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; root.querySelector('.tk-qr-img').innerHTML = qrSvg(r.qr); root.querySelector('.tk-qr-dl-p').innerHTML = qrDescarga(r.qr, 'mi-qr-de-pago'); });
+      api('/socio/qr/regenerar', 'POST').then(function (r) { TKS.qr = r.qr; root.querySelector('.tk-qr-big').textContent = r.qr; root.querySelector('.tk-qr-img').innerHTML = qrSvg(r.qr); root.querySelector('.tk-qr-dl-p').innerHTML = qrDescarga(r.qr, 'mi-qr-de-pago'); root.querySelector('.tk-wal-p').innerHTML = walletHtml(r.qr); });
     };
   }
 
@@ -158,14 +196,10 @@
       h += '<div class="tk-ticket-qr">' + (n > 1 ? '<p class="tk-ticket-n">' + (i + 1) + ' de ' + n + '</p>' : '') +
         (t.validado ? '<p class="tk-ev-tipo">Usado el ' + esc(t.validado) + '</p>' : '') +
         '<div class="tk-qr-img' + (t.validado ? ' usado' : '') + '">' + qrSvg(t.codigo) + '</div>' +
-        (t.validado ? '' : qrDescarga(t.codigo, (e.titulo || 'ticket').replace(/[^a-z0-9áéíóúñ]+/gi, '-') + (n > 1 ? '-' + (i + 1) : ''))) + '</div>';
+        (t.validado ? '' : qrDescarga(t.codigo, (e.titulo || 'ticket').replace(/[^a-z0-9áéíóúñ]+/gi, '-') + (n > 1 ? '-' + (i + 1) : '')) + walletHtml(t.codigo)) + '</div>';
     });
     h += '</div>';
-    if (n > 1) {
-      h += '<div class="tk-slide-nav"><button type="button" class="tk-slide-b" data-sl="-1" aria-label="Anterior">‹</button><span class="tk-dots">';
-      for (var i = 0; i < n; i++) h += '<i' + (i ? '' : ' class="on"') + '></i>';
-      h += '</span><button type="button" class="tk-slide-b" data-sl="1" aria-label="Siguiente">›</button></div>';
-    }
+    if (n > 1) h += navSlides(n);
     return h;
   }
   function comprarHtml(e, otra) {
@@ -211,17 +245,7 @@
         ap.textContent = 'Comprar por ' + fmt(e.precio * cant) + ' €';
       };
     });
-    var sl = w.querySelector('.tk-slide');
-    if (sl) {
-      var dots = w.querySelectorAll('.tk-dots i');
-      sl.addEventListener('scroll', function () {
-        var k = Math.round(sl.scrollLeft / sl.clientWidth);
-        dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
-      }, { passive: true });
-      w.querySelectorAll('[data-sl]').forEach(function (b) {
-        b.onclick = function () { sl.scrollBy({ left: +b.dataset.sl * sl.clientWidth, behavior: 'smooth' }); };
-      });
-    }
+    slider(w);
     var claveCompra = clave(); // la misma en reintentos: no se cobra dos veces
     if (ap) ap.onclick = function () {
       var importe = e.precio * (e.tipo === 'comida' ? cant : 1);
@@ -298,6 +322,25 @@
       box.querySelectorAll('[data-cm]').forEach(function (b) {
         b.onclick = function () { calM += +b.dataset.cm; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } calendario(); };
       });
+      // En el móvil los eventos son puntos: se toca el día entero.
+      box.querySelectorAll('.tk-cal td').forEach(function (td) {
+        var evs = td.querySelectorAll('[data-ev]'); if (!evs.length) return;
+        td.classList.add('tk-cal-con');
+        td.onclick = function (ev) {
+          if (window.innerWidth > 600 && ev.target.closest('[data-ev]')) return;
+          ev.stopPropagation();
+          if (evs.length === 1) return popup(porId[evs[0].dataset.ev]);
+          var w = document.createElement('div'); w.className = 'tk tk-modal';
+          w.innerHTML = '<div class="tk-pop" role="dialog" aria-modal="true"><button type="button" class="tk-pop-x" aria-label="Cerrar">×</button><h3>' + esc(td.querySelector('.tk-cal-n').textContent) + ' de ' + MESES[calM - 1].toLowerCase() + '</h3>' +
+            Array.prototype.map.call(evs, function (b) { var e = porId[b.dataset.ev]; return '<button type="button" class="tk-ev tk-ev-' + clase(e) + (e.inscrito ? ' tk-ev-ok' : '') + '" data-dia="' + e.id + '"><span class="tk-ev-c"><strong>' + (e.inscrito ? '<span class="tk-tick">✓</span> ' : '') + esc(e.titulo) + '</strong>' + (e.hora ? '<span class="tk-ev-tipo">' + esc(e.hora) + '</span>' : '') + '</span></button>'; }).join('') + '</div>';
+          cerrarPopup(); document.body.appendChild(w);
+          w.onclick = function (x) { if (x.target === w) cerrarPopup(); };
+          w.querySelector('.tk-pop-x').onclick = cerrarPopup;
+          w.querySelectorAll('[data-dia]').forEach(function (b) { b.onclick = function () { popup(porId[b.dataset.dia]); }; });
+        };
+      });
+      var tabla = box.querySelector('.tk-cal');
+      if (tabla) swipe(tabla, function (d) { calM += d; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } calendario(); });
       box.querySelectorAll('[data-filtro]').forEach(function (b) {
         b.onclick = function () { filtro = b.dataset.filtro && filtro !== b.dataset.filtro ? b.dataset.filtro : null; calendario(); };
       });
@@ -311,7 +354,7 @@
     var box = root.querySelector('#tk-com'); if (!box) return;
     api('/socio/comidas').then(function (r) {
       if (!r.comidas.length) { box.innerHTML = on('calendario') ? '' : '<p class="tk-cal-vacio">Ahora mismo no hay comidas a la venta.</p>'; return; }
-      var h = '<h3 class="tk-com-t">Comidas</h3><div class="tk-com">';
+      var h = '<h3 class="tk-com-t">Comidas</h3><div class="tk-com tk-slide">';
       r.comidas.forEach(function (c) {
         var n = Math.min(comCant[c.id] || 1, Math.max(c.max, 1));
         h += '<div class="tk-com-i" data-c="' + c.id + '"><div class="tk-com-cab"><strong>' + esc(c.nombre) + '</strong><span>' + fmt(c.precio) + ' €</span></div>' +
@@ -321,7 +364,8 @@
             : '<p class="tk-ev-tipo">Ya tienes el máximo de esta comida.</p>') +
           '<div class="tk-pop-msg"></div></div>';
       });
-      box.innerHTML = h + '</div>';
+      box.innerHTML = h + '</div>' + (r.comidas.length > 1 ? '<div class="tk-solo-movil">' + navSlides(r.comidas.length) + '</div>' : '');
+      slider(box);
       r.comidas.forEach(function (c) {
         var el = box.querySelector('[data-c="' + c.id + '"]'), clv = clave();
         el.querySelectorAll('[data-cc]').forEach(function (b) {

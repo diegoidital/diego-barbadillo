@@ -411,3 +411,24 @@
 .tk .tk-cant button:hover,.tk .tk-cant button:focus,.tk .tk-cant button:active,
 .tk .tk-slide-nav button:hover,.tk .tk-slide-nav button:focus,.tk .tk-slide-nav button:active,
 #tk-socio .tk-cant button:hover,#tk-socio .tk-cant button:focus,#tk-socio .tk-cant button:active{background:#1F284B!important;color:#fff!important;border-color:#1F284B!important;outline:none}
+/* 0.10.0: uso táctil */
+.tk button,.tk a,.tk input,.tk select,.tk-modal button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,40,75,.15)}
+.tk-cal{touch-action:pan-y}
+.tk-solo-movil{display:none}
+@media (max-width:600px){
+  /* Comidas: una tarjeta por pantalla, se pasan deslizando */
+  #tk-socio .tk-com{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:.4em;padding-bottom:2px}
+  #tk-socio .tk-com .tk-com-i{flex:0 0 88%;scroll-snap-align:start}
+  #tk-socio .tk-com:has(> .tk-com-i:only-child) .tk-com-i{flex-basis:100%}
+  .tk-solo-movil{display:block;margin-bottom:1.2em}
+  .tk-cal-ayuda{display:block}
+}
+.tk-wallet{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;margin:.6em 0}
+.tk-wallet a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1em;border-radius:8px;background:#000;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:.9em}
+/* 0.10.0: zonas táctiles de al menos 40px */
+#tk-socio .tk-link{display:inline-flex!important;align-items:center;min-height:40px!important;padding:0 .4em!important;margin:-10px 0}
+.tk-cal-nav button{min-width:44px;min-height:44px}
+.tk .tk-x,.tk .tk-menos{min-width:36px}
+.tk-login input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+.tk-login-olv{display:inline-block;padding:10px 0}
+@media (max-width:600px){ .tk-cal td.tk-cal-con{cursor:pointer} .tk-cal td.tk-cal-con:active{background:#eef0f6} }
