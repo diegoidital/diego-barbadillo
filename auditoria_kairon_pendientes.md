@@ -72,8 +72,24 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 
 ---
 
-## Bloque 4 — Ortografía (texto; cambios en widgets de Elementor)
-Tabla "pone → debe poner". Pendiente de aplicar (🟡). Cambios de texto, bajo riesgo, con copia de seguridad del `_elementor_data` de cada página antes de tocar.
+## Bloque 4 — Ortografía (texto; cambios en widgets de Elementor) — ✅ APLICADO (15 dic)
+- ✅ **29 correcciones** en 9 páginas (backups `/root/elem_<id>_b4_20261215_093754.json`). Verificado en vivo (todas limpias). Detalle aplicado:
+  - preguntas-frecuentes: será/tendré/algún/¿Cómo (x2)/¡Sí!/dirás.
+  - faqs-clases-online, empresas, landing-english: "el el tratamiento" → "el tratamiento".
+  - empresas: "el **inglés** que usas", "trabajar tu **inglés**" (eran "francés"; corrección de contenido marcada por la auditoría).
+  - kairon-adultos: se adapta a ti / confirmación / Tú tienes el control / Contraté los servicios.
+  - quienes-somos: Contraté los servicios.
+  - kairon-kids: "formación **continua**" (adjetivo, sin tilde; la tabla decía "continúa" que es el verbo) · "**del** área" (x2).
+  - kairon-empresas: expande **tus** objetivos / infografía / saber **cómo** funciona.
+  - aviso-legal: terceros / en la red / se reserva el derecho / kaironenglish.com → kaironparticular.com (x3).
+- ✅ Menú WP: el ítem ya era "**Francés**" con tilde (22287). Nada que tocar.
+- ✅ Dominio antiguo en **páginas legales** (lo aprobado "Sí, en todas"): kaironenglish.com → kaironparticular.com en aviso-legal, cookies, devoluciones y plantillas legales (6984, 22145). 45 reemplazos (`_elementor_data` + `post_content`). Backups `*_dom_20261215_094219.*`. Verificado en vivo.
+- ⚪ `/quienes-somos/`: los 3 testimonios firmados como "Ángela Piedrola" → poner el nombre real de cada alumno. **Decisión de contenido del cliente** (nombres reales).
+- 🟡 **Dominio antiguo en el BLOG**: `kaironenglish.com` aparece en ~122 entradas (menciones/enlaces antiguos). **No tocado** (fuera del alcance aprobado, que eran las legales). Tarea aparte: barrido de enlaces/menciones del dominio antiguo en el blog.
+
+---
+
+### (Histórico) Tabla original "pone → debe poner"
 
 | Dónde | Pone | Debe poner |
 |---|---|---|
