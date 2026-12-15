@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '9';
+	const VERSION = '10';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -64,6 +64,7 @@ class TK_DB {
 			precio BIGINT NOT NULL,
 			categoria VARCHAR(60) NULL,
 			publico VARCHAR(10) NOT NULL DEFAULT 'ambos',
+			evento_id BIGINT UNSIGNED NULL,
 			activo TINYINT(1) NOT NULL DEFAULT 1,
 			orden INT NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id)

@@ -122,13 +122,14 @@ class TK_Rest {
 		$perfil = tk_perfil( $id['user_id'] );
 		$total  = 0;
 		$lineas = array();
+		$tickets = array(); // productos vinculados a una comida o evento: un QR por unidad
 		foreach ( $items as $it ) {
 			$pid = isset( $it['id'] ) ? (int) $it['id'] : 0;
 			$qty = isset( $it['cantidad'] ) ? (int) $it['cantidad'] : 0;
 			if ( $pid <= 0 || $qty <= 0 || $qty > 100 ) {
 				continue;
 			}
-			$p = $wpdb->get_row( $wpdb->prepare( 'SELECT id, nombre, precio, publico FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d AND activo = 1', $pid ), ARRAY_A );
+			$p = $wpdb->get_row( $wpdb->prepare( 'SELECT id, nombre, precio, publico, evento_id FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d AND activo = 1', $pid ), ARRAY_A );
 			if ( ! $p ) {
 				return new WP_Error( 'tk_producto', 'Producto no disponible.', array( 'status' => 400 ) );
 			}
@@ -137,6 +138,9 @@ class TK_Rest {
 			}
 			$total   += (int) $p['precio'] * $qty;
 			$lineas[] = array( 'id' => (int) $p['id'], 'nombre' => $p['nombre'], 'precio' => (int) $p['precio'], 'cantidad' => $qty );
+			if ( $p['evento_id'] ) {
+				$tickets[] = array( (int) $p['evento_id'], $qty );
+			}
 		}
 		if ( $total <= 0 ) {
 			return new WP_Error( 'tk_vacio', 'No hay productos que cobrar.', array( 'status' => 400 ) );
@@ -160,6 +164,13 @@ class TK_Rest {
 		) );
 		if ( is_wp_error( $mov ) ) {
 			return $mov;
+		}
+		if ( empty( $mov['repetido'] ) ) {
+			foreach ( $tickets as $tk ) {
+				for ( $n = 0; $n < $tk[1]; $n++ ) {
+					$wpdb->insert( TK_DB::t( 'inscripciones' ), array( 'evento_id' => $tk[0], 'user_id' => $id['user_id'], 'movimiento_id' => (int) $mov['id'], 'codigo' => TK_Calendario::nuevo_codigo(), 'creado' => current_time( 'mysql', true ) ) );
+				}
+			}
 		}
 
 		return array_merge( self::member_summary( $id['user_id'] ), array(
