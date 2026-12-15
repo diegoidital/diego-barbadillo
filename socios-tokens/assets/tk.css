@@ -288,3 +288,12 @@
 #tk-socio .tk-qr-gen{text-align:center}
 #tk-socio .tk-qr-gen small{display:block;margin-top:.4em}
 .tk .tk-cat{font-size:.85em}
+/* 0.8.0: primero el socio, luego la carta */
+.tk .tk-ident{max-width:520px;margin:1.5em auto;text-align:center}
+.tk .tk-ident h3{color:#1F284B}
+.tk .tk-ident .tk-row{justify-content:center;gap:.5em;flex-wrap:wrap}
+.tk .tk-ident #tk-cod{font-size:1.2em;padding:.6em;text-align:center}
+.tk .tk-socio-sel{display:flex;justify-content:space-between;align-items:flex-start;gap:.8em;border:1px solid #1F284B;border-radius:8px;padding:.7em .9em;margin-bottom:1em;line-height:1.5}
+.tk .tk-socio-sel button{flex-shrink:0}
+.tk .tk-perfil{display:inline-block;margin-left:.5em;padding:.05em .55em;border-radius:999px;font-size:.8em;font-weight:600;color:#fff;background:#1F284B;vertical-align:middle}
+.tk .tk-perfil-infantil{background:#D78A1E}

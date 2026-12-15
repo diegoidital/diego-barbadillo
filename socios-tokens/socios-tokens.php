@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Socios Tokens
  * Description: Monedero de tokens para socios (1 token = 1 €): saldo, recargas (simuladas en la fase 1), cobros desde terminal y panel de administración.
- * Version: 0.7.6
+ * Version: 0.8.0
  * Requires PHP: 7.4
  * Requires at least: 6.0
  * Author: Idital
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TK_VERSION', '0.7.6' );
+define( 'TK_VERSION', '0.8.0' );
 define( 'TK_FILE', __FILE__ );
 define( 'TK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TK_URL', plugin_dir_url( __FILE__ ) );
@@ -21,6 +21,7 @@ require_once TK_DIR . 'includes/class-tk-ledger.php';
 require_once TK_DIR . 'includes/class-tk-members.php';
 require_once TK_DIR . 'includes/class-tk-rest.php';
 require_once TK_DIR . 'includes/class-tk-admin.php';
+require_once TK_DIR . 'includes/class-tk-informes.php';
 require_once TK_DIR . 'includes/class-tk-import.php';
 require_once TK_DIR . 'includes/class-tk-acceso.php';
 require_once TK_DIR . 'includes/class-tk-login.php';
@@ -35,6 +36,7 @@ add_action( 'plugins_loaded', function () {
 	}
 	TK_Rest::init();
 	TK_Admin::init();
+	TK_Informes::init();
 	TK_Acceso::init();
 	TK_Login::init();
 	TK_Calendario::init();
@@ -78,6 +80,22 @@ function tk_fmt( $cents ) {
 }
 
 /** Categorías de productos para el desplegable. */
+/** Roles que cuentan como socio (con saldo y área de socio). */
+function tk_roles_socio() {
+	return array( 'tk_socio', 'tk_socio_infantil', 'tk_sin_asignar' );
+}
+
+/** Perfil del socio para la carta: 'infantil' o 'adulto'. */
+function tk_perfil( $user_id ) {
+	$u = get_userdata( $user_id );
+	return ( $u && in_array( 'tk_socio_infantil', (array) $u->roles, true ) ) ? 'infantil' : 'adulto';
+}
+
+/** ¿Puede ese perfil comprar un producto con este público (adulto, infantil, ambos)? */
+function tk_producto_permitido( $publico, $perfil ) {
+	return 'ambos' === $publico || '' === (string) $publico || $publico === $perfil;
+}
+
 function tk_categorias() {
 	return array_values( array_filter( array_map( 'trim', explode( ',', (string) tk_setting( 'categorias' ) ) ) ) );
 }

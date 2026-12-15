@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '6';
+	const VERSION = '7';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -63,6 +63,7 @@ class TK_DB {
 			nombre VARCHAR(120) NOT NULL,
 			precio BIGINT NOT NULL,
 			categoria VARCHAR(60) NULL,
+			publico VARCHAR(10) NOT NULL DEFAULT 'ambos',
 			activo TINYINT(1) NOT NULL DEFAULT 1,
 			orden INT NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id)
@@ -109,8 +110,10 @@ class TK_DB {
 		// Roles: «Socio» (ve su saldo) y «Camarero» (usa el terminal). Se recrean para actualizar el nombre.
 		remove_role( 'tk_operador' );
 		add_role( 'tk_operador', 'Camarero', array( 'read' => true, 'tk_cobrar' => true ) );
-		if ( ! get_role( 'tk_socio' ) ) {
-			add_role( 'tk_socio', 'Socio', array( 'read' => true ) );
+		remove_role( 'tk_socio' ); // se recrea para renombrarlo; los usuarios conservan el rol
+		add_role( 'tk_socio', 'Socio adulto', array( 'read' => true ) );
+		if ( ! get_role( 'tk_socio_infantil' ) ) {
+			add_role( 'tk_socio_infantil', 'Socio infantil', array( 'read' => true ) );
 		}
 		if ( ! get_role( 'tk_sin_asignar' ) ) {
 			add_role( 'tk_sin_asignar', 'Sin asignar', array( 'read' => true ) );

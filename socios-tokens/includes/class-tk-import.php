@@ -175,7 +175,7 @@ class TK_Import {
 					$u->remove_role( 'tk_sin_asignar' ); // pasa a socio
 					$roles = array_diff( $roles, array( 'tk_sin_asignar' ) );
 				}
-				if ( ! array_intersect( array( 'administrator', 'tk_operador', 'tk_socio', 'tk_sin_asignar' ), $roles ) ) {
+				if ( ! array_intersect( array( 'administrator', 'tk_operador', 'tk_socio', 'tk_socio_infantil', 'tk_sin_asignar' ), $roles ) ) {
 					$u->add_role( $rol );
 				}
 			}

@@ -86,7 +86,7 @@ class TK_Rest {
 
 	public static function catalog() {
 		global $wpdb;
-		$rows = $wpdb->get_results( 'SELECT id, nombre, precio, categoria FROM ' . TK_DB::t( 'productos' ) . ' WHERE activo = 1 ORDER BY categoria, orden, nombre', ARRAY_A );
+		$rows = $wpdb->get_results( 'SELECT id, nombre, precio, categoria, publico FROM ' . TK_DB::t( 'productos' ) . ' WHERE activo = 1 ORDER BY categoria, orden, nombre', ARRAY_A );
 		foreach ( $rows as &$r ) {
 			$r['id']     = (int) $r['id'];
 			$r['precio'] = (int) $r['precio'];
@@ -100,6 +100,7 @@ class TK_Rest {
 			'socio'  => $u ? $u->display_name : '',
 			'numero' => (string) get_user_meta( $user_id, 'tk_numero_socio', true ),
 			'saldo'  => TK_Ledger::balance( $user_id ),
+			'perfil' => tk_perfil( $user_id ),
 		);
 	}
 
@@ -117,8 +118,9 @@ class TK_Rest {
 		}
 
 		// El precio lo pone siempre el servidor, nunca el terminal.
-		$items = (array) $req->get_param( 'productos' );
-		$total = 0;
+		$items  = (array) $req->get_param( 'productos' );
+		$perfil = tk_perfil( $id['user_id'] );
+		$total  = 0;
 		$lineas = array();
 		foreach ( $items as $it ) {
 			$pid = isset( $it['id'] ) ? (int) $it['id'] : 0;
@@ -126,9 +128,12 @@ class TK_Rest {
 			if ( $pid <= 0 || $qty <= 0 || $qty > 100 ) {
 				continue;
 			}
-			$p = $wpdb->get_row( $wpdb->prepare( 'SELECT id, nombre, precio FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d AND activo = 1', $pid ), ARRAY_A );
+			$p = $wpdb->get_row( $wpdb->prepare( 'SELECT id, nombre, precio, publico FROM ' . TK_DB::t( 'productos' ) . ' WHERE id = %d AND activo = 1', $pid ), ARRAY_A );
 			if ( ! $p ) {
 				return new WP_Error( 'tk_producto', 'Producto no disponible.', array( 'status' => 400 ) );
+			}
+			if ( ! tk_producto_permitido( $p['publico'], $perfil ) ) {
+				return new WP_Error( 'tk_producto', '«' . $p['nombre'] . '» no está disponible para socios ' . ( 'infantil' === $perfil ? 'infantiles' : 'adultos' ) . '.', array( 'status' => 400 ) );
 			}
 			$total   += (int) $p['precio'] * $qty;
 			$lineas[] = array( 'id' => (int) $p['id'], 'nombre' => $p['nombre'], 'precio' => (int) $p['precio'], 'cantidad' => $qty );

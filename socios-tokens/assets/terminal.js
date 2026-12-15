@@ -9,7 +9,7 @@
   var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false,
-    codigoSocio = '', consultado = false; // se conservan al cambiar el pedido
+    socio = null, aviso = ''; // socio identificado: { codigo, socio, numero, saldo, perfil }
 
   function api(path, method, body) {
     return fetch(TKT.api + path, {
@@ -19,23 +19,68 @@
     }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); });
   }
   function nuevaClave() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9-]/gi, ''); }
-  function total() { return productos.reduce(function (s, p) { return s + (carrito[p.id] || 0) * p.precio; }, 0); }
+  function permitido(p) { return !socio || !p.publico || p.publico === 'ambos' || p.publico === socio.perfil; }
+  function carta() { return productos.filter(permitido); }
+  function total() { return carta().reduce(function (s, p) { return s + (carrito[p.id] || 0) * p.precio; }, 0); }
 
   var abiertas = {}; // categorías desplegadas: se mantienen al añadir productos
 
   function pintar() {
     var h = '<div class="tk-opbar"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno" title="Resumen de lo cobrado por este operador desde que abrió la página">Cierre de turno</button></div>';
-    h += '<div class="tk-term"><div class="tk-carta">';
-    // Agrupar por categoría, en el orden de Monedero → Ajustes.
+    h += socio ? pantallaCarta() : pantallaSocio();
+    root.innerHTML = h;
+    root.querySelector('#tk-turno').onclick = turno;
+    if (!socio) {
+      var cod = root.querySelector('#tk-cod');
+      root.querySelector('#tk-ident').onclick = function () { consultar(cod.value); };
+      cod.onkeydown = function (e) { if (e.key === 'Enter') consultar(this.value); };
+      var nfc = root.querySelector('#tk-nfc'); if (nfc) nfc.onclick = leerNFC;
+      var cam = root.querySelector('#tk-cam'); if (cam) cam.onclick = escanear;
+      cod.focus();
+      return;
+    }
+    root.querySelectorAll('.tk-cat').forEach(function (b) {
+      b.onclick = function () {
+        var c = b.dataset.cat, g = b.nextElementSibling;
+        abiertas[c] = !abiertas[c];
+        g.hidden = !abiertas[c];
+        b.classList.toggle('abierta', abiertas[c]);
+        b.setAttribute('aria-expanded', abiertas[c]);
+      };
+    });
+    root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.p] = (carrito[b.dataset.p] || 0) + 1; clave = null; aviso = ''; pintar(); }; });
+    root.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.m]--; clave = null; pintar(); }; });
+    root.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { delete carrito[b.dataset.q]; clave = null; pintar(); }; });
+    var limpiar = root.querySelector('#tk-limpiar');
+    if (limpiar) limpiar.onclick = function () { carrito = {}; clave = null; pintar(); };
+    root.querySelector('#tk-otro').onclick = function () { socio = null; carrito = {}; clave = null; aviso = ''; pintar(); };
+    root.querySelector('#tk-cobrar').onclick = cobrar;
+  }
+
+  /* Paso 1: identificar al socio con la pulsera, la tarjeta o el QR. */
+  function pantallaSocio() {
+    var h = '<div class="tk-ident"><h3>Escanea la pulsera o el QR del socio</h3>' +
+      '<div class="tk-row"><input id="tk-cod" placeholder="Código de pulsera o QR" style="flex:1" autocomplete="off"></div>' +
+      '<div class="tk-row" style="margin-top:.5em">';
+    if ('NDEFReader' in window) h += '<button id="tk-nfc">Leer pulsera (NFC)</button>';
+    if ('BarcodeDetector' in window && navigator.mediaDevices) h += '<button id="tk-cam">Escanear QR</button>';
+    h += '<button class="tk-pri" id="tk-ident">Continuar</button></div><video id="tk-video" hidden playsinline></video>' +
+      '<div id="tk-res">' + aviso + '</div></div>';
+    return h;
+  }
+
+  /* Paso 2: carta del perfil del socio, pedido y cobro. */
+  function pantallaCarta() {
+    var lista = carta(), t = total(), falta = t - socio.saldo;
+    var h = '<div class="tk-term"><div class="tk-carta">';
     var grupos = {}, orden = (TKT.categorias || []).slice();
-    productos.forEach(function (p) {
+    lista.forEach(function (p) {
       var c = p.categoria || 'Otros';
       if (!grupos[c]) { grupos[c] = []; if (orden.indexOf(c) < 0) orden.push(c); }
       grupos[c].push(p);
     });
     orden.forEach(function (c) {
       if (!grupos[c]) return;
-      var enPedido = grupos[c].reduce(function (s, p) { return s + (carrito[p.id] || 0); }, 0);
       var abierta = !!abiertas[c];
       h += '<button type="button" class="tk-cat' + (abierta ? ' abierta' : '') + '" data-cat="' + esc(c) + '" aria-expanded="' + abierta + '">' +
         '<span class="tk-cat-t">' + esc(c).replace(/\//g, '/<wbr>') + '</span><span class="tk-cat-f" aria-hidden="true">▾</span></button>' +
@@ -46,106 +91,63 @@
       });
       h += '</div>';
     });
-    if (!productos.length) h += '<p>No hay productos.<br>Añádelos en:<br>Monedero → Productos</p>';
-    h += '</div><div class="tk-cobro"><table class="tk-pedido">';
-    productos.forEach(function (p) {
+    if (!lista.length) h += '<p>No hay productos para socios ' + (socio.perfil === 'infantil' ? 'infantiles' : 'adultos') + '.<br>Añádelos en:<br>Productos → Carta</p>';
+    h += '</div><div class="tk-cobro">';
+    h += '<div class="tk-socio-sel"><div><strong>' + esc(socio.socio) + '</strong>' + (socio.numero ? ' · nº ' + esc(socio.numero) : '') +
+      '<span class="tk-perfil tk-perfil-' + socio.perfil + '">' + (socio.perfil === 'infantil' ? 'Infantil' : 'Adulto') + '</span>' +
+      '<br>Saldo: <strong>' + fmt(socio.saldo) + ' €</strong></div><button id="tk-otro">Cambiar socio</button></div>';
+    h += '<table class="tk-pedido">';
+    lista.forEach(function (p) {
       var n = carrito[p.id];
       if (n) h += '<tr><td>' + n + '× ' + esc(p.nombre) + '</td><td>' + fmt(n * p.precio) + '</td><td class="tk-ops">' +
         (n > 1 ? '<button class="tk-menos" data-m="' + p.id + '" aria-label="Quitar uno">−</button>' : '') +
         '<button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
     });
     h += '</table>';
-    h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(total()) + ' €</div>' +
-      (total() ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
-    h += '<h3>Tarjeta o QR del socio</h3><div class="tk-row"><input id="tk-cod" placeholder="Código de tarjeta o QR" style="flex:1" autocomplete="off" value="' + esc(codigoSocio) + '"></div>';
-    h += '<div class="tk-row" style="margin-top:.5em">';
-    if ('NDEFReader' in window) h += '<button id="tk-nfc">Leer tarjeta (NFC)</button>';
-    if ('BarcodeDetector' in window && navigator.mediaDevices) h += '<button id="tk-cam">Escanear QR</button>';
-    h += '</div><video id="tk-video" hidden playsinline></video>';
-    h += '<div id="tk-res"></div>';
-    h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (total() ? '' : ' disabled') + '>Cobrar</button></p>';
-
-    h += '</div></div>';
-    root.innerHTML = h;
-    root.querySelectorAll(".tk-cat").forEach(function (b) {
-      b.onclick = function () {
-        var c = b.dataset.cat, g = b.nextElementSibling;
-        abiertas[c] = !abiertas[c];
-        g.hidden = !abiertas[c];
-        b.classList.toggle("abierta", abiertas[c]);
-        b.setAttribute("aria-expanded", abiertas[c]);
-      };
-    });
-
-    root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.p] = (carrito[b.dataset.p] || 0) + 1; clave = null; pintar(); }; });
-    root.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { carrito[b.dataset.m]--; clave = null; pintar(); }; });
-    root.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { delete carrito[b.dataset.q]; clave = null; pintar(); }; });
-    var limpiar = root.querySelector('#tk-limpiar');
-    if (limpiar) limpiar.onclick = function () { carrito = {}; clave = null; pintar(); };
-    root.querySelector('#tk-cobrar').onclick = function () { consultar(root.querySelector('#tk-cod').value); };
-    root.querySelector('#tk-cod').onkeydown = function (e) { if (e.key === 'Enter') consultar(this.value); };
-    root.querySelector('#tk-cod').oninput = function () {
-      codigoSocio = this.value; consultado = false; resultado('');
-      var b = root.querySelector('#tk-cobrar'); b.textContent = 'Cobrar'; b.disabled = !total();
-      b.onclick = function () { consultar(root.querySelector('#tk-cod').value); };
-    };
-    root.querySelector('#tk-turno').onclick = turno;
-    var nfc = root.querySelector('#tk-nfc'); if (nfc) nfc.onclick = leerNFC;
-    var cam = root.querySelector('#tk-cam'); if (cam) cam.onclick = escanear;
-    if (consultado && codigoSocio && total()) consultar(codigoSocio);
+    h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(t) + ' €</div>' + (t ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
+    if (falta > 0) {
+      h += '<div class="tk-msg err"><strong>Saldo insuficiente</strong><br>Saldo: ' + fmt(socio.saldo) + ' €<br>A cobrar: ' + fmt(t) +
+        ' €<br>Faltante: <strong>' + fmt(falta) + ' €</strong></div>';
+    }
+    h += '<div id="tk-res">' + aviso + '</div>';
+    h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (t && falta <= 0 ? '' : ' disabled') + '>' +
+      (t ? 'Cobrar ' + fmt(t) + ' €' : 'Cobrar') + '</button></p>';
+    return h + '</div></div>';
   }
 
-  function resultado(html) { root.querySelector('#tk-res').innerHTML = html; }
+  function resultado(html) { var r = root.querySelector('#tk-res'); if (r) r.innerHTML = html; }
 
-  /* Paso 1: mostrar titular y saldo para que el operador lo compruebe. */
   function consultar(codigo) {
     codigo = (codigo || '').trim();
-    if (!codigo || !total() || ocupado) return;
-    root.querySelector('#tk-cod').value = codigo;
-    codigoSocio = codigo; consultado = true;
+    if (!codigo || ocupado) return;
+    resultado('<div class="tk-msg">Buscando socio…</div>');
     api('/terminal/consultar', 'POST', { codigo: codigo }).then(function (s) {
-      var ok = s.saldo >= total();
-      var nombre = esc(s.socio) + (s.numero ? ' · nº ' + esc(s.numero) : '');
-      if (ok) {
-        resultado('<div class="tk-msg ok"><strong>' + nombre + '</strong><br>Saldo: ' + fmt(s.saldo) + ' €</div>');
-      } else {
-        resultado('<div class="tk-msg err"><strong>Saldo insuficiente</strong>' +
-          '<br>Socio: ' + nombre +
-          '<br>Saldo: ' + fmt(s.saldo) + ' €' +
-          '<br>A cobrar: ' + fmt(total()) + ' €' +
-          '<br>Faltante: <strong>' + fmt(total() - s.saldo) + ' €</strong></div>');
-      }
-      // Un solo botón: primero identifica al socio; si hay saldo, el mismo botón confirma el cobro.
-      var b = root.querySelector('#tk-cobrar');
-      if (b) {
-        b.textContent = ok ? 'Confirmar cobro de ' + fmt(total()) + ' €' : 'Cobrar';
-        b.disabled = !ok;
-        b.onclick = ok ? function () { cobrar(codigo); } : function () { consultar(root.querySelector('#tk-cod').value); };
-      }
+      socio = { codigo: codigo, socio: s.socio, numero: s.numero, saldo: s.saldo, perfil: s.perfil || 'adulto' };
+      carrito = {}; clave = null; aviso = ''; pintar();
     }).catch(function (e) { resultado('<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'); });
   }
 
-  /* Paso 2: cobrar. La misma clave se reutiliza en reintentos para no cobrar dos veces. */
-  function cobrar(codigo) {
-    if (ocupado) return; ocupado = true;
+  /* Cobro. La misma clave se reutiliza en reintentos para no cobrar dos veces. */
+  function cobrar() {
+    if (ocupado || !socio || !total()) return; ocupado = true;
     clave = clave || nuevaClave();
-    var items = Object.keys(carrito).map(function (id) { return { id: +id, cantidad: carrito[id] }; });
-    resultado('<div class="tk-msg">Cobrando…</div>');
-    api('/terminal/cobrar', 'POST', { codigo: codigo, productos: items, clave: clave }).then(function (r) {
-      ocupado = false; carrito = {}; clave = null; codigoSocio = ''; consultado = false; pintar();
-      resultado('<div class="tk-pagado">Pagado</div><div>' + esc(r.socio) + ' · ' + fmt(r.total) + ' €<br>Saldo restante: <strong>' + fmt(r.saldo) + '</strong></div>');
+    var items = carta().filter(function (p) { return carrito[p.id]; }).map(function (p) { return { id: p.id, cantidad: carrito[p.id] }; });
+    var b = root.querySelector('#tk-cobrar'); b.disabled = true; b.textContent = 'Cobrando…';
+    api('/terminal/cobrar', 'POST', { codigo: socio.codigo, productos: items, clave: clave }).then(function (r) {
+      ocupado = false; carrito = {}; clave = null; socio = null;
+      aviso = '<div class="tk-pagado">Pagado</div><div>' + esc(r.socio) + ' · ' + fmt(r.total) + ' €<br>Saldo restante: <strong>' + fmt(r.saldo) + ' €</strong></div>';
+      pintar();
     }).catch(function (e) {
       ocupado = false;
-      resultado('<div class="tk-msg err">' + esc(e.message || 'Error de conexión. Pulsa de nuevo: no se cobrará dos veces.') + '</div>' +
-        '<button class="tk-pri" id="tk-retry">Reintentar</button>');
-      root.querySelector('#tk-retry').onclick = function () { cobrar(codigo); };
+      aviso = '<div class="tk-msg err">' + esc(e.message || 'Error de conexión. Pulsa de nuevo: no se cobrará dos veces.') + '</div>';
+      pintar();
     });
   }
 
   function leerNFC() {
     try {
       var r = new NDEFReader(), ctrl = new AbortController();
-      resultado('<div class="tk-msg">Acerca la tarjeta…</div>');
+      resultado('<div class="tk-msg">Acerca la pulsera…</div>');
       r.scan({ signal: ctrl.signal }).then(function () {
         r.onreading = function (ev) { ctrl.abort(); consultar((ev.serialNumber || '').replace(/:/g, '')); };
       }).catch(function (e) { resultado('<div class="tk-msg err">NFC: ' + esc(e.message) + '</div>'); });

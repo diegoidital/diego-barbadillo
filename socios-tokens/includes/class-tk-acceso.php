@@ -149,7 +149,7 @@ button{margin-top:1.2em;width:100%;padding:.8em;border:0;border-radius:8px;backg
 	/** Usuarios Socio / Sin asignar que aún no tienen contraseña propia. */
 	public static function candidatos() {
 		return get_users( array(
-			'role__in'   => array( 'tk_socio', 'tk_sin_asignar' ),
+			'role__in'   => tk_roles_socio(),
 			'meta_query' => array( array( 'key' => 'tk_pass_propia', 'compare' => 'NOT EXISTS' ) ),
 			'fields'     => 'ID',
 			'number'     => -1,

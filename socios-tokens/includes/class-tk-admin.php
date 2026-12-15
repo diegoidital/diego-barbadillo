@@ -18,12 +18,18 @@ class TK_Admin {
 	public static function menu() {
 		add_menu_page( 'Monedero', 'Monedero', 'tk_gestionar', 'tk', array( __CLASS__, 'page_resumen' ), 'dashicons-tickets-alt', 56 );
 		add_submenu_page( 'tk', 'Resumen', 'Resumen', 'tk_gestionar', 'tk', array( __CLASS__, 'page_resumen' ) );
-		add_submenu_page( 'tk', 'Productos', 'Productos', 'tk_gestionar', 'tk-productos', array( __CLASS__, 'page_productos' ) );
 		add_submenu_page( 'tk', 'Tarjetas', 'Tarjetas', 'tk_gestionar', 'tk-tarjetas', array( __CLASS__, 'page_tarjetas' ) );
 		add_submenu_page( 'tk', 'Movimientos', 'Movimientos', 'tk_gestionar', 'tk-movimientos', array( __CLASS__, 'page_movimientos' ) );
 		add_submenu_page( 'tk', 'Terminales', 'Terminales', 'tk_gestionar', 'tk-terminales', array( __CLASS__, 'page_terminales' ) );
-		add_submenu_page( 'tk', 'Importar socios', 'Importar socios', 'tk_gestionar', 'tk-importar', array( 'TK_Import', 'page' ) );
 		add_submenu_page( 'tk', 'Ajustes', 'Ajustes', 'tk_gestionar', 'tk-ajustes', array( __CLASS__, 'page_ajustes' ) );
+
+		// Bloques propios en el menú: Productos y Socios.
+		add_menu_page( 'Productos', 'Productos', 'tk_gestionar', 'tk-productos', array( __CLASS__, 'page_productos' ), 'dashicons-food', 57 );
+		add_submenu_page( 'tk-productos', 'Carta', 'Carta', 'tk_gestionar', 'tk-productos', array( __CLASS__, 'page_productos' ) );
+		add_submenu_page( 'tk-productos', 'Lo más vendido', 'Lo más vendido', 'tk_gestionar', 'tk-vendidos', array( 'TK_Informes', 'page_vendidos' ) );
+		add_menu_page( 'Socios', 'Socios', 'tk_gestionar', 'tk-socios', array( 'TK_Informes', 'page_socios' ), 'dashicons-groups', 58 );
+		add_submenu_page( 'tk-socios', 'Socios', 'Listado', 'tk_gestionar', 'tk-socios', array( 'TK_Informes', 'page_socios' ) );
+		add_submenu_page( 'tk-socios', 'Importar socios', 'Importar socios', 'tk_gestionar', 'tk-importar', array( 'TK_Import', 'page' ) );
 	}
 
 	private static function form_open( $accion ) {
@@ -175,6 +181,7 @@ class TK_Admin {
 			'nombre'    => sanitize_text_field( $p['nombre'] ?? '' ),
 			'precio'    => self::cents( $precio ),
 			'categoria' => in_array( $p['categoria'] ?? '', tk_categorias(), true ) ? $p['categoria'] : '',
+			'publico'   => in_array( $p['publico'] ?? '', array( 'adulto', 'infantil', 'ambos' ), true ) ? $p['publico'] : 'ambos',
 		);
 		if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
 			return new WP_Error( 'tk', 'Nombre, precio y categoría son obligatorios.' );
@@ -183,6 +190,18 @@ class TK_Admin {
 			return new WP_Error( 'tk', 'El precio admite como máximo 1 decimal (por ejemplo 1,5).' );
 		}
 		return $data;
+	}
+
+	private static function publico_opts( $sel ) {
+		$h = '';
+		foreach ( array( 'ambos' => 'Ambos', 'adulto' => 'Adultos', 'infantil' => 'Infantil' ) as $k => $t ) {
+			$h .= '<option value="' . $k . '"' . selected( $sel, $k, false ) . '>' . $t . '</option>';
+		}
+		return $h;
+	}
+
+	public static function publico_txt( $v ) {
+		return array( 'adulto' => 'Adultos', 'infantil' => 'Infantil' )[ $v ] ?? 'Ambos';
 	}
 
 	/** Precio en céntimos → texto con como mucho 1 decimal ("1,5", "12"). */
@@ -203,7 +222,7 @@ class TK_Admin {
 			wp_send_json_error( $data->get_error_message() );
 		}
 		$wpdb->update( TK_DB::t( 'productos' ), $data, array( 'id' => (int) $p['id'] ) );
-		wp_send_json_success( array( 'nombre' => $data['nombre'], 'precio' => self::precio_txt( $data['precio'] ), 'categoria' => $data['categoria'] ) );
+		wp_send_json_success( array( 'nombre' => $data['nombre'], 'precio' => self::precio_txt( $data['precio'] ), 'categoria' => $data['categoria'], 'publico' => $data['publico'] ) );
 	}
 
 	/** Casilla «En la carta». */
@@ -233,16 +252,17 @@ class TK_Admin {
 		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required></td></tr>';
 		echo '<tr><th><label for="tk-precio">Precio (€)</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
 		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Monedero → Ajustes.</span></td></tr>';
+		echo '<tr><th><label for="tk-pub">Para</label></th><td><select id="tk-pub" name="publico">' . self::publico_opts( 'ambos' ) . '</select> <span class="description">Quién puede comprarlo. En el cobro solo salen los productos del perfil del socio.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
 		echo '</form>';
 
 		echo '<h2>Carta</h2><p class="description">Desmarca «En la carta» para que un producto deje de salir en el cobro. «Editar» lo cambia en su misma línea.</p>';
-		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:7em">Precio (€)</th><th style="width:12em"></th></tr></thead><tbody>';
+		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:9em">Para</th><th style="width:7em">Precio (€)</th><th style="width:12em"></th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
-			echo '<tr data-id="' . (int) $r['id'] . '" data-nombre="' . esc_attr( $r['nombre'] ) . '" data-precio="' . esc_attr( self::precio_txt( $r['precio'] ) ) . '" data-categoria="' . esc_attr( $r['categoria'] ) . '"' . ( $r['activo'] ? '' : ' class="tk-off"' ) . '>';
+			echo '<tr data-id="' . (int) $r['id'] . '" data-nombre="' . esc_attr( $r['nombre'] ) . '" data-precio="' . esc_attr( self::precio_txt( $r['precio'] ) ) . '" data-categoria="' . esc_attr( $r['categoria'] ) . '" data-publico="' . esc_attr( $r['publico'] ?: 'ambos' ) . '"' . ( $r['activo'] ? '' : ' class="tk-off"' ) . '>';
 			echo '<td><input type="checkbox" class="tk-activo" aria-label="En la carta"' . checked( (int) $r['activo'], 1, false ) . '></td>';
-			echo '<td class="c-nombre">' . esc_html( $r['nombre'] ) . '</td><td class="c-cat">' . esc_html( $r['categoria'] ) . '</td><td class="c-precio">' . esc_html( self::precio_txt( $r['precio'] ) ) . '</td>';
+			echo '<td class="c-nombre">' . esc_html( $r['nombre'] ) . '</td><td class="c-cat">' . esc_html( $r['categoria'] ) . '</td><td class="c-pub">' . esc_html( self::publico_txt( $r['publico'] ) ) . '</td><td class="c-precio">' . esc_html( self::precio_txt( $r['precio'] ) ) . '</td>';
 			echo '<td class="c-acc"><button type="button" class="button button-small tk-editar">Editar</button></td></tr>';
 		}
 		echo '</tbody></table>';
@@ -257,7 +277,9 @@ class TK_Admin {
 (function () {
 	var ajax = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,
 		nonce = <?php echo wp_json_encode( wp_create_nonce( 'tk_productos' ) ); ?>,
-		opts = <?php echo wp_json_encode( $opts ); ?>;
+		opts = <?php echo wp_json_encode( $opts ); ?>,
+		pubOpts = <?php echo wp_json_encode( self::publico_opts( '' ) ); ?>,
+		pubTxt = { adulto: 'Adultos', infantil: 'Infantil', ambos: 'Ambos' };
 	function post(data) {
 		data._ajax_nonce = nonce;
 		return fetch(ajax, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams(data) }).then(function (r) { return r.json(); });
@@ -267,12 +289,15 @@ class TK_Admin {
 		tr.querySelector('.c-nombre').textContent = tr.dataset.nombre;
 		tr.querySelector('.c-cat').textContent = tr.dataset.categoria;
 		tr.querySelector('.c-precio').textContent = tr.dataset.precio;
+		tr.querySelector('.c-pub').textContent = pubTxt[tr.dataset.publico] || 'Ambos';
 		tr.querySelector('.c-acc').innerHTML = '<button type="button" class="button button-small tk-editar">Editar</button>';
 	}
 	function editar(tr) {
 		tr.querySelector('.c-nombre').innerHTML = '<input class="tk-in" name="nombre" value="' + esc(tr.dataset.nombre) + '">';
 		tr.querySelector('.c-cat').innerHTML = '<select name="categoria">' + opts + '</select>';
 		tr.querySelector('.c-cat select').value = tr.dataset.categoria;
+		tr.querySelector('.c-pub').innerHTML = '<select name="publico">' + pubOpts + '</select>';
+		tr.querySelector('.c-pub select').value = tr.dataset.publico || 'ambos';
 		tr.querySelector('.c-precio').innerHTML = '<input name="precio" inputmode="decimal" value="' + esc(tr.dataset.precio) + '">';
 		tr.querySelector('.c-acc').innerHTML = '<button type="button" class="button button-primary button-small tk-guardar">Guardar</button> <button type="button" class="button button-small tk-cancelar">Cancelar</button>';
 		tr.querySelector('.c-nombre input').focus();
@@ -282,7 +307,8 @@ class TK_Admin {
 		post({ action: 'tk_producto_guardar', id: tr.dataset.id,
 			nombre: tr.querySelector('[name=nombre]').value,
 			precio: tr.querySelector('[name=precio]').value,
-			categoria: tr.querySelector('[name=categoria]').value
+			categoria: tr.querySelector('[name=categoria]').value,
+			publico: tr.querySelector('[name=publico]').value
 		}).then(function (r) {
 			if (!r.success) {
 				b.disabled = false;
@@ -290,7 +316,7 @@ class TK_Admin {
 				e.className = 'tk-err'; e.textContent = r.data || 'No se pudo guardar.';
 				return;
 			}
-			tr.dataset.nombre = r.data.nombre; tr.dataset.precio = r.data.precio; tr.dataset.categoria = r.data.categoria;
+			tr.dataset.nombre = r.data.nombre; tr.dataset.precio = r.data.precio; tr.dataset.categoria = r.data.categoria; tr.dataset.publico = r.data.publico;
 			ver(tr);
 		});
 	}
