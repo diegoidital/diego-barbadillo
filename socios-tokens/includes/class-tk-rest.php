@@ -97,7 +97,7 @@ class TK_Rest {
 	private static function member_summary( $user_id ) {
 		$u = get_userdata( $user_id );
 		return array(
-			'socio'  => $u ? $u->display_name : '',
+			'socio'  => $u ? ( trim( $u->first_name . ' ' . $u->last_name ) ?: $u->display_name ) : '',
 			'numero' => (string) get_user_meta( $user_id, 'tk_numero_socio', true ),
 			'saldo'  => TK_Ledger::balance( $user_id ),
 			'perfil' => tk_perfil( $user_id ),

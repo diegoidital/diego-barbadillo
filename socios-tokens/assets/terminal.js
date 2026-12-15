@@ -9,7 +9,7 @@
   var fmt = function (c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var productos = [], carrito = {}, operador = '', inicioTurno = new Date().toISOString(), clave = null, ocupado = false,
-    socio = null, aviso = ''; // socio identificado: { codigo, socio, numero, saldo, perfil }
+    socio = null, aviso = '', pagado = null, ultimaPagina = ''; // socio identificado: { codigo, socio, numero, saldo, perfil }
 
   function api(path, method, body) {
     return fetch(TKT.api + path, {
@@ -27,9 +27,15 @@
 
   function pintar() {
     var h = '<div class="tk-opbar"><div>Operador: <strong>' + esc(operador) + '</strong></div><button id="tk-turno" title="Resumen de lo cobrado por este operador desde que abrió la página">Cierre de turno</button></div>';
-    h += socio ? pantallaCarta() : pantallaSocio();
+    h += pagado ? pantallaPagado() : socio ? pantallaCarta() : pantallaSocio();
     root.innerHTML = h;
+    var pagina = pagado ? 'ok' : socio ? 'carta' : 'socio';
+    if (pagina !== ultimaPagina) { window.scrollTo(0, 0); ultimaPagina = pagina; } // cada paso empieza arriba
     root.querySelector('#tk-turno').onclick = turno;
+    if (pagado) {
+      root.querySelector('#tk-nuevo').onclick = function () { pagado = null; aviso = ''; pintar(); };
+      return;
+    }
     if (!socio) {
       var cod = root.querySelector('#tk-cod');
       root.querySelector('#tk-ident').onclick = function () { consultar(cod.value); };
@@ -72,7 +78,11 @@
   /* Paso 2: carta del perfil del socio, pedido y cobro. */
   function pantallaCarta() {
     var lista = carta(), t = total(), falta = t - socio.saldo;
-    var h = '<div class="tk-term"><div class="tk-carta">';
+    var h = '<div class="tk-socio-sel"><div><div class="tk-socio-nom">' + esc(socio.socio) + '</div>' +
+      (socio.numero ? '<span class="tk-socio-num">Socio nº ' + esc(socio.numero) + '</span>' : '') +
+      '<span class="tk-perfil tk-perfil-' + socio.perfil + '">' + (socio.perfil === 'infantil' ? 'Infantil' : 'Adulto') + '</span>' +
+      '<div class="tk-socio-saldo">Saldo: <strong>' + fmt(socio.saldo) + ' €</strong></div></div><button id="tk-otro">Cambiar socio</button></div>';
+    h += '<div class="tk-carta">';
     var grupos = {}, orden = (TKT.categorias || []).slice();
     lista.forEach(function (p) {
       var c = p.categoria || 'Otros';
@@ -93,26 +103,35 @@
     });
     if (!lista.length) h += '<p>No hay productos para socios ' + (socio.perfil === 'infantil' ? 'infantiles' : 'adultos') + '.<br>Añádelos en:<br>Productos → Carta</p>';
     h += '</div><div class="tk-cobro">';
-    h += '<div class="tk-socio-sel"><div><strong>' + esc(socio.socio) + '</strong>' + (socio.numero ? ' · nº ' + esc(socio.numero) : '') +
-      '<span class="tk-perfil tk-perfil-' + socio.perfil + '">' + (socio.perfil === 'infantil' ? 'Infantil' : 'Adulto') + '</span>' +
-      '<br>Saldo: <strong>' + fmt(socio.saldo) + ' €</strong></div><button id="tk-otro">Cambiar socio</button></div>';
-    h += '<table class="tk-pedido">';
-    lista.forEach(function (p) {
-      var n = carrito[p.id];
-      if (n) h += '<tr><td>' + n + '× ' + esc(p.nombre) + '</td><td>' + fmt(n * p.precio) + '</td><td class="tk-ops">' +
-        (n > 1 ? '<button class="tk-menos" data-m="' + p.id + '" aria-label="Quitar uno">−</button>' : '') +
-        '<button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
-    });
-    h += '</table>';
-    h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(t) + ' €</div>' + (t ? '<button id="tk-limpiar">Vaciar</button>' : '') + '</div>';
+    if (t) {
+      h += '<h3 class="tk-pedido-t">Pedido</h3><table class="tk-pedido">';
+      lista.forEach(function (p) {
+        var n = carrito[p.id];
+        if (n) h += '<tr><td>' + n + '× ' + esc(p.nombre) + '</td><td>' + fmt(n * p.precio) + '</td><td class="tk-ops">' +
+          (n > 1 ? '<button class="tk-menos" data-m="' + p.id + '" aria-label="Quitar uno">−</button>' : '') +
+          '<button class="tk-x" data-q="' + p.id + '" aria-label="Quitar ' + esc(p.nombre) + '">×</button></td></tr>';
+      });
+      h += '</table>';
+      h += '<div class="tk-totalrow"><div class="tk-total">' + fmt(t) + ' €</div><button id="tk-limpiar">Vaciar</button></div>';
+    } else {
+      h += '<p class="tk-pedido-vacio">Añade productos de la carta.</p>';
+    }
     if (falta > 0) {
       h += '<div class="tk-msg err"><strong>Saldo insuficiente</strong><br>Saldo: ' + fmt(socio.saldo) + ' €<br>A cobrar: ' + fmt(t) +
         ' €<br>Faltante: <strong>' + fmt(falta) + ' €</strong></div>';
     }
     h += '<div id="tk-res">' + aviso + '</div>';
-    h += '<p class="tk-row tk-acciones"><button class="tk-pri" id="tk-cobrar"' + (t && falta <= 0 ? '' : ' disabled') + '>' +
-      (t ? 'Cobrar ' + fmt(t) + ' €' : 'Cobrar') + '</button></p>';
-    return h + '</div></div>';
+    h += '<button class="tk-pri tk-pagar" id="tk-cobrar"' + (t && falta <= 0 ? '' : ' disabled') + '>' + (t ? 'Pagar ' + fmt(t) + ' €' : 'Pagar') + '</button>';
+    return h + '</div>';
+  }
+
+  /* Página de cobro correcto, con botón grande para el siguiente socio. */
+  function pantallaPagado() {
+    var r = pagado, h = '<div class="tk-ok-page"><div class="tk-ok-ico" aria-hidden="true">✓</div><h2>Cobro realizado</h2>' +
+      '<p class="tk-ok-nom">' + esc(r.socio) + '</p><p class="tk-ok-imp">' + fmt(r.total) + ' €</p><ul class="tk-ok-lin">';
+    (r.lineas || []).forEach(function (l) { h += '<li>' + l.cantidad + '× ' + esc(l.nombre) + '<span>' + fmt(l.cantidad * l.precio) + ' €</span></li>'; });
+    return h + '</ul><p class="tk-ok-saldo">Saldo restante: <strong>' + fmt(r.saldo) + ' €</strong></p>' +
+      '<button class="tk-pri tk-nuevo" id="tk-nuevo">Escanear nuevo socio</button></div>';
   }
 
   function resultado(html) { var r = root.querySelector('#tk-res'); if (r) r.innerHTML = html; }
@@ -145,11 +164,10 @@
     if (ocupado || !socio || !total()) return; ocupado = true;
     clave = clave || nuevaClave();
     var items = carta().filter(function (p) { return carrito[p.id]; }).map(function (p) { return { id: p.id, cantidad: carrito[p.id] }; });
-    var b = root.querySelector('#tk-cobrar'); b.disabled = true; b.textContent = 'Cobrando…';
+    var b = root.querySelector('#tk-cobrar'); b.disabled = true; b.textContent = 'Pagando…';
     api('/terminal/cobrar', 'POST', { codigo: socio.codigo, productos: items, clave: clave }).then(function (r) {
-      ocupado = false; carrito = {}; clave = null; socio = null;
-      aviso = '<div class="tk-pagado">Pagado</div><div>' + esc(r.socio) + ' · ' + fmt(r.total) + ' €<br>Saldo restante: <strong>' + fmt(r.saldo) + ' €</strong></div>';
-      pintar();
+      ocupado = false; carrito = {}; clave = null; socio = null; aviso = '';
+      pagado = r; pintar();
     }).catch(function (e) {
       ocupado = false;
       aviso = '<div class="tk-msg err">' + esc(e.message || 'Error de conexión. Pulsa de nuevo: no se cobrará dos veces.') + '</div>';

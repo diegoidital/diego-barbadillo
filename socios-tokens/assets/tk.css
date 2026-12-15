@@ -357,3 +357,26 @@
 .tk-ticket-ayuda{text-align:center;margin:.4em 0;font-size:.9em}
 .tk-ticket-n{margin:.8em 0 .2em;font-weight:600;color:#1F284B;text-align:center}
 .tk-ticket-qr+.tk-ticket-qr{border-top:1px dashed #c3c7cf;padding-top:.6em}
+/* 0.9.2: terminal por páginas */
+.tk .tk-socio-sel{border:0;background:#1F284B;color:#fff;border-radius:10px;padding:1em 1.1em;margin:0 0 1.2em;align-items:center}
+.tk .tk-socio-nom{font-size:1.35em;font-weight:700;line-height:1.25}
+.tk .tk-socio-num{font-size:.9em;opacity:.85;margin-right:.3em}
+.tk .tk-socio-sel .tk-perfil{margin-left:0;background:#fff;color:#1F284B}
+.tk .tk-socio-sel .tk-perfil-infantil{background:#D78A1E;color:#fff}
+.tk .tk-socio-saldo{margin-top:.35em;font-size:1.15em}
+.tk .tk-socio-saldo strong{font-size:1.25em}
+.tk .tk-socio-sel #tk-otro{background:transparent;color:#fff;border:1px solid #fff}
+.tk .tk-cobro{margin-top:1.5em;max-width:none}
+.tk .tk-pedido-t{margin:0 0 .4em;color:#1F284B}
+.tk .tk-pedido-vacio{color:#646970;text-align:center}
+.tk .tk-pagar{display:block;width:100%;font-size:1.2em;padding:.8em;margin-top:1em;min-height:56px}
+.tk .tk-ok-page{max-width:520px;margin:1.5em auto;text-align:center}
+.tk .tk-ok-ico{width:96px;height:96px;margin:0 auto .4em;border-radius:50%;background:#2e7d32;color:#fff;font-size:56px;line-height:96px;font-weight:700}
+.tk .tk-ok-page h2{color:#2e7d32;margin:.2em 0}
+.tk .tk-ok-nom{font-size:1.2em;font-weight:600;margin:.4em 0 0}
+.tk .tk-ok-imp{font-size:2.4em;font-weight:700;color:#1F284B;margin:.1em 0 .4em}
+.tk .tk-ok-lin{list-style:none;padding:0;margin:0 auto 1em;text-align:left;border-top:1px solid #e3e5ea}
+.tk .tk-ok-lin li{display:flex;justify-content:space-between;gap:1em;padding:.4em 0;border-bottom:1px solid #e3e5ea}
+.tk .tk-ok-saldo{font-size:1.1em}
+.tk .tk-nuevo{display:block;width:100%;font-size:1.3em;padding:1em;min-height:72px;margin-top:1.2em;border-radius:12px}
+.tk .tk-socio-sel{margin-top:1em}
