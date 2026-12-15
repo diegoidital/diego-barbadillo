@@ -165,7 +165,7 @@ class TK_Calendario {
 		global $wpdb;
 		$rows = $wpdb->get_results( $wpdb->prepare(
 			// Tickets de eventos (hasta que pasa el evento) y de productos de la carta (sin usar o usados hace menos de 2 días).
-			'SELECT i.evento_id AS id, COALESCE(e.titulo, i.titulo) AS titulo, e.fecha, e.fecha_fin, e.hora, e.lugar, COALESCE(e.tipo, \'comida\') AS tipo, i.codigo, i.validado, i.creado FROM ' . TK_DB::t( 'inscripciones' ) . ' i LEFT JOIN ' . TK_DB::t( 'eventos' ) . ' e ON e.id = i.evento_id WHERE i.user_id = %d AND ( ( e.id IS NOT NULL AND COALESCE(e.fecha_fin, e.fecha) >= %s ) OR ( e.id IS NULL AND ( i.validado IS NULL OR i.validado >= %s ) ) ) ORDER BY e.fecha IS NULL, e.fecha, e.hora, i.id',
+			'SELECT i.evento_id AS id, COALESCE(e.titulo, i.titulo) AS titulo, e.fecha, e.fecha_fin, e.hora, e.lugar, COALESCE(e.tipo, \'comida\') AS tipo, i.producto_id, i.codigo, i.validado, i.creado FROM ' . TK_DB::t( 'inscripciones' ) . ' i LEFT JOIN ' . TK_DB::t( 'eventos' ) . ' e ON e.id = i.evento_id WHERE i.user_id = %d AND ( ( e.id IS NOT NULL AND COALESCE(e.fecha_fin, e.fecha) >= %s ) OR ( e.id IS NULL AND ( i.validado IS NULL OR i.validado >= %s ) ) ) ORDER BY e.fecha IS NULL, e.fecha, e.hora, i.id',
 			get_current_user_id(), current_time( 'Y-m-d' ), gmdate( 'Y-m-d H:i:s', time() - 2 * DAY_IN_SECONDS )
 		), ARRAY_A );
 		foreach ( $rows as &$r ) {

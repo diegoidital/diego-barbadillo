@@ -332,7 +332,7 @@
           };
         });
         var vq = el.querySelector('[data-verqr]');
-        if (vq) vq.onclick = function () { verQr(c.nombre); };
+        if (vq) vq.onclick = function () { verQr(c); };
         var bt = el.querySelector('[data-comprar]');
         if (bt) bt.onclick = function () {
           var n = comCant[c.id] || 1;
@@ -349,10 +349,10 @@
     }).catch(function () { box.innerHTML = ''; });
   }
   // Abre los QR sin usar de una comida comprada en la app.
-  function verQr(nombre) {
+  function verQr(c) {
     api('/socio/entradas').then(function (r) {
-      var t = r.entradas.filter(function (x) { return !x.id && x.titulo === nombre && !x.validado; });
-      if (t.length) popup({ tipo: 'comida', titulo: nombre, inscrito: true, soloTicket: true, tickets: t.map(function (x) { return { codigo: x.codigo, validado: null }; }) });
+      var t = r.entradas.filter(function (x) { return !+x.id && (+x.producto_id === +c.id || x.titulo === c.nombre) && !x.validado; });
+      if (t.length) popup({ tipo: 'comida', titulo: c.nombre, inscrito: true, soloTicket: true, tickets: t.map(function (x) { return { codigo: x.codigo, validado: null }; }) });
     });
   }
 
@@ -364,7 +364,7 @@
       // Un solo elemento por comida o evento, con todos sus QR dentro.
       var grupos = [], idx = {};
       r.entradas.forEach(function (t) {
-        var k = t.id ? 'e' + t.id : 'p' + t.titulo;
+        var k = +t.id ? 'e' + t.id : 'p' + (+t.producto_id || t.titulo);
         if (!(k in idx)) { idx[k] = grupos.length; grupos.push(Object.assign({}, t, { inscrito: true, soloTicket: true, tickets: [] })); }
         grupos[idx[k]].tickets.push({ codigo: t.codigo, validado: t.validado });
       });
