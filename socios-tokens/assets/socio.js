@@ -138,10 +138,18 @@
   function precioTxt(e) { return dePago(e) ? (e.tipo === 'comida' ? 'Precio: ' : 'De pago: ') + fmt(e.precio) + ' €' : 'Gratis'; }
 
   /* Ticket con QR: se enseña en la entrada del evento o al recoger la comida. */
-  function ticketHtml(t) {
-    return '<div class="tk-ticket-qr">' + (t.validado ? '<p class="tk-ev-tipo">Usado el ' + esc(t.validado) + '</p>' :
-      '<p>' + (t.tipo === 'comida' ? 'Enséñalo para recoger la comida:' : 'Enséñalo en la entrada:') + '</p>') +
-      '<div class="tk-qr-img' + (t.validado ? ' usado' : '') + '">' + qrSvg(t.ticket) + '</div></div>';
+  function ticketHtml(e) {
+    var n = e.tickets.length, h = '<p class="tk-ticket-ayuda">' + (e.tipo === 'comida' ? 'Enseña un QR por cada comida que recojas.' : 'Enséñalo en la entrada.') + '</p>';
+    e.tickets.forEach(function (t, i) {
+      h += '<div class="tk-ticket-qr">' + (n > 1 ? '<p class="tk-ticket-n">' + (e.tipo === 'comida' ? 'Comida ' : 'Entrada ') + (i + 1) + ' de ' + n + '</p>' : '') +
+        (t.validado ? '<p class="tk-ev-tipo">Usado el ' + esc(t.validado) + '</p>' : '') +
+        '<div class="tk-qr-img' + (t.validado ? ' usado' : '') + '">' + qrSvg(t.codigo) + '</div></div>';
+    });
+    return h;
+  }
+  function comprarHtml(e, otra) {
+    return '<div class="tk-cant"><span>' + (otra ? 'Comprar más:' : 'Cantidad:') + '</span><button type="button" data-cant="-1" aria-label="Una menos">−</button><strong id="tk-cant-n">1</strong><button type="button" data-cant="1" aria-label="Una más">+</button></div>' +
+      '<button type="button" class="tk-ev-b" data-ap>Comprar por ' + fmt(e.precio) + ' €</button>';
   }
 
   /* Ventana con el detalle del evento, la inscripción y el QR para pagar en la barra. */
@@ -149,11 +157,12 @@
     cerrarPopup();
     var acc = '';
     if (apuntarse(e)) {
-      if (e.inscrito) acc = '<p class="tk-ev-ok"><span class="tk-tick">✓</span> ' + (e.tipo === 'comida' ? 'Comida comprada' : 'Estás apuntado') + '</p>' +
-        (e.ticket ? ticketHtml(e) : '') +
-        (e.tipo === 'inscripcion' && !e.pasado && !e.validado ? '<button type="button" class="tk-ev-b sec" data-des>Desapuntarme</button>' : '');
+      if (e.inscrito) acc = '<p class="tk-ev-ok"><span class="tk-tick">✓</span> ' + (e.tipo === 'comida' ? (e.tickets.length > 1 ? e.tickets.length + ' comidas compradas' : 'Comida comprada') : 'Estás apuntado') + '</p>' +
+        (e.tickets.length ? ticketHtml(e) : '') +
+        (e.tipo === 'comida' && !e.pasado && !e.soloTicket ? comprarHtml(e, true) : '') +
+        (e.tipo === 'inscripcion' && !e.pasado && !e.tickets.some(function (t) { return t.validado; }) ? '<button type="button" class="tk-ev-b sec" data-des>Desapuntarme</button>' : '');
       else if (e.pasado) acc = '<p class="tk-ev-tipo">' + (e.tipo === 'comida' ? 'Esta comida ya ha pasado.' : 'Este evento ya ha pasado.') + '</p>';
-      else if (e.tipo === 'comida') acc = '<button type="button" class="tk-ev-b" data-ap>Comprar por ' + fmt(e.precio) + ' €</button>';
+      else if (e.tipo === 'comida') acc = comprarHtml(e, false);
       else if (e.tipo === 'pago') acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme y pagar ' + fmt(e.precio) + ' €</button>';
       else acc = '<button type="button" class="tk-ev-b" data-ap>Apuntarme</button>';
     }
@@ -172,12 +181,22 @@
     w.onclick = function (ev) { if (ev.target === w) cerrarPopup(); };
     w.querySelector('.tk-pop-x').onclick = cerrarPopup;
     w.querySelector('.tk-pop-x').focus();
-    var ap = w.querySelector('[data-ap]');
+    var ap = w.querySelector('[data-ap]'), cant = 1;
+    w.querySelectorAll('[data-cant]').forEach(function (b) {
+      b.onclick = function () {
+        cant = Math.max(1, Math.min(20, cant + +b.dataset.cant));
+        w.querySelector('#tk-cant-n').textContent = cant;
+        ap.textContent = 'Comprar por ' + fmt(e.precio * cant) + ' €';
+      };
+    });
+    var claveCompra = clave(); // la misma en reintentos: no se cobra dos veces
     if (ap) ap.onclick = function () {
-      if (dePago(e) && !confirm('Se descontarán ' + fmt(e.precio) + ' € de tu saldo. ¿Continuar?')) return;
+      var importe = e.precio * (e.tipo === 'comida' ? cant : 1);
+      if (dePago(e) && !confirm('Se descontarán ' + fmt(importe) + ' € de tu saldo' + (cant > 1 ? ' por ' + cant + ' comidas' : '') + '. ¿Continuar?')) return;
       ap.disabled = true;
-      api('/socio/eventos/' + e.id + '/apuntarse', 'POST').then(function (r) {
-        e.inscrito = true; e.ticket = r.ticket; e.validado = null;
+      api('/socio/eventos/' + e.id + '/apuntarse', 'POST', { cantidad: cant, clave: claveCompra }).then(function (r) {
+        e.inscrito = true;
+        e.tickets = (e.tickets || []).concat((r.tickets || []).map(function (c) { return { codigo: c, validado: null }; }));
         if (dePago(e)) load(); else calendario();
         popup(e); // se queda abierta con el QR del ticket
       }).catch(function (er) { msgBox.innerHTML = '<div class="tk-msg err">' + esc(er.message || 'No se pudo completar.') + '</div>'; ap.disabled = false; });
@@ -265,7 +284,7 @@
       });
       box.innerHTML = h;
       box.querySelectorAll('[data-t]').forEach(function (b) {
-        b.onclick = function () { var t = r.entradas[b.dataset.t]; popup(Object.assign({}, t, { inscrito: true, ticket: t.codigo })); };
+        b.onclick = function () { var t = r.entradas[b.dataset.t]; popup(Object.assign({}, t, { inscrito: true, soloTicket: true, tickets: [{ codigo: t.codigo, validado: t.validado }] })); };
       });
     }).catch(function () { box.innerHTML = ''; });
   }

@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '8';
+	const VERSION = '9';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -105,7 +105,7 @@ class TK_DB {
 			validado_por BIGINT UNSIGNED NULL,
 			creado DATETIME NOT NULL,
 			PRIMARY KEY  (id),
-			UNIQUE KEY evento_user (evento_id,user_id),
+			KEY evento_user (evento_id,user_id),
 			UNIQUE KEY codigo (codigo),
 			KEY user_id (user_id)
 		) ENGINE=InnoDB $c;" );
@@ -129,6 +129,11 @@ class TK_DB {
 		}
 
 		global $wpdb;
+		// Las comidas admiten varias compras por socio: el índice deja de ser único.
+		$ix = $wpdb->get_row( 'SHOW INDEX FROM ' . self::t( 'inscripciones' ) . " WHERE Key_name = 'evento_user'", ARRAY_A );
+		if ( $ix && '0' === (string) $ix['Non_unique'] ) {
+			$wpdb->query( 'ALTER TABLE ' . self::t( 'inscripciones' ) . ' DROP INDEX evento_user, ADD INDEX evento_user (evento_id,user_id)' );
+		}
 		// Tickets para las inscripciones anteriores a los QR.
 		foreach ( (array) $wpdb->get_col( 'SELECT id FROM ' . self::t( 'inscripciones' ) . ' WHERE codigo IS NULL' ) as $iid ) {
 			$wpdb->update( self::t( 'inscripciones' ), array( 'codigo' => TK_Calendario::nuevo_codigo() ), array( 'id' => (int) $iid ) );

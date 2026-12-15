@@ -350,3 +350,10 @@
   .tk .tk-pedido td.tk-ops{width:20%;text-align:right}
 }
 @media (max-width:600px){.tk-hist td{border:0!important}.tk-hist tr+tr{border-top:1px solid #e3e5ea}}
+/* 0.9.1: varias comidas, un QR por cada una */
+.tk-cant{display:flex;align-items:center;justify-content:center;gap:.8em;margin:.8em 0 .5em}
+.tk-cant button{width:44px;height:44px;border-radius:50%;border:1px solid #1F284B;background:#fff;color:#1F284B;font-size:1.3em;line-height:1;padding:0;cursor:pointer}
+.tk-cant strong{min-width:1.5em;text-align:center;font-size:1.3em;color:#1F284B}
+.tk-ticket-ayuda{text-align:center;margin:.4em 0;font-size:.9em}
+.tk-ticket-n{margin:.8em 0 .2em;font-weight:600;color:#1F284B;text-align:center}
+.tk-ticket-qr+.tk-ticket-qr{border-top:1px dashed #c3c7cf;padding-top:.6em}

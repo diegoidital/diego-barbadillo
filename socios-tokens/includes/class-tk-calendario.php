@@ -71,17 +71,15 @@ class TK_Calendario {
 		$uid = get_current_user_id();
 		$mis = array();
 		if ( $ev ) {
-			foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT evento_id, codigo, validado FROM ' . TK_DB::t( 'inscripciones' ) . ' WHERE user_id = %d', $uid ), ARRAY_A ) as $i ) {
-				$mis[ (int) $i['evento_id'] ] = $i;
+			foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT evento_id, codigo, validado FROM ' . TK_DB::t( 'inscripciones' ) . ' WHERE user_id = %d ORDER BY id', $uid ), ARRAY_A ) as $i ) {
+				$mis[ (int) $i['evento_id'] ][] = array( 'codigo' => $i['codigo'], 'validado' => $i['validado'] ? get_date_from_gmt( $i['validado'], 'd/m H:i' ) : null );
 			}
 		}
 		$hoy = current_time( 'Y-m-d' );
 		foreach ( $ev as &$e ) {
 			$e['precio']   = (int) $e['precio'];
-			$i             = $mis[ (int) $e['id'] ] ?? null;
-			$e['inscrito'] = (bool) $i;
-			$e['ticket']   = $i ? $i['codigo'] : null;
-			$e['validado'] = $i && $i['validado'] ? get_date_from_gmt( $i['validado'], 'd/m H:i' ) : null;
+			$e['tickets']  = $mis[ (int) $e['id'] ] ?? array();
+			$e['inscrito'] = (bool) $e['tickets'];
 			$e['pasado']   = ( $e['fecha_fin'] ?: $e['fecha'] ) < $hoy;
 		}
 		return array( 'mes' => sprintf( '%04d-%02d', $y, $m ), 'eventos' => $ev );
@@ -103,8 +101,14 @@ class TK_Calendario {
 		if ( $e['fecha'] < current_time( 'Y-m-d' ) ) {
 			return new WP_Error( 'tk_evento', 'Este evento ya ha empezado.', array( 'status' => 400 ) );
 		}
-		$t = TK_DB::t( 'inscripciones' );
-		if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE evento_id = %d AND user_id = %d", $e['id'], $uid ) ) ) {
+		$t        = TK_DB::t( 'inscripciones' );
+		$comida   = 'comida' === $e['tipo'];
+		$cantidad = $comida ? max( 1, min( 20, (int) $req->get_param( 'cantidad' ) ) ) : 1;
+		$clave    = preg_replace( '/[^a-z0-9-]/i', '', (string) $req->get_param( 'clave' ) );
+		if ( $comida && strlen( $clave ) < 8 ) {
+			return new WP_Error( 'tk_clave', 'Falta la clave de la compra.', array( 'status' => 400 ) );
+		}
+		if ( ! $comida && $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE evento_id = %d AND user_id = %d", $e['id'], $uid ) ) ) {
 			return array( 'ok' => true, 'ya' => true );
 		}
 		$mov_id = null;
@@ -112,22 +116,29 @@ class TK_Calendario {
 			$mov = TK_Ledger::apply( array(
 				'user_id'     => $uid,
 				'tipo'        => 'cobro',
-				'importe'     => -(int) $e['precio'],
+				'importe'     => -(int) $e['precio'] * $cantidad,
 				'simulado'    => tk_es_prueba() ? 1 : 0,
 				'referencia'  => ( 'comida' === $e['tipo'] ? 'Comida: ' : 'Evento: ' ) . $e['titulo'],
-				'clave_unica' => 'evento-' . $e['id'] . '-' . $uid,
+				'clave_unica' => $comida ? 'comida-' . $e['id'] . '-' . substr( $clave, 0, 60 ) : 'evento-' . $e['id'] . '-' . $uid,
 				'operador_id' => $uid,
 				'soporte'     => 'web',
-				'detalle'     => array( array( 'nombre' => $e['titulo'], 'cantidad' => 1, 'precio' => (int) $e['precio'] ) ),
+				'detalle'     => array( array( 'nombre' => $e['titulo'], 'cantidad' => $cantidad, 'precio' => (int) $e['precio'] ) ),
 			) );
 			if ( is_wp_error( $mov ) ) {
 				return $mov; // p. ej. saldo insuficiente
 			}
+			if ( ! empty( $mov['repetido'] ) ) { // reintento de una compra ya hecha: no se duplican tickets
+				return array( 'ok' => true, 'ya' => true, 'saldo' => TK_Ledger::balance( $uid ) );
+			}
 			$mov_id = (int) $mov['id'];
 		}
-		$codigo = self::nuevo_codigo();
-		$wpdb->insert( $t, array( 'evento_id' => $e['id'], 'user_id' => $uid, 'movimiento_id' => $mov_id, 'codigo' => $codigo, 'creado' => current_time( 'mysql', true ) ) );
-		return array( 'ok' => true, 'ticket' => $codigo, 'saldo' => TK_Ledger::balance( $uid ) );
+		// Un ticket con su QR por cada comida comprada (o uno por inscripción).
+		$codigos = array();
+		for ( $n = 0; $n < $cantidad; $n++ ) {
+			$codigos[] = self::nuevo_codigo();
+			$wpdb->insert( $t, array( 'evento_id' => $e['id'], 'user_id' => $uid, 'movimiento_id' => $mov_id, 'codigo' => end( $codigos ), 'creado' => current_time( 'mysql', true ) ) );
+		}
+		return array( 'ok' => true, 'tickets' => $codigos, 'saldo' => TK_Ledger::balance( $uid ) );
 	}
 
 	/** Código del ticket (entrada o recogida de comida): TKE + 24 hex, imposible de adivinar. */
