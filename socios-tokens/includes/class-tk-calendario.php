@@ -52,7 +52,7 @@ class TK_Calendario {
 		$ini = sprintf( '%04d-%02d-01', $y, $m );
 		$fin = gmdate( 'Y-m-t', strtotime( $ini ) );
 		return $wpdb->get_results( $wpdb->prepare(
-			'SELECT id, titulo, fecha, fecha_fin, hora, lugar, descripcion, tipo, precio FROM ' . TK_DB::t( 'eventos' ) . ' WHERE fecha <= %s AND COALESCE(fecha_fin, fecha) >= %s ORDER BY fecha, hora, id',
+			'SELECT id, titulo, fecha, fecha_fin, hora, lugar, descripcion, tipo, precio, max_socio FROM ' . TK_DB::t( 'eventos' ) . ' WHERE fecha <= %s AND COALESCE(fecha_fin, fecha) >= %s ORDER BY fecha, hora, id',
 			$fin, $ini
 		), ARRAY_A );
 	}
@@ -79,6 +79,7 @@ class TK_Calendario {
 		foreach ( $ev as &$e ) {
 			$e['precio']   = (int) $e['precio'];
 			$e['tickets']  = $mis[ (int) $e['id'] ] ?? array();
+			$e['max']      = (int) $e['max_socio'] ? max( 0, (int) $e['max_socio'] - count( $e['tickets'] ) ) : 20; // cuántas más puede comprar
 			$e['inscrito'] = (bool) $e['tickets'];
 			$e['pasado']   = ( $e['fecha_fin'] ?: $e['fecha'] ) < $hoy;
 		}
@@ -104,6 +105,13 @@ class TK_Calendario {
 		$t        = TK_DB::t( 'inscripciones' );
 		$comida   = 'comida' === $e['tipo'];
 		$cantidad = $comida ? max( 1, min( 20, (int) $req->get_param( 'cantidad' ) ) ) : 1;
+		if ( $comida && (int) $e['max_socio'] > 0 ) {
+			$ya = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE evento_id = %d AND user_id = %d", $e['id'], $uid ) );
+			if ( $ya + $cantidad > (int) $e['max_socio'] ) {
+				$q = max( 0, (int) $e['max_socio'] - $ya );
+				return new WP_Error( 'tk_maximo', $q ? 'Solo puedes comprar ' . $q . ' más de esta comida.' : 'Ya tienes el máximo de ' . (int) $e['max_socio'] . ' de esta comida.', array( 'status' => 400 ) );
+			}
+		}
 		$clave    = preg_replace( '/[^a-z0-9-]/i', '', (string) $req->get_param( 'clave' ) );
 		if ( $comida && strlen( $clave ) < 8 ) {
 			return new WP_Error( 'tk_clave', 'Falta la clave de la compra.', array( 'status' => 400 ) );
@@ -283,6 +291,7 @@ class TK_Calendario {
 			'descripcion' => sanitize_textarea_field( $p['descripcion'] ?? '' ),
 			'tipo'        => isset( self::TIPOS[ $p['tipo'] ?? '' ] ) ? $p['tipo'] : 'informativo',
 			'precio'      => 0,
+			'max_socio'   => (int) ( $p['max_socio'] ?? 0 ) > 0 ? (int) $p['max_socio'] : null,
 		);
 		if ( in_array( $datos['tipo'], array( 'pago', 'comida' ), true ) ) {
 			if ( ! preg_match( '/^\d+([.,]\d)?$/', trim( $p['precio'] ?? '' ) ) || (float) str_replace( ',', '.', $p['precio'] ) <= 0 ) {
@@ -359,6 +368,7 @@ class TK_Calendario {
 		}
 		echo '</td></tr>';
 		echo '<tr id="tkc-precio"' . ( in_array( $e['tipo'], array( 'pago', 'comida' ), true ) ? '' : ' hidden' ) . '><th>Precio (€)</th><td><input name="precio" size="8" pattern="\\d+([.,]\\d)?" value="' . esc_attr( $e['precio'] ? tk_fmt( $e['precio'] ) : '' ) . '"></td></tr>';
+		echo '<tr><th>Máximo por socio</th><td><input name="max_socio" type="number" min="1" max="99" size="4" value="' . esc_attr( $e['max_socio'] ?? ( 'comida' === $e['tipo'] || ! $e['id'] ? 10 : '' ) ) . '"> <span class="description">Solo en comidas: cuántas puede comprar cada socio. Vacío, sin límite.</span></td></tr>';
 		echo '<tr><th>Descripción</th><td><textarea name="descripcion" rows="3" class="large-text">' . esc_textarea( (string) $e['descripcion'] ) . '</textarea></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );

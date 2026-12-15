@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * de tk_saldos es siempre la suma de los movimientos del socio.
  */
 class TK_DB {
-	const VERSION = '11';
+	const VERSION = '12';
 
 	public static function t( $name ) {
 		global $wpdb;
@@ -65,6 +65,7 @@ class TK_DB {
 			categoria VARCHAR(60) NULL,
 			publico VARCHAR(10) NOT NULL DEFAULT 'ambos',
 			evento_id BIGINT UNSIGNED NULL,
+			max_socio INT NULL,
 			activo TINYINT(1) NOT NULL DEFAULT 1,
 			orden INT NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id)
@@ -91,6 +92,7 @@ class TK_DB {
 			descripcion TEXT NULL,
 			tipo VARCHAR(20) NOT NULL DEFAULT 'informativo',
 			precio BIGINT NOT NULL DEFAULT 0,
+			max_socio INT NULL,
 			creado DATETIME NOT NULL,
 			PRIMARY KEY  (id),
 			KEY fecha (fecha)
@@ -170,6 +172,16 @@ class TK_DB {
 					}
 				}
 			}
+		}
+
+		// Una vez: máximo de 10 por socio en comidas (productos con QR y comidas del calendario).
+		if ( (int) get_option( 'tk_db_version' ) < 12 ) {
+			foreach ( $wpdb->get_results( 'SELECT id, categoria FROM ' . self::t( 'productos' ) . ' WHERE max_socio IS NULL', ARRAY_A ) as $pr ) {
+				if ( tk_cat_ticket( $pr['categoria'] ) ) {
+					$wpdb->update( self::t( 'productos' ), array( 'max_socio' => 10 ), array( 'id' => (int) $pr['id'] ) );
+				}
+			}
+			$wpdb->query( 'UPDATE ' . self::t( 'eventos' ) . " SET max_socio = 10 WHERE tipo = 'comida' AND max_socio IS NULL" );
 		}
 
 		update_option( 'tk_db_version', self::VERSION );

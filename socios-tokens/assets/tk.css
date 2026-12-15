@@ -385,3 +385,15 @@
 /* 0.9.7: descargar QR */
 .tk-qr-dl{display:inline-block;margin:.5em auto 0;padding:.55em 1.1em;border:1px solid #1F284B;border-radius:6px;color:#1F284B!important;text-decoration:none!important;font-weight:600;min-height:44px;line-height:1.7}
 .tk-qr-dl-p{text-align:center;margin:.4em 0}
+/* 0.9.8: QR en carrusel horizontal y máximo por socio */
+.tk-slide{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+.tk-slide::-webkit-scrollbar{display:none}
+.tk-slide .tk-ticket-qr{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.tk-ticket-qr+.tk-ticket-qr{border-top:0!important;padding-top:0!important}
+.tk-slide-nav{display:flex;align-items:center;justify-content:center;gap:.8em;margin:.4em 0 .2em}
+.tk-slide-b{width:44px;height:44px;border-radius:50%;border:1px solid #1F284B;background:#fff;color:#1F284B;font-size:1.4em;line-height:1;padding:0;cursor:pointer}
+.tk-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60%}
+.tk-dots i{width:8px;height:8px;border-radius:50%;background:#c3c7cf}
+.tk-dots i.on{background:#1F284B}
+.tk .tk-quedan{color:#771613;font-weight:600}
+.tk .tk-grid button:disabled{opacity:.45}

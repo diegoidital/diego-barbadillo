@@ -221,6 +221,7 @@ class TK_Admin {
 			'categoria' => in_array( $p['categoria'] ?? '', tk_categorias(), true ) ? $p['categoria'] : '',
 			'publico'   => in_array( $p['publico'] ?? '', array( 'adulto', 'infantil', 'ambos' ), true ) ? $p['publico'] : 'ambos',
 			'evento_id' => isset( self::eventos_ticket()[ (int) ( $p['evento_id'] ?? 0 ) ] ) ? (int) $p['evento_id'] : null,
+			'max_socio' => (int) ( $p['max_socio'] ?? 0 ) > 0 ? min( 999, (int) $p['max_socio'] ) : null,
 		);
 		if ( '' === $data['nombre'] || $data['precio'] <= 0 || '' === $data['categoria'] ) {
 			return new WP_Error( 'tk', 'Nombre, precio y categoría son obligatorios.' );
@@ -282,7 +283,7 @@ class TK_Admin {
 			wp_send_json_error( $data->get_error_message() );
 		}
 		$wpdb->update( TK_DB::t( 'productos' ), $data, array( 'id' => (int) $p['id'] ) );
-		wp_send_json_success( array( 'nombre' => $data['nombre'], 'precio' => self::precio_txt( $data['precio'] ), 'categoria' => $data['categoria'], 'publico' => $data['publico'], 'evento_id' => (int) $data['evento_id'] ) );
+		wp_send_json_success( array( 'nombre' => $data['nombre'], 'precio' => self::precio_txt( $data['precio'] ), 'categoria' => $data['categoria'], 'publico' => $data['publico'], 'evento_id' => (int) $data['evento_id'], 'max_socio' => (string) $data['max_socio'] ) );
 	}
 
 	/** Casilla «En la carta». */
@@ -311,19 +312,20 @@ class TK_Admin {
 		echo '<table class="form-table" role="presentation">';
 		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required></td></tr>';
 		echo '<tr><th><label for="tk-precio">Precio (€)</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
-		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required onchange="var m=' . esc_attr( wp_json_encode( (object) tk_setting( 'cat_publico' ) ) ) . ';document.getElementById(\'tk-pub\').value=m[this.value]||\'ambos\'"><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías, su orden y a quién van por defecto se cambian en Productos → Categorías.</span></td></tr>';
+		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required onchange="var m=' . esc_attr( wp_json_encode( (object) tk_setting( 'cat_publico' ) ) ) . ';document.getElementById(\'tk-pub\').value=m[this.value]||\'ambos\';var t=' . esc_attr( wp_json_encode( array_values( array_filter( tk_categorias(), 'tk_cat_ticket' ) ) ) ) . ';document.getElementById(\'tk-max\').value=t.indexOf(this.value)>-1?10:\'\'"><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías, su orden y a quién van por defecto se cambian en Productos → Categorías.</span></td></tr>';
 		echo '<tr><th><label for="tk-pub">Para</label></th><td><select id="tk-pub" name="publico">' . self::publico_opts( 'ambos' ) . '</select> <span class="description">Quién puede comprarlo. En el cobro solo salen los productos del perfil del socio.</span></td></tr>';
 		echo '<tr><th><label for="tk-ev">Ticket QR</label></th><td><select id="tk-ev" name="evento_id">' . self::ticket_opts( 0 ) . '</select> <span class="description">Opcional. Los productos de categorías con «Ticket QR» (por ejemplo Comidas) ya dan un QR por unidad sin elegir nada. Vincúlalo a un evento del calendario solo si el QR debe valer únicamente ese día.</span></td></tr>';
+		echo '<tr><th><label for="tk-max">Máximo por socio</label></th><td><input id="tk-max" name="max_socio" type="number" min="1" max="999" style="width:6em"> <span class="description">Para productos con QR (comidas): cuántas unidades puede comprar cada socio en total. Vacío, sin límite. Las comidas se ponen solas en 10.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
 		echo '</form>';
 
 		echo '<h2>Carta</h2><p class="description">Desmarca «En la carta» para que un producto deje de salir en el cobro. «Editar» lo cambia en su misma línea.</p>';
-		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:9em">Para</th><th>Ticket QR</th><th style="width:7em">Precio (€)</th><th style="width:12em"></th></tr></thead><tbody>';
+		echo '<table class="widefat striped tk-prod"><thead><tr><th style="width:7em">En la carta</th><th>Producto</th><th>Categoría</th><th style="width:9em">Para</th><th>Ticket QR</th><th style="width:6em">Máx. socio</th><th style="width:7em">Precio (€)</th><th style="width:12em"></th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
-			echo '<tr data-id="' . (int) $r['id'] . '" data-nombre="' . esc_attr( $r['nombre'] ) . '" data-precio="' . esc_attr( self::precio_txt( $r['precio'] ) ) . '" data-categoria="' . esc_attr( $r['categoria'] ) . '" data-publico="' . esc_attr( $r['publico'] ?: 'ambos' ) . '" data-evento="' . (int) $r['evento_id'] . '"' . ( $r['activo'] ? '' : ' class="tk-off"' ) . '>';
+			echo '<tr data-id="' . (int) $r['id'] . '" data-nombre="' . esc_attr( $r['nombre'] ) . '" data-precio="' . esc_attr( self::precio_txt( $r['precio'] ) ) . '" data-categoria="' . esc_attr( $r['categoria'] ) . '" data-publico="' . esc_attr( $r['publico'] ?: 'ambos' ) . '" data-evento="' . (int) $r['evento_id'] . '" data-max="' . esc_attr( (string) $r['max_socio'] ) . '"' . ( $r['activo'] ? '' : ' class="tk-off"' ) . '>';
 			echo '<td><input type="checkbox" class="tk-activo" aria-label="En la carta"' . checked( (int) $r['activo'], 1, false ) . '></td>';
-			echo '<td class="c-nombre">' . esc_html( $r['nombre'] ) . '</td><td class="c-cat">' . esc_html( $r['categoria'] ) . '</td><td class="c-pub">' . esc_html( self::publico_txt( $r['publico'] ) ) . '</td><td class="c-ev">' . esc_html( self::eventos_ticket()[ (int) $r['evento_id'] ] ?? '—' ) . '</td><td class="c-precio">' . esc_html( self::precio_txt( $r['precio'] ) ) . '</td>';
+			echo '<td class="c-nombre">' . esc_html( $r['nombre'] ) . '</td><td class="c-cat">' . esc_html( $r['categoria'] ) . '</td><td class="c-pub">' . esc_html( self::publico_txt( $r['publico'] ) ) . '</td><td class="c-ev">' . esc_html( self::eventos_ticket()[ (int) $r['evento_id'] ] ?? '—' ) . '</td><td class="c-max">' . esc_html( $r['max_socio'] ?: '—' ) . '</td><td class="c-precio">' . esc_html( self::precio_txt( $r['precio'] ) ) . '</td>';
 			echo '<td class="c-acc"><button type="button" class="button button-small tk-editar">Editar</button></td></tr>';
 		}
 		echo '</tbody></table>';
@@ -354,6 +356,7 @@ class TK_Admin {
 		tr.querySelector('.c-precio').textContent = tr.dataset.precio;
 		tr.querySelector('.c-pub').textContent = pubTxt[tr.dataset.publico] || 'Ambos';
 		tr.querySelector('.c-ev').textContent = evTxt[tr.dataset.evento] || '—';
+		tr.querySelector('.c-max').textContent = tr.dataset.max || '—';
 		tr.querySelector('.c-acc').innerHTML = '<button type="button" class="button button-small tk-editar">Editar</button>';
 	}
 	function editar(tr) {
@@ -364,6 +367,7 @@ class TK_Admin {
 		tr.querySelector('.c-pub select').value = tr.dataset.publico || 'ambos';
 		tr.querySelector('.c-ev').innerHTML = '<select name="evento_id">' + evOpts + '</select>';
 		tr.querySelector('.c-ev select').value = tr.dataset.evento > 0 ? tr.dataset.evento : '';
+		tr.querySelector('.c-max').innerHTML = '<input name="max_socio" type="number" min="1" max="999" style="width:5em" value="' + esc(tr.dataset.max) + '">';
 		tr.querySelector('.c-precio').innerHTML = '<input name="precio" inputmode="decimal" value="' + esc(tr.dataset.precio) + '">';
 		tr.querySelector('.c-acc').innerHTML = '<button type="button" class="button button-primary button-small tk-guardar">Guardar</button> <button type="button" class="button button-small tk-cancelar">Cancelar</button>';
 		tr.querySelector('.c-nombre input').focus();
@@ -375,7 +379,8 @@ class TK_Admin {
 			precio: tr.querySelector('[name=precio]').value,
 			categoria: tr.querySelector('[name=categoria]').value,
 			publico: tr.querySelector('[name=publico]').value,
-			evento_id: tr.querySelector('[name=evento_id]').value
+			evento_id: tr.querySelector('[name=evento_id]').value,
+			max_socio: tr.querySelector('[name=max_socio]').value
 		}).then(function (r) {
 			if (!r.success) {
 				b.disabled = false;
@@ -383,7 +388,7 @@ class TK_Admin {
 				e.className = 'tk-err'; e.textContent = r.data || 'No se pudo guardar.';
 				return;
 			}
-			tr.dataset.nombre = r.data.nombre; tr.dataset.precio = r.data.precio; tr.dataset.categoria = r.data.categoria; tr.dataset.publico = r.data.publico; tr.dataset.evento = r.data.evento_id;
+			tr.dataset.nombre = r.data.nombre; tr.dataset.precio = r.data.precio; tr.dataset.categoria = r.data.categoria; tr.dataset.publico = r.data.publico; tr.dataset.evento = r.data.evento_id; tr.dataset.max = r.data.max_socio;
 			ver(tr);
 		});
 	}

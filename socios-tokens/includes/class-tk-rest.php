@@ -107,7 +107,21 @@ class TK_Rest {
 	/** Muestra el titular antes de cobrar, para que el operador lo compruebe. */
 	public static function lookup( WP_REST_Request $req ) {
 		$id = TK_Members::identify( $req->get_param( 'codigo' ) );
-		return is_wp_error( $id ) ? $id : self::member_summary( $id['user_id'] );
+		return is_wp_error( $id ) ? $id : self::member_summary( $id['user_id'] ) + array( 'restantes' => (object) self::restantes( $id['user_id'] ) );
+	}
+
+	/** Unidades que aún puede comprar el socio de cada producto con máximo (id => restantes). */
+	public static function restantes( $user_id ) {
+		global $wpdb;
+		$out = array();
+		$rows = $wpdb->get_results( $wpdb->prepare(
+			'SELECT p.id, p.max_socio, (SELECT COUNT(*) FROM ' . TK_DB::t( 'inscripciones' ) . ' i WHERE i.producto_id = p.id AND i.user_id = %d) AS ya FROM ' . TK_DB::t( 'productos' ) . ' p WHERE p.max_socio > 0',
+			$user_id
+		), ARRAY_A );
+		foreach ( $rows as $r ) {
+			$out[ (int) $r['id'] ] = max( 0, (int) $r['max_socio'] - (int) $r['ya'] );
+		}
+		return $out;
 	}
 
 	public static function charge( WP_REST_Request $req ) {
@@ -123,6 +137,7 @@ class TK_Rest {
 		$total  = 0;
 		$lineas = array();
 		$tickets = array(); // productos vinculados a una comida o evento: un QR por unidad
+		$quedan  = self::restantes( $id['user_id'] );
 		foreach ( $items as $it ) {
 			$pid = isset( $it['id'] ) ? (int) $it['id'] : 0;
 			$qty = isset( $it['cantidad'] ) ? (int) $it['cantidad'] : 0;
@@ -137,6 +152,9 @@ class TK_Rest {
 				return new WP_Error( 'tk_producto', '«' . $p['nombre'] . '» no está disponible para socios ' . ( 'infantil' === $perfil ? 'infantiles' : 'adultos' ) . '.', array( 'status' => 400 ) );
 			}
 			$total   += (int) $p['precio'] * $qty;
+			if ( isset( $quedan[ (int) $p['id'] ] ) && $qty > $quedan[ (int) $p['id'] ] ) {
+				return new WP_Error( 'tk_maximo', '«' . $p['nombre'] . '»: este socio solo puede comprar ' . $quedan[ (int) $p['id'] ] . ' más.', array( 'status' => 400 ) );
+			}
 			$lineas[] = array( 'id' => (int) $p['id'], 'nombre' => $p['nombre'], 'precio' => (int) $p['precio'], 'cantidad' => $qty );
 			if ( $p['evento_id'] ) {
 				$tickets[] = array( (int) $p['evento_id'], $qty, null, null );

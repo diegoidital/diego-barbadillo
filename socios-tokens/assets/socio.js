@@ -147,17 +147,25 @@
   function precioTxt(e) { return dePago(e) ? (e.tipo === 'comida' ? 'Precio: ' : 'De pago: ') + fmt(e.precio) + ' €' : 'Gratis'; }
 
   /* Ticket con QR: se enseña en la entrada del evento o al recoger la comida. */
+  /* Varios QR del mismo producto: se pasan deslizando en horizontal. */
   function ticketHtml(e) {
-    var n = e.tickets.length, h = '<p class="tk-ticket-ayuda">' + (e.tipo === 'comida' ? 'Enseña un QR por cada comida que recojas.' : 'Enséñalo en la entrada.') + '</p>';
+    var n = e.tickets.length, h = '<p class="tk-ticket-ayuda">' + (e.tipo === 'comida' ? (n > 1 ? 'Enseña un QR por cada comida. Desliza para ver los demás.' : 'Enséñalo para recoger la comida.') : 'Enséñalo en la entrada.') + '</p><div class="tk-slide">';
     e.tickets.forEach(function (t, i) {
-      h += '<div class="tk-ticket-qr">' + (n > 1 ? '<p class="tk-ticket-n">' + (e.tipo === 'comida' ? 'Comida ' : 'Entrada ') + (i + 1) + ' de ' + n + '</p>' : '') +
+      h += '<div class="tk-ticket-qr">' + (n > 1 ? '<p class="tk-ticket-n">' + (i + 1) + ' de ' + n + '</p>' : '') +
         (t.validado ? '<p class="tk-ev-tipo">Usado el ' + esc(t.validado) + '</p>' : '') +
         '<div class="tk-qr-img' + (t.validado ? ' usado' : '') + '">' + qrSvg(t.codigo) + '</div>' +
         (t.validado ? '' : qrDescarga(t.codigo, (e.titulo || 'ticket').replace(/[^a-z0-9áéíóúñ]+/gi, '-') + (n > 1 ? '-' + (i + 1) : ''))) + '</div>';
     });
+    h += '</div>';
+    if (n > 1) {
+      h += '<div class="tk-slide-nav"><button type="button" class="tk-slide-b" data-sl="-1" aria-label="Anterior">‹</button><span class="tk-dots">';
+      for (var i = 0; i < n; i++) h += '<i' + (i ? '' : ' class="on"') + '></i>';
+      h += '</span><button type="button" class="tk-slide-b" data-sl="1" aria-label="Siguiente">›</button></div>';
+    }
     return h;
   }
   function comprarHtml(e, otra) {
+    if (e.max === 0) return '<p class="tk-ev-tipo">Ya tienes el máximo de esta comida.</p>';
     return '<div class="tk-cant"><span>' + (otra ? 'Comprar más:' : 'Cantidad:') + '</span><button type="button" data-cant="-1" aria-label="Una menos">−</button><strong id="tk-cant-n">1</strong><button type="button" data-cant="1" aria-label="Una más">+</button></div>' +
       '<button type="button" class="tk-ev-b" data-ap>Comprar por ' + fmt(e.precio) + ' €</button>';
   }
@@ -194,18 +202,29 @@
     var ap = w.querySelector('[data-ap]'), cant = 1;
     w.querySelectorAll('[data-cant]').forEach(function (b) {
       b.onclick = function () {
-        cant = Math.max(1, Math.min(20, cant + +b.dataset.cant));
+        cant = Math.max(1, Math.min(e.max || 20, cant + +b.dataset.cant));
         w.querySelector('#tk-cant-n').textContent = cant;
         ap.textContent = 'Comprar por ' + fmt(e.precio * cant) + ' €';
       };
     });
+    var sl = w.querySelector('.tk-slide');
+    if (sl) {
+      var dots = w.querySelectorAll('.tk-dots i');
+      sl.addEventListener('scroll', function () {
+        var k = Math.round(sl.scrollLeft / sl.clientWidth);
+        dots.forEach(function (d, j) { d.classList.toggle('on', j === k); });
+      }, { passive: true });
+      w.querySelectorAll('[data-sl]').forEach(function (b) {
+        b.onclick = function () { sl.scrollBy({ left: +b.dataset.sl * sl.clientWidth, behavior: 'smooth' }); };
+      });
+    }
     var claveCompra = clave(); // la misma en reintentos: no se cobra dos veces
     if (ap) ap.onclick = function () {
       var importe = e.precio * (e.tipo === 'comida' ? cant : 1);
       if (dePago(e) && !confirm('Se descontarán ' + fmt(importe) + ' € de tu saldo' + (cant > 1 ? ' por ' + cant + ' comidas' : '') + '. ¿Continuar?')) return;
       ap.disabled = true;
       api('/socio/eventos/' + e.id + '/apuntarse', 'POST', { cantidad: cant, clave: claveCompra }).then(function (r) {
-        e.inscrito = true;
+        e.inscrito = true; if (e.max != null) e.max = Math.max(0, e.max - cant);
         e.tickets = (e.tickets || []).concat((r.tickets || []).map(function (c) { return { codigo: c, validado: null }; }));
         if (dePago(e)) load(); else calendario();
         popup(e); // se queda abierta con el QR del ticket
@@ -287,15 +306,23 @@
     var box = root.querySelector('#tk-entr'); if (!box) return;
     api('/socio/entradas').then(function (r) {
       if (!r.entradas.length) { box.innerHTML = '<p class="tk-cal-vacio">Aquí aparecerán los QR de los eventos a los que te apuntes y de las comidas que compres.</p>'; return; }
+      // Un solo elemento por comida o evento, con todos sus QR dentro.
+      var grupos = [], idx = {};
+      r.entradas.forEach(function (t) {
+        var k = t.id ? 'e' + t.id : 'p' + t.titulo;
+        if (!(k in idx)) { idx[k] = grupos.length; grupos.push(Object.assign({}, t, { inscrito: true, soloTicket: true, tickets: [] })); }
+        grupos[idx[k]].tickets.push({ codigo: t.codigo, validado: t.validado });
+      });
+      grupos.forEach(function (g) { g.tickets.sort(function (x, y) { return !!x.validado - !!y.validado; }); }); // sin usar, primero
       var h = '';
-      r.entradas.forEach(function (t, i) {
-        h += '<button type="button" class="tk-ev tk-ev-' + (t.tipo === 'comida' ? 'comida' : 'apuntarse') + (t.validado ? ' tk-ev-usado' : '') + '" data-t="' + i + '"><span class="tk-ev-f">' + esc(fechaTxt(t)) + (t.hora ? ', ' + esc(t.hora) : '') +
-          '</span><span class="tk-ev-c"><strong>' + esc(t.titulo) + '</strong><span class="tk-ev-tipo">' + (t.validado ? 'Usado' : 'Ver QR') + '</span></span></button>';
+      grupos.forEach(function (g, i) {
+        var libres = g.tickets.filter(function (t) { return !t.validado; }).length, n = g.tickets.length;
+        h += '<button type="button" class="tk-ev tk-ev-' + (g.tipo === 'comida' ? 'comida' : 'apuntarse') + (libres ? '' : ' tk-ev-usado') + '" data-t="' + i + '"><span class="tk-ev-f">' + esc(fechaTxt(g)) + (g.hora ? ', ' + esc(g.hora) : '') +
+          '</span><span class="tk-ev-c"><strong>' + (n > 1 ? n + '× ' : '') + esc(g.titulo) + '</strong><span class="tk-ev-tipo">' +
+          (!libres ? (n > 1 ? 'Usados' : 'Usado') : n > 1 ? 'Ver ' + libres + ' QR' + (libres < n ? ' · ' + (n - libres) + ' usado' + (n - libres > 1 ? 's' : '') : '') : 'Ver QR') + '</span></span></button>';
       });
       box.innerHTML = h;
-      box.querySelectorAll('[data-t]').forEach(function (b) {
-        b.onclick = function () { var t = r.entradas[b.dataset.t]; popup(Object.assign({}, t, { inscrito: true, soloTicket: true, tickets: [{ codigo: t.codigo, validado: t.validado }] })); };
-      });
+      box.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { popup(grupos[b.dataset.t]); }; });
     }).catch(function () { box.innerHTML = ''; });
   }
 

@@ -96,8 +96,10 @@
         '<span class="tk-cat-t">' + esc(c).replace(/\//g, '/<wbr>') + '</span><span class="tk-cat-f" aria-hidden="true">▾</span></button>' +
         '<div class="tk-grid"' + (abierta ? '' : ' hidden') + '>';
       grupos[c].forEach(function (p) {
-        h += '<button data-p="' + p.id + '"><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + ' €' + '</small>' +
-          (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') + '</button>';
+        var q = socio.restantes[p.id], tope = q != null && (carrito[p.id] || 0) >= q;
+        h += '<button data-p="' + p.id + '"' + (tope ? ' disabled' : '') + '><strong>' + esc(p.nombre) + '</strong><small>' + fmt(p.precio) + ' €' + '</small>' +
+          (carrito[p.id] ? '<small>× ' + carrito[p.id] + '</small>' : '') +
+          (q != null ? '<small class="tk-quedan">' + (q ? 'Máx. ' + q : 'Máximo alcanzado') + '</small>' : '') + '</button>';
       });
       h += '</div>';
     });
@@ -142,7 +144,7 @@
     if (/^TKE[0-9A-F]{24}$/i.test(codigo)) return validarEntrada(codigo);
     resultado('<div class="tk-msg">Buscando socio…</div>');
     api('/terminal/consultar', 'POST', { codigo: codigo }).then(function (s) {
-      socio = { codigo: codigo, socio: s.socio, numero: s.numero, saldo: s.saldo, perfil: s.perfil || 'adulto' };
+      socio = { codigo: codigo, socio: s.socio, numero: s.numero, saldo: s.saldo, perfil: s.perfil || 'adulto', restantes: s.restantes || {} };
       carrito = {}; clave = null; aviso = ''; pintar();
     }).catch(function (e) { resultado('<div class="tk-msg err">' + esc(e.message || 'Error') + '</div>'); });
   }
