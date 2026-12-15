@@ -26,8 +26,8 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 - ✅ `#formulario2`: en `/landing-english/` (x4 botones) → `#formulario1` (la página tiene secciones `formulario1` y `formulario2`; ahora los 6 botones van a `formulario1`, que existe). Backup `/root/elem_19814_b1_*.json`. En `/empresas/` **NO se toca**: solo tiene sección `formulario2` y sus 2 botones ya van a `#formulario2` (funciona). frances/italiano: solo `formulario1`, 6 botones a #formulario1 ✓.
   - 🟡 (HubSpot) el "acepto la política de privacidad" del checkbox va dentro del form de HubSpot.
 - 🟡 Pie de TODAS las páginas: "Clases particulares de inglés online", "Clases de idiomas para niños" y "Formación… (FUNDAE)" son **texto sin enlace**. Deben enlazar a su página.
-- 🟡 Menú y pie: Francés e Italiano a veces van a `/frances/` `/italiano/` (landings) y otras a `/cursos-de-idiomas/…`. Unificar destino.
-- 🟡 Botón de WhatsApp: mensaje predefinido **duplicado** ("…en la¡Hola! Acabo de ver…"). Una sola frase.
+- ✅/🔵 Menú y pie: Francés e Italiano. El **menú WP ya es correcto** (ítems 22287/22289 → `/cursos-de-idiomas/frances|italiano/`, las páginas buenas). Los enlaces a las landings `/frances/` `/italiano/` son páginas de campaña → su unificación es la decisión SEO de canibalización (Lorena). El menú no requiere cambio.
+- ✅ Botón de WhatsApp: el duplicado NO era el plugin (su `pre_filled` estaba limpio); eran **2 enlaces `wa.me` incrustados en el pie** (`main-footer-2` 22226 y `pie-de-pagina` 22053) con el `?text=` partido/duplicado. **Corregido** (4 enlaces → mensaje canónico). Backups `/root/elem_22226_wafix_*.json`, `/root/elem_22053_wafix_*.json`. Verificado en vivo: sale limpio.
 - 🟡 (HubSpot) `/clases-de-prueba/`: ofrece **Alemán**, que no existe como curso. Es un campo del **formulario de HubSpot** → se quita en HubSpot, no en WordPress.
 
 ### Restos de plantilla visibles
