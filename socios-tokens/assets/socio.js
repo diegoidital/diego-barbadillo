@@ -53,7 +53,7 @@
     h += '</div>';
 
     h += '<div class="tk-tabs" role="tablist">';
-    [['recargar', 'Recargar'], ['pagar', 'Pagar'], ['historial', 'Historial'], ['calendario', 'Calendario']].forEach(function (t) {
+    [['recargar', 'Recargar'], ['pagar', 'Pagar'], ['misqr', 'Mis QR'], ['historial', 'Historial'], ['calendario', 'Calendario']].forEach(function (t) {
       h += '<button type="button" role="tab" class="tk-tab' + (tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '</button>';
     });
     h += '</div>';
@@ -66,7 +66,8 @@
 
     h += '<section class="tk-panel" data-panel="pagar"' + (tab === 'pagar' ? '' : ' hidden') + '>' +
       '<p>Enséñalo en la barra para que lo escaneen:</p><div class="tk-qr-img">' + qrSvg(TKS.qr) + '</div><div class="tk-qr tk-qr-big">' + esc(TKS.qr) + '</div>' +
-      '<p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p><div id="tk-entr"></div></section>';
+      '<p class="tk-qr-gen"><button id="tk-qr-b">Generar código nuevo</button><small>Hazlo si crees que alguien lo ha copiado.</small></p></section>';
+    h += '<section class="tk-panel" data-panel="misqr"' + (tab === 'misqr' ? '' : ' hidden') + '><div id="tk-entr"></div></section>';
 
     h += '<section class="tk-panel" data-panel="historial"' + (tab === 'historial' ? '' : ' hidden') + '><table class="tk-hist"><tbody>';
     if (!d.movimientos.length) h += '<tr><td>Aún no hay movimientos.</td></tr>';
@@ -276,8 +277,8 @@
   function entradas() {
     var box = root.querySelector('#tk-entr'); if (!box) return;
     api('/socio/entradas').then(function (r) {
-      if (!r.entradas.length) { box.innerHTML = ''; return; }
-      var h = '<h3 class="tk-entr-t">Mis entradas y comidas</h3>';
+      if (!r.entradas.length) { box.innerHTML = '<p class="tk-cal-vacio">Aquí aparecerán los QR de los eventos a los que te apuntes y de las comidas que compres.</p>'; return; }
+      var h = '';
       r.entradas.forEach(function (t, i) {
         h += '<button type="button" class="tk-ev tk-ev-' + (t.tipo === 'comida' ? 'comida' : 'apuntarse') + (t.validado ? ' tk-ev-usado' : '') + '" data-t="' + i + '"><span class="tk-ev-f">' + esc(fechaTxt(t)) + (t.hora ? ', ' + esc(t.hora) : '') +
           '</span><span class="tk-ev-c"><strong>' + esc(t.titulo) + '</strong><span class="tk-ev-tipo">' + (t.validado ? 'Usado' : 'Ver QR') + '</span></span></button>';

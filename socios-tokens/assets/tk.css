@@ -380,3 +380,5 @@
 .tk .tk-ok-saldo{font-size:1.1em}
 .tk .tk-nuevo{display:block;width:100%;font-size:1.3em;padding:1em;min-height:72px;margin-top:1.2em;border-radius:12px}
 .tk .tk-socio-sel{margin-top:1em}
+/* 0.9.4: pestaña Mis QR; cinco pestañas en el móvil */
+@media (max-width:600px){.tk-tabs .tk-tab{font-size:.72em;padding-left:.15em!important;padding-right:.15em!important}}
