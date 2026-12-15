@@ -17,11 +17,13 @@ Leyenda: ✅ hecho y verificado · 🟡 pendiente (acción técnica clara) · �
 ### Botones a sitio equivocado o inexistente
 - ✅ `/frances/` · `/italiano/`: los 5 botones iban a `#formulario1`/`#formulario2` (inexistentes). Resuelto a mano por el cliente: todos a `#formulario1`. Verificado.
 - 🟡/⚪ `/landing-english/#formulario1`: no pinta formulario porque el form de HubSpot `54b0a4c0…` está **eliminado en HubSpot** (404). El form de HubSpot no aparece (0 px) si no se aceptan cookies. Decisión en HubSpot/marketing.
-- 🟡 `/kairon-kids/`: "Descubre nuestros cursos" → `#clases-kids` (ancla inexistente). "Escoge este programa" (2 botones) sin enlace.
+- ✅ `/kairon-kids/`: "Descubre nuestros cursos" → `#clases-kids` (ancla inexistente) **corregido** a `/cursos-de-idiomas/`. Backup `/root/elem_6554_b1_*.json`. (Pendiente: "Escoge este programa" (2 botones) sin enlace.)
 - 🟡 Fichas de curso: "Contactar" lleva al cuestionario `/que-curso-necesitas/` (debería `/contacto/`). "Seleccionar" de cada plan sin destino (debería el pago del plan).
 - 🟡 `/kairon-adultos/` · `/quienes-somos/`: "¿Qué curso necesitas?" lleva a `/cursos-de-idiomas/` (debería `/que-curso-necesitas/`). En `/kairon-adultos/` los dos "Comienza ahora" van a sitios distintos (debería un destino único).
-- 🟡 `/kairon-empresas/`: "Comienza ahora" lleva a `info.kaironenglish.com` (dominio antiguo). Debería formulario propio.
+- ✅ `/kairon-empresas/`: "Comienza ahora" (x3) iba a `info.kaironenglish.com/formulario-idiomas-fundae-particular` (dominio antiguo) → **corregido** a `/empresas/`. Backup `/root/elem_6663_b1_*.json`.
+- ✅ **Dominio antiguo `info.kaironenglish.com` cerrado en lo publicado:** CTA del blog `/formulario-blog` (8 entradas) → `/contacto/`; `/formulario-idiomas` en preguntas-ingles y 10-adivinanzas → `/contacto/`, en que-es-fundae y transforma-tu-equipo-empresarial → `/empresas/`. Backups `/root/elem_<id>_b1*.json`. (Las revisiones/autoguardados no se tocaron.)
 - ✅ Landing -11 y FUNDAE: enlaces legales a `#`. Landing-11 resuelto (pie → /aviso-legal/, /condiciones-de-uso/, /politica-de-cookies/; copia `/root/elem_22025_preLegal_20261214_101103.json`). FUNDAE dado por cambiado por el cliente.
+- ✅ `#formulario2`: en `/landing-english/` (x4 botones) → `#formulario1` (la página tiene secciones `formulario1` y `formulario2`; ahora los 6 botones van a `formulario1`, que existe). Backup `/root/elem_19814_b1_*.json`. En `/empresas/` **NO se toca**: solo tiene sección `formulario2` y sus 2 botones ya van a `#formulario2` (funciona). frances/italiano: solo `formulario1`, 6 botones a #formulario1 ✓.
   - 🟡 (HubSpot) el "acepto la política de privacidad" del checkbox va dentro del form de HubSpot.
 - 🟡 Pie de TODAS las páginas: "Clases particulares de inglés online", "Clases de idiomas para niños" y "Formación… (FUNDAE)" son **texto sin enlace**. Deben enlazar a su página.
 - 🟡 Menú y pie: Francés e Italiano a veces van a `/frances/` `/italiano/` (landings) y otras a `/cursos-de-idiomas/…`. Unificar destino.
