@@ -26,6 +26,7 @@ class TK_Admin {
 		// Bloques propios en el menú: Productos y Socios.
 		add_menu_page( 'Productos', 'Productos', 'tk_gestionar', 'tk-productos', array( __CLASS__, 'page_productos' ), 'dashicons-food', 57 );
 		add_submenu_page( 'tk-productos', 'Carta', 'Carta', 'tk_gestionar', 'tk-productos', array( __CLASS__, 'page_productos' ) );
+		add_submenu_page( 'tk-productos', 'Categorías', 'Categorías', 'tk_gestionar', 'tk-categorias', array( __CLASS__, 'page_categorias' ) );
 		add_submenu_page( 'tk-productos', 'Lo más vendido', 'Lo más vendido', 'tk_gestionar', 'tk-vendidos', array( 'TK_Informes', 'page_vendidos' ) );
 		add_menu_page( 'Socios', 'Socios', 'tk_gestionar', 'tk-socios', array( 'TK_Informes', 'page_socios' ), 'dashicons-groups', 58 );
 		add_submenu_page( 'tk-socios', 'Socios', 'Listado', 'tk_gestionar', 'tk-socios', array( 'TK_Informes', 'page_socios' ) );
@@ -126,16 +127,47 @@ class TK_Admin {
 				break;
 
 			case 'ajustes':
-				update_option( 'tk_settings', array(
+				update_option( 'tk_settings', array_merge( (array) get_option( 'tk_settings', array() ), array(
 					'recarga_min'     => max( 100, self::cents( $p['recarga_min'] ) ),
 					'recarga_max'     => max( 100, self::cents( $p['recarga_max'] ) ),
 					'recarga_rapidas' => preg_replace( '/[^0-9,]/', '', $p['recarga_rapidas'] ),
 					'aviso_saldo'     => self::cents( $p['aviso_saldo'] ),
 					'url_socios'      => '/' . trim( sanitize_text_field( $p['url_socios'] ?? '' ), '/' ) . '/',
 					'url_camareros'   => '/' . trim( sanitize_text_field( $p['url_camareros'] ?? '' ), '/' ) . '/',
-					'categorias'      => implode( ',', array_filter( array_map( 'trim', explode( ',', sanitize_text_field( $p['categorias'] ) ) ) ) ),
-				) );
+				) ) );
 				self::back( 'tk-ajustes', 'Ajustes guardados.' );
+				break;
+
+			case 'categorias':
+				global $wpdb;
+				$tp      = TK_DB::t( 'productos' );
+				$nombres = array_map( 'sanitize_text_field', (array) ( $p['cat_nombre'] ?? array() ) );
+				$orig    = array_map( 'sanitize_text_field', (array) ( $p['cat_orig'] ?? array() ) );
+				$pub     = (array) ( $p['cat_pub'] ?? array() );
+				$aplicar = (array) ( $p['cat_aplicar'] ?? array() );
+				$lista   = array();
+				$mapa    = array();
+				foreach ( $nombres as $i => $n ) {
+					$n = trim( str_replace( ',', ' ', $n ) );
+					if ( '' === $n || in_array( $n, $lista, true ) ) {
+						continue;
+					}
+					$lista[]    = $n;
+					$v          = in_array( $pub[ $i ] ?? '', array( 'adulto', 'infantil', 'ambos' ), true ) ? $pub[ $i ] : 'ambos';
+					$mapa[ $n ] = $v;
+					$o          = $orig[ $i ] ?? '';
+					if ( '' !== $o && $o !== $n ) { // renombrada: sus productos la siguen
+						$wpdb->update( $tp, array( 'categoria' => $n ), array( 'categoria' => $o ) );
+					}
+					if ( ! empty( $aplicar[ $i ] ) ) {
+						$wpdb->update( $tp, array( 'publico' => $v ), array( 'categoria' => $n ) );
+					}
+				}
+				if ( ! $lista ) {
+					self::back( 'tk-categorias', 'Tiene que haber al menos una categoría.' );
+				}
+				update_option( 'tk_settings', array_merge( (array) get_option( 'tk_settings', array() ), array( 'categorias' => implode( ',', $lista ), 'cat_publico' => $mapa ) ) );
+				self::back( 'tk-categorias', 'Categorías guardadas.' );
 				break;
 
 			case 'reset':
@@ -251,7 +283,7 @@ class TK_Admin {
 		echo '<table class="form-table" role="presentation">';
 		echo '<tr><th><label for="tk-nombre">Nombre</label></th><td><input id="tk-nombre" name="nombre" class="regular-text" placeholder="Ej.: Comida domingo" required></td></tr>';
 		echo '<tr><th><label for="tk-precio">Precio (€)</label></th><td><input id="tk-precio" name="precio" inputmode="decimal" size="8" placeholder="Ej.: 12 o 1,5" pattern="\d+([.,]\d)?" title="Máximo 1 decimal, por ejemplo 1,5" required> <span class="description">Con 1 decimal como máximo. 1 token = 1 €.</span></td></tr>';
-		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required onchange="document.getElementById(\'tk-pub\').value=this.value===\'Alcoholes\'?\'adulto\':\'ambos\'"><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías y su orden se cambian en Monedero → Ajustes.</span></td></tr>';
+		echo '<tr><th><label for="tk-cat">Categoría</label></th><td><select id="tk-cat" name="categoria" required onchange="var m=' . esc_attr( wp_json_encode( (object) tk_setting( 'cat_publico' ) ) ) . ';document.getElementById(\'tk-pub\').value=m[this.value]||\'ambos\'"><option value="">— Elige —</option>' . $opts . '</select> <span class="description">Las categorías, su orden y a quién van por defecto se cambian en Productos → Categorías.</span></td></tr>';
 		echo '<tr><th><label for="tk-pub">Para</label></th><td><select id="tk-pub" name="publico">' . self::publico_opts( 'ambos' ) . '</select> <span class="description">Quién puede comprarlo. En el cobro solo salen los productos del perfil del socio.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar', 'primary', 'submit', false );
@@ -339,6 +371,54 @@ class TK_Admin {
 		post({ action: 'tk_producto_activo', id: tr.dataset.id, activo: on ? 1 : '' }).then(function (r) {
 			if (!r.success) { e.target.checked = !on; tr.classList.toggle('tk-off', on); alert('No se pudo cambiar.'); }
 		});
+	});
+})();
+</script>
+<?php
+		echo '</div>';
+	}
+
+	/** Productos → Categorías: nombre, orden en la carta y «Para» por defecto. */
+	public static function page_categorias() {
+		global $wpdb;
+		$cuenta = array();
+		foreach ( $wpdb->get_results( 'SELECT categoria, COUNT(*) n FROM ' . TK_DB::t( 'productos' ) . ' GROUP BY categoria', ARRAY_A ) as $r ) {
+			$cuenta[ (string) $r['categoria'] ] = (int) $r['n'];
+		}
+		echo '<div class="wrap"><h1>Categorías de productos</h1>';
+		self::notice();
+		echo '<p class="description">El orden de esta lista es el de la carta en el cobro. «Para» es el valor que se pone solo al crear un producto de esa categoría.</p>';
+		self::form_open( 'categorias' );
+		echo '<table class="widefat striped tk-cats"><thead><tr><th style="width:5em">Orden</th><th>Nombre</th><th style="width:10em">Para (por defecto)</th><th>Productos</th><th></th></tr></thead><tbody>';
+		$fila = function ( $c, $i ) use ( $cuenta ) {
+			$n = $cuenta[ $c ] ?? 0;
+			return '<tr><td><button type="button" class="button button-small tk-up" aria-label="Subir">↑</button> <button type="button" class="button button-small tk-down" aria-label="Bajar">↓</button></td>'
+				. '<td><input type="hidden" name="cat_orig[]" value="' . esc_attr( $c ) . '"><input name="cat_nombre[]" class="regular-text" value="' . esc_attr( $c ) . '" placeholder="Nombre de la categoría"></td>'
+				. '<td><select name="cat_pub[]">' . self::publico_opts( '' === $c ? 'ambos' : tk_cat_publico( $c ) ) . '</select></td>'
+				. '<td>' . ( $n ? $n . ' · <label><input type="checkbox" name="cat_aplicar[' . $i . ']" value="1"> Aplicar «Para» a sus ' . $n . ' productos</label>' : '—' ) . '</td>'
+				. '<td>' . ( $n ? '<span class="description">Con productos: no se puede quitar</span>' : '<button type="button" class="button-link-delete tk-del">Quitar</button>' ) . '</td></tr>';
+		};
+		foreach ( tk_categorias() as $i => $c ) {
+			echo $fila( $c, $i );
+		}
+		echo '</tbody></table><p><button type="button" class="button" id="tk-cat-add">Añadir categoría</button></p>';
+		submit_button( 'Guardar categorías' );
+		echo '</form>';
+		echo '<p class="description">Si cambias el nombre de una categoría, sus productos pasan a la nueva sin perder nada.</p>';
+		?>
+<script>
+(function () {
+	var tb = document.querySelector('.tk-cats tbody'), nueva = <?php echo wp_json_encode( $fila( '', 0 ) ); ?>;
+	function reindex() { // las casillas «Aplicar» van con su fila
+		tb.querySelectorAll('tr').forEach(function (tr, i) { var c = tr.querySelector('[name^="cat_aplicar"]'); if (c) c.name = 'cat_aplicar[' + i + ']'; });
+	}
+	document.getElementById('tk-cat-add').onclick = function () { tb.insertAdjacentHTML('beforeend', nueva); tb.lastElementChild.querySelector('[name="cat_nombre[]"]').focus(); };
+	tb.addEventListener('click', function (e) {
+		var tr = e.target.closest('tr'); if (!tr) return;
+		if (e.target.classList.contains('tk-up') && tr.previousElementSibling) tb.insertBefore(tr, tr.previousElementSibling);
+		if (e.target.classList.contains('tk-down') && tr.nextElementSibling) tb.insertBefore(tr.nextElementSibling, tr);
+		if (e.target.classList.contains('tk-del')) tr.remove();
+		reindex();
 	});
 })();
 </script>
@@ -443,7 +523,6 @@ class TK_Admin {
 		echo '<tr><th>Aviso de poco saldo (igual o menor que, en €)</th><td><input name="aviso_saldo" value="' . esc_attr( tk_fmt( tk_setting( 'aviso_saldo' ) ) ) . '"></td></tr>';
 		echo '<tr><th>Página del área de socios</th><td>' . esc_html( home_url() ) . '<input name="url_socios" value="' . esc_attr( tk_setting( 'url_socios' ) ) . '"></td></tr>';
 		echo '<tr><th>Página de camareros</th><td>' . esc_html( home_url() ) . '<input name="url_camareros" value="' . esc_attr( tk_setting( 'url_camareros' ) ) . '"> <span class="description">Al entrar, cada uno va a su página. Los administradores van al escritorio.</span></td></tr>';
-		echo '<tr><th>Categorías de productos</th><td><input name="categorias" class="regular-text" value="' . esc_attr( tk_setting( 'categorias' ) ) . '"> <span class="description">Separadas por comas. Aparecen en el desplegable de Productos.</span></td></tr>';
 		echo '</table>';
 		submit_button( 'Guardar' );
 		echo '</form>';
