@@ -33,7 +33,7 @@ class TKW {
 		return wp_parse_args( get_option( self::OPT, array() ), array(
 			'apple_on' => 0, 'pass_type' => '', 'team' => '', 'p12' => '', 'p12_pass' => '', 'wwdr' => '',
 			'google_on' => 0, 'issuer' => '', 'cuenta' => '',
-			'org' => get_bloginfo( 'name' ),
+			'org' => get_bloginfo( 'name' ), 'preview' => 0,
 		) );
 	}
 
@@ -48,8 +48,17 @@ class TKW {
 	}
 
 	/** Lo que necesita el área de socio para pintar los botones. */
+	/** Vista previa: solo administradores, sin certificados, para ver cómo quedará. */
+	public static function preview( $c = null ) {
+		$c = $c ?: self::ajustes();
+		return ! empty( $c['preview'] ) && current_user_can( 'tk_gestionar' );
+	}
+
 	public static function front() {
 		$c = self::ajustes();
+		if ( self::preview( $c ) ) {
+			return array( 'apple' => true, 'google' => true, 'url' => esc_url_raw( rest_url( self::NS ) ) );
+		}
 		if ( ! self::apple_listo( $c ) && ! self::google_listo( $c ) ) {
 			return null;
 		}
@@ -115,6 +124,10 @@ class TKW {
 
 	public static function apple( WP_REST_Request $r ) {
 		$c = self::ajustes();
+		if ( ! self::apple_listo( $c ) && self::preview( $c ) ) {
+			$pase = self::datos( $r['codigo'], get_current_user_id() );
+			is_wp_error( $pase ) ? wp_die( esc_html( $pase->get_error_message() ) ) : self::vista( 'apple', $c, $pase );
+		}
 		if ( ! self::apple_listo( $c ) ) {
 			return new WP_Error( 'tkw_off', 'Apple Wallet no está activado.', array( 'status' => 503 ) );
 		}
@@ -137,6 +150,10 @@ class TKW {
 
 	public static function google( WP_REST_Request $r ) {
 		$c = self::ajustes();
+		if ( ! self::google_listo( $c ) && self::preview( $c ) ) {
+			$pase = self::datos( $r['codigo'], get_current_user_id() );
+			is_wp_error( $pase ) ? wp_die( esc_html( $pase->get_error_message() ) ) : self::vista( 'google', $c, $pase );
+		}
 		if ( ! self::google_listo( $c ) ) {
 			return new WP_Error( 'tkw_off', 'Google Wallet no está activado.', array( 'status' => 503 ) );
 		}
@@ -149,6 +166,44 @@ class TKW {
 			return $url;
 		}
 		wp_redirect( $url ); // phpcs:ignore -- dominio fijo de Google
+		exit;
+	}
+
+	/** Imita el pase tal como se verá en la cartera del móvil. */
+	private static function vista( $tipo, $c, $p ) {
+		$apple = 'apple' === $tipo;
+		nocache_headers();
+		header( 'Content-Type: text/html; charset=utf-8' );
+		$filas = '';
+		foreach ( $p['datos'] as $d ) {
+			$filas .= '<div class="f"><small>' . esc_html( $d[0] ) . '</small><b>' . esc_html( $d[1] ) . '</b></div>';
+		}
+		$logo = get_site_icon_url( 120 );
+		?><!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vista previa del pase</title>
+<script src="<?php echo esc_url( plugins_url( 'socios-tokens/assets/qrcode.js' ) ); ?>"></script>
+<style>
+body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:<?php echo $apple ? '#000' : '#f1f3f4'; ?>;color:#fff;display:flex;flex-direction:column;align-items:center;padding:16px;min-height:100vh;box-sizing:border-box}
+.aviso{background:#fff3cd;color:#664d03;border-radius:10px;padding:10px 14px;font-size:14px;max-width:360px;margin-bottom:16px;text-align:center}
+.pase{width:100%;max-width:360px;background:#1F284B;border-radius:<?php echo $apple ? '14px' : '24px'; ?>;padding:18px;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.cab{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:600}
+.cab img,.cab i{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain;display:inline-block}
+.et{color:#D78A1E;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:24px;margin:2px 0 16px;font-weight:<?php echo $apple ? 400 : 500; ?>}
+.fs{display:flex;flex-wrap:wrap;gap:14px 24px;margin-bottom:20px}
+.f small{display:block;color:<?php echo $apple ? '#D78A1E' : '#c8cde0'; ?>;font-size:11px;text-transform:uppercase}
+.f b{font-weight:500;font-size:15px}
+.qr{background:#fff;border-radius:10px;padding:12px;width:190px;margin:0 auto;text-align:center;color:#333;font-size:11px}
+.qr svg{width:100%;height:auto;display:block}
+a.v{margin-top:20px;color:<?php echo $apple ? '#0a84ff' : '#1a73e8'; ?>;font-size:16px}
+</style></head><body>
+<div class="aviso">Vista previa: así se vería en <?php echo $apple ? 'Apple Wallet (iPhone)' : 'Google Wallet (Android)'; ?>. Solo la ven los administradores y no se guarda en el móvil.</div>
+<div class="pase"><div class="cab"><?php echo $logo ? '<img src="' . esc_url( $logo ) . '" alt="">' : '<i></i>'; ?><span><?php echo esc_html( $c['org'] ); ?></span></div>
+<div class="et"><?php echo esc_html( $p['etiqueta'] ); ?></div><h1><?php echo esc_html( $p['titulo'] ); ?></h1>
+<div class="fs"><?php echo $filas; // phpcs:ignore -- escapado arriba ?></div>
+<div class="qr" id="qr"></div></div>
+<a class="v" href="#" onclick="history.length > 1 ? history.back() : window.close(); return false;">‹ Volver</a>
+<script>var q=qrcode(0,'M');q.addData(<?php echo wp_json_encode( $p['codigo'] ); ?>);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});</script>
+</body></html><?php
 		exit;
 	}
 
@@ -165,7 +220,7 @@ class TKW {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" enctype="multipart/form-data">';
 		wp_nonce_field( 'tkw' );
 		echo '<input type="hidden" name="action" value="tkw_guardar">';
-		echo '<table class="form-table"><tr><th>Nombre en los pases</th><td><input name="org" class="regular-text" value="' . esc_attr( $c['org'] ) . '"></td></tr></table>';
+		echo '<table class="form-table"><tr><th>Vista previa</th><td><label><input type="checkbox" name="preview" value="1"' . checked( $c['preview'], 1, false ) . '> Enseñar los botones a los administradores aunque falten las cuentas, para ver cómo quedarían</label><p class="description">Los socios no los ven. Al pulsarlos se abre una imitación del pase; no se guarda en el móvil.</p></td></tr><tr><th>Nombre en los pases</th><td><input name="org" class="regular-text" value="' . esc_attr( $c['org'] ) . '"></td></tr></table>';
 
 		echo '<h2>Apple Wallet ' . ( self::apple_listo( $c ) ? '<span style="color:#2e7d32">· activo</span>' : '' ) . '</h2>';
 		echo '<p class="description">Necesita una cuenta de Apple Developer (99 $ al año). En ella: Certificates, Identifiers &amp; Profiles → Identifiers → «Pass Type IDs» → crear uno (p. ej. pass.es.fallatelefonica.socios), generar su certificado y exportarlo desde el Llavero del Mac como .p12 con contraseña. El certificado intermedio «Apple WWDR G4» se descarga de apple.com/certificateauthority.</p>';
@@ -199,6 +254,7 @@ class TKW {
 		$p = wp_unslash( $_POST );
 		$c['org']       = sanitize_text_field( $p['org'] ?? '' ) ?: get_bloginfo( 'name' );
 		$c['apple_on']  = empty( $p['apple_on'] ) ? 0 : 1;
+		$c['preview']   = empty( $p['preview'] ) ? 0 : 1;
 		$c['pass_type'] = sanitize_text_field( $p['pass_type'] ?? '' );
 		$c['team']      = strtoupper( preg_replace( '/[^A-Za-z0-9]/', '', $p['team'] ?? '' ) );
 		if ( ! empty( $p['p12_pass'] ) ) {
