@@ -126,16 +126,24 @@ class TKW {
 		$c = self::ajustes();
 		if ( ! self::apple_listo( $c ) && self::preview( $c ) ) {
 			$pase = self::datos( $r['codigo'], get_current_user_id() );
-			is_wp_error( $pase ) ? wp_die( esc_html( $pase->get_error_message() ) ) : self::vista( 'apple', $c, $pase );
-		}
-		if ( ! self::apple_listo( $c ) ) {
+			if ( is_wp_error( $pase ) ) {
+				wp_die( esc_html( $pase->get_error_message() ) );
+			}
+			if ( empty( $r['intentar'] ) ) {
+				self::vista( 'apple', $c, $pase );
+			}
+			$c = array_merge( $c, self::claves_prueba() );
+			$c['p12'] = '';
+		} elseif ( ! self::apple_listo( $c ) ) {
 			return new WP_Error( 'tkw_off', 'Apple Wallet no está activado.', array( 'status' => 503 ) );
 		}
 		$pase = self::datos( $r['codigo'], get_current_user_id() );
 		if ( is_wp_error( $pase ) ) {
 			return $pase;
 		}
-		$c['p12'] = base64_decode( $c['p12'] );
+		if ( empty( $c['cert_pem'] ) ) {
+			$c['p12'] = base64_decode( $c['p12'] );
+		}
 		$bin      = TKW_Apple::crear( $c, $pase );
 		if ( is_wp_error( $bin ) ) {
 			return $bin;
@@ -152,9 +160,14 @@ class TKW {
 		$c = self::ajustes();
 		if ( ! self::google_listo( $c ) && self::preview( $c ) ) {
 			$pase = self::datos( $r['codigo'], get_current_user_id() );
-			is_wp_error( $pase ) ? wp_die( esc_html( $pase->get_error_message() ) ) : self::vista( 'google', $c, $pase );
-		}
-		if ( ! self::google_listo( $c ) ) {
+			if ( is_wp_error( $pase ) ) {
+				wp_die( esc_html( $pase->get_error_message() ) );
+			}
+			if ( empty( $r['intentar'] ) ) {
+				self::vista( 'google', $c, $pase );
+			}
+			$c = array_merge( $c, self::claves_prueba() );
+		} elseif ( ! self::google_listo( $c ) ) {
 			return new WP_Error( 'tkw_off', 'Google Wallet no está activado.', array( 'status' => 503 ) );
 		}
 		$pase = self::datos( $r['codigo'], get_current_user_id() );
@@ -167,6 +180,29 @@ class TKW {
 		}
 		wp_redirect( $url ); // phpcs:ignore -- dominio fijo de Google
 		exit;
+	}
+
+	/**
+	 * Claves inventadas para comprobar qué hace el móvil con un pase que no
+	 * firmó Apple ni Google: se genera todo igual, pero el móvil lo rechaza.
+	 */
+	public static function claves_prueba() {
+		$k = get_option( 'tkw_prueba' );
+		if ( ! $k ) {
+			$key  = openssl_pkey_new( array( 'private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA ) );
+			$csr  = openssl_csr_new( array( 'commonName' => 'Pass Type ID: pass.prueba.sin.apple' ), $key );
+			$x509 = openssl_csr_sign( $csr, null, $key, 365 );
+			openssl_x509_export( $x509, $cert );
+			openssl_pkey_export( $key, $pkey );
+			$k = array( 'cert' => $cert, 'pkey' => $pkey );
+			update_option( 'tkw_prueba', $k, false );
+		}
+		return array(
+			'cert_pem'  => $k['cert'], 'pkey_pem' => $k['pkey'], 'wwdr' => $k['cert'],
+			'pass_type' => 'pass.prueba.sin.apple', 'team' => 'PRUEBA0000',
+			'issuer'    => '3388000000000000000',
+			'cuenta'    => wp_json_encode( array( 'client_email' => 'prueba@sin-cuenta.iam.gserviceaccount.com', 'private_key' => $k['pkey'] ) ),
+		);
 	}
 
 	/** Imita el pase tal como se verá en la cartera del móvil. */
@@ -201,6 +237,8 @@ a.v{margin-top:20px;color:<?php echo $apple ? '#0a84ff' : '#1a73e8'; ?>;font-siz
 <div class="et"><?php echo esc_html( $p['etiqueta'] ); ?></div><h1><?php echo esc_html( $p['titulo'] ); ?></h1>
 <div class="fs"><?php echo $filas; // phpcs:ignore -- escapado arriba ?></div>
 <div class="qr" id="qr"></div></div>
+<a class="v" style="background:<?php echo $apple ? '#0a84ff' : '#1a73e8'; ?>;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600" href="<?php echo esc_url( add_query_arg( 'intentar', 1 ) ); ?>"<?php echo $apple ? '' : ' target="_blank" rel="noopener"'; ?>>Intentar añadirlo de verdad</a>
+<p style="max-width:360px;text-align:center;color:#999;font-size:13px">Se envía al móvil un pase real pero firmado con una clave de prueba, no de <?php echo $apple ? 'Apple' : 'Google'; ?>. Verás el error que da el móvil.</p>
 <a class="v" href="#" onclick="history.length > 1 ? history.back() : window.close(); return false;">‹ Volver</a>
 <script>var q=qrcode(0,'M');q.addData(<?php echo wp_json_encode( $p['codigo'] ); ?>);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});</script>
 </body></html><?php

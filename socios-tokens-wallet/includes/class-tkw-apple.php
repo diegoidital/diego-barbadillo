@@ -18,7 +18,9 @@ class TKW_Apple {
 			return new WP_Error( 'tkw_php', 'El servidor necesita las extensiones PHP zip y openssl.' );
 		}
 		$certs = array();
-		if ( ! openssl_pkcs12_read( $c['p12'], $certs, $c['p12_pass'] ) ) {
+		if ( ! empty( $c['cert_pem'] ) ) { // claves de prueba generadas aquí (no son de Apple)
+			$certs = array( 'cert' => $c['cert_pem'], 'pkey' => $c['pkey_pem'] );
+		} elseif ( ! openssl_pkcs12_read( $c['p12'], $certs, $c['p12_pass'] ) ) {
 			return new WP_Error( 'tkw_p12', 'No se puede abrir el certificado .p12 de Apple: revisa el archivo y la contraseña.' );
 		}
 
