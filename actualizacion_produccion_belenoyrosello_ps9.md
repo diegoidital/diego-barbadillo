@@ -338,3 +338,4 @@ Las detectó el vigilante o se reportaron en el uso diario. Todas se hicieron di
   - Comprobado: `productdesigner.php` → 200; el resto del módulo sigue en 403.
 - **Pedidos → Carritos daba error 500:** en `override/classes/Cart.php:382-383` el precio se dividía por `cart_quantity`, que en algún carrito vale 0 (`DivisionByZeroError` en PHP 8).
   - Ahora divide por `max(1,(int)cart_quantity)`, en el override activo y en la copia del módulo. Copias previas: `.bak-20261217`.
+- **Revisión completa del back office (17/12):** un script en la consola del navegador recorrió las 79 pantallas del menú lateral. Todas cargan salvo `AdminGamification` (404), que era un resto del módulo retirado; se ocultó con `ps_tab.active=0`.
