@@ -332,3 +332,9 @@ Las detectó el vigilante o se reportaron en el uso diario. Todas se hicieron di
   - Primera ejecución: de 136 sin indexar a 6, que son los productos base de megaproduct (ids 47, 48, 50, 73, 74 y 77).
 - **megaproduct "Rangos" daba error 500:** a la clase `megaproductrange` le faltaba la `$definition` que exige ObjectModel. Se añadió en `megaproduct.class.php`; copia previa: `.bak-20261116c`.
 - **megaproduct "Atributos":** un atributo borrado (#35) rompía la página. `megaproduct.php:1628` ahora usa `?? '#id'`.
+- **"Haz tu diseño" (megadesigner) se quedaba en "Inicializando" (17/12):**
+  - Desde PS 8.1, `modules/.htaccess` bloquea los `.php` de los módulos, y `productdesigner.php` respondía 403.
+  - Se creó `modules/megadesigner/.htaccess`, que permite solo `productdesigner`, `editorbox`, `get_image_data_url` y `ajax_admin`.
+  - Comprobado: `productdesigner.php` → 200; el resto del módulo sigue en 403.
+- **Pedidos → Carritos daba error 500:** en `override/classes/Cart.php:382-383` el precio se dividía por `cart_quantity`, que en algún carrito vale 0 (`DivisionByZeroError` en PHP 8).
+  - Ahora divide por `max(1,(int)cart_quantity)`, en el override activo y en la copia del módulo. Copias previas: `.bak-20261217`.
