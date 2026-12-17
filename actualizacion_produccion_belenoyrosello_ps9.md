@@ -339,3 +339,7 @@ Las detectó el vigilante o se reportaron en el uso diario. Todas se hicieron di
 - **Pedidos → Carritos daba error 500:** en `override/classes/Cart.php:382-383` el precio se dividía por `cart_quantity`, que en algún carrito vale 0 (`DivisionByZeroError` en PHP 8).
   - Ahora divide por `max(1,(int)cart_quantity)`, en el override activo y en la copia del módulo. Copias previas: `.bak-20261217`.
 - **Revisión completa del back office (17/12):** un script en la consola del navegador recorrió las 79 pantallas del menú lateral. Todas cargan salvo `AdminGamification` (404), que era un resto del módulo retirado; se ocultó con `ps_tab.active=0`.
+- **"Haz tu diseño" vacío en lienzo con marco y en papel foto con marco (17/12):**
+  - Con PHP 8, `'' != 0` es verdadero, así que `megadesigner.php:1377-1378` escribía `pixelMeasures: ,` y rompía el JavaScript del diseñador.
+  - Ahora se convierte el valor con `(float)` antes de compararlo y de escribirlo. Copia previa: `megadesigner.php.bak-20261217`.
+  - Hubo que vaciar la caché (`bin/console cache:clear` y `var/cache/prod/smarty`) para que la página dejara de servir la versión anterior.
