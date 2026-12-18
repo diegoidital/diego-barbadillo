@@ -505,7 +505,8 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 						$txt = '<span class="zq-dormbanos"><span title="Dormitorios">' . zq_viv_icono( 'cama' ) . esc_html( $d ) . '</span><span title="Baños">' . zq_viv_icono( 'bano' ) . esc_html( $b ) . '</span></span>';
 						break;
 					case 'plano':
-						$pl = ! empty( $u['_post'] ) ? zq_planos_de_unidad( (int) $u['_post'] ) : array();
+						// Reservadas y vendidas: sin planos.
+						$pl = ! empty( $u['_post'] ) && ! zq_viv_cerrada( $status ) ? zq_planos_de_unidad( (int) $u['_post'] ) : array();
 						if ( count( $pl ) > 1 && $url && $ver ) {
 							// Varios planos (sótano, baja, primera…): a la ficha del inmueble, donde están todos.
 							$txt = '<a class="zq-ver-plano" href="' . esc_url( $url . '#planos' ) . '">' . zq_viv_icono( 'plano' ) . 'Ver planos (' . count( $pl ) . ')</a>';

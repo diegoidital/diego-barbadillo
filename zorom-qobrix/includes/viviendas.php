@@ -279,7 +279,8 @@ add_shortcode( 'qobrix_vivienda', function ( $atts ) {
 		$folleto = (string) get_post_meta( $promo, '_zq_folleto', true );
 	}
 	$fotos  = array_values( (array) get_post_meta( $post_id, '_zq_galeria', true ) );
-	$planos = zq_planos_de_unidad( $post_id );
+	// Reservadas y vendidas: sin planos (ni en la ficha ni enlazados).
+	$planos = zq_viv_cerrada( $status ) ? array() : zq_planos_de_unidad( $post_id );
 	if ( ! $fotos && $promo ) { // Sin fotos propias: las de la promoción.
 		$fotos = array_values( (array) get_post_meta( $promo, '_zq_galeria', true ) );
 	}
@@ -487,6 +488,11 @@ function zq_planos_de_unidad( $post_id ) {
 		}
 		return false;
 	} ) ) );
+}
+
+/** ¿Vivienda reservada o vendida? (no se muestran sus planos). */
+function zq_viv_cerrada( $status ) {
+	return (bool) preg_match( '/reserv|offer|hold|option|pending|sold|vendid/', strtolower( (string) $status ) );
 }
 
 /** Páginas de un PDF adjunto (0 si no es PDF). Se calcula una vez y se guarda. */
