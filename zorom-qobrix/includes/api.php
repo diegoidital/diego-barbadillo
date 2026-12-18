@@ -205,6 +205,12 @@ function zq_sync( $force = false, $completa = false ) {
  * Botón «Sincronizar ahora»: todos.
  */
 function zq_programar_revision_medios( $todos = false ) {
+	// Primero, los que se quedaron con planos sin descargar.
+	foreach ( get_posts( array( 'post_type' => array( ZQ_CPT, ZQ_CPT_VIVIENDA ), 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => -1, 'meta_key' => '_zq_planos_faltan' ) ) as $id ) {
+		if ( ! get_post_meta( $id, '_zq_media_pending', true ) ) {
+			update_post_meta( $id, '_zq_media_pending', 'revision' );
+		}
+	}
 	$ids = get_posts( array(
 		'post_type'      => array( ZQ_CPT, ZQ_CPT_VIVIENDA ),
 		'post_status'    => 'publish',
@@ -425,7 +431,9 @@ function zq_sync_gallery( $post_id, $qobrix_id, $name, $model = 'Projects' ) {
 		return $res->get_error_message();
 	}
 	$items = isset( $res['data'] ) ? (array) $res['data'] : array();
-	zq_sync_planos_folleto( $post_id, $items, $name, $model );
+	if ( zq_sync_planos_folleto( $post_id, $items, $name, $model ) && zq_out_of_time() ) {
+		return 'partial'; // Quedan planos por descargar: se sigue en la próxima tanda.
+	}
 
 	// Solo fotos: fuera documentos, folletos, planos y vídeos.
 	$items = array_values( array_filter( $items, function ( $m ) {
@@ -735,6 +743,7 @@ function zq_sync_planos_folleto( $post_id, array $items, $name, $model = 'Projec
 	$planos = array();
 	$folleto = '';
 	$diag   = array();
+	$faltan = 0;
 	foreach ( $items as $m ) {
 		if ( empty( $m['id'] ) ) {
 			continue;
@@ -789,6 +798,14 @@ function zq_sync_planos_folleto( $post_id, array $items, $name, $model = 'Projec
 			if ( $viejo && $att && $viejo !== $att && (int) get_post_field( 'post_parent', $viejo ) === (int) $post_id ) {
 				wp_delete_attachment( $viejo, true ); // El plano antiguo ya no se usa.
 			}
+			if ( ! $att ) {
+				// No se ha podido descargar (falta de tiempo o error): se anota y se reintenta.
+				$faltan++;
+				$diag[] = '   ⚠ ' . ( $fname ? $fname : $mid_txt ) . ': no descargado' . ( zq_out_of_time() ? ' (sin tiempo en esta tanda, se reintenta)' : ' – ' . ( isset( $GLOBALS['zq_last_dl'] ) ? $GLOBALS['zq_last_dl'] : 'error desconocido' ) );
+				if ( isset( $known[ $mid ] ) ) {
+					$map[ $mid ] = (int) $known[ $mid ]; // Que el plano anterior no se borre por esto.
+				}
+			}
 			if ( $att ) {
 				$map[ $mid ] = $att;
 				$planos[]    = $att;
@@ -814,4 +831,11 @@ function zq_sync_planos_folleto( $post_id, array $items, $name, $model = 'Projec
 	update_post_meta( $post_id, '_zq_planos', $planos );
 	update_post_meta( $post_id, '_zq_medios_diag', array_slice( $diag, 0, 80 ) ); // Para Qobrix → Ajustes.
 	update_post_meta( $post_id, '_zq_folleto', $folleto );
+	if ( $faltan ) {
+		// Que la próxima sincronización vuelva a intentarlo aunque las fotos estén completas.
+		update_post_meta( $post_id, '_zq_planos_faltan', $faltan );
+	} else {
+		delete_post_meta( $post_id, '_zq_planos_faltan' );
+	}
+	return $faltan;
 }

@@ -481,7 +481,7 @@ function zq_planos_de_unidad( $post_id ) {
 
 /** Páginas de un PDF adjunto (0 si no es PDF). Se calcula una vez y se guarda. */
 function zq_pdf_paginas( $id ) {
-	$n = get_post_meta( $id, '_zq_paginas', true );
+	$n = get_post_meta( $id, '_zq_paginas2', true );
 	if ( '' !== $n ) {
 		return (int) $n;
 	}
@@ -489,12 +489,15 @@ function zq_pdf_paginas( $id ) {
 	$file = get_attached_file( $id );
 	if ( $file && 'application/pdf' === get_post_mime_type( $id ) && is_readable( $file ) ) {
 		$pdf = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		$n   = preg_match_all( '#/Type\s*/Page[^s]#', $pdf );
-		if ( ! $n && preg_match_all( '#/Count\s+(\d+)#', $pdf, $m ) ) {
+		// Total de páginas del PDF: el /Count mayor (el del árbol de páginas). Contar «/Type /Page»
+		// cuenta de más en PDF guardados varias veces, así que solo se usa si no hay /Count.
+		if ( preg_match_all( '#/Count\s+(\d+)#', $pdf, $m ) ) {
 			$n = max( array_map( 'intval', $m[1] ) );
+		} else {
+			$n = preg_match_all( '#/Type\s*/Page[^s]#', $pdf );
 		}
 	}
-	update_post_meta( $id, '_zq_paginas', (int) $n );
+	update_post_meta( $id, '_zq_paginas2', (int) $n );
 	return (int) $n;
 }
 
