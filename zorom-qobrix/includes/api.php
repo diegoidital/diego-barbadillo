@@ -270,6 +270,8 @@ function zq_sync_media( $seconds = 20 ) {
 			}
 		}
 		if ( 'partial' === $r ) {
+			// Lo ya comprobado no se vuelve a comprobar en la siguiente tanda: se sigue donde se quedó.
+			update_post_meta( $post_id, '_zq_media_pending', 'gallery' );
 			$pending++;
 			continue;
 		}
