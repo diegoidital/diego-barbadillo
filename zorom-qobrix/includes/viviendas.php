@@ -442,9 +442,19 @@ function zq_viv_portada( $post_id, $n = 0 ) {
 function zq_planos_de_unidad( $post_id ) {
 	$validos = function ( $ids ) {
 		return array_values( array_filter( array_map( 'intval', (array) $ids ), function ( $id ) {
-			// Fuera documentos largos (la «Memoria» de calidades): un plano es un PDF de 1-3 páginas.
-			return $id && wp_get_attachment_url( $id ) && zq_pdf_paginas( $id ) <= 3
-				&& ! preg_match( '/memoria|superficie/i', (string) get_post_meta( $id, '_zq_nombre_original', true ) );
+			// Fuera la «Memoria» de calidades y las tablas de superficies, por su nombre. Un PDF con
+			// todas las plantas juntas (varias páginas) sí es un plano.
+			$nombre = (string) get_post_meta( $id, '_zq_nombre_original', true );
+			if ( '' === $nombre ) {
+				$nombre = (string) get_the_title( $id );
+			}
+			$nombre = remove_accents( $nombre );
+			$no_es  = preg_match( '/memoria/i', $nombre ) || ( preg_match( '/superficie/i', $nombre ) && ! preg_match( '/plan/i', $nombre ) );
+			// Sin nombre fiable, un PDF muy largo (más de 8 páginas) se toma por la memoria.
+			if ( ! $no_es && '' === (string) get_post_meta( $id, '_zq_nombre_original', true ) && zq_pdf_paginas( $id ) > 8 ) {
+				$no_es = true;
+			}
+			return $id && wp_get_attachment_url( $id ) && ! $no_es;
 		} ) );
 	};
 	$propios = $validos( get_post_meta( $post_id, '_zq_planos', true ) );
