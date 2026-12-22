@@ -2233,3 +2233,26 @@ body.zq-menu-sin-efecto .elementor-location-header .elementor-motion-effects-ele
 	background: #fff;
 	color: #000;
 }
+
+/* Varios planos en la tabla: un enlace por planta, uno debajo de otro. */
+.zq-propiedades .zq-planos-lista {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 6px;
+	text-align: left;
+}
+
+.zq-propiedades .zq-planos-lista .zq-v-ico {
+	flex: none;
+}
+
+.zq-propiedades .zq-planos-lista a.zq-ver-plano {
+	display: block;
+	line-height: 1.45;
+}
+
+.zq-propiedades .zq-planos-lista__enlaces {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}

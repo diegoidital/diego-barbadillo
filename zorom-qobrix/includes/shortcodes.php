@@ -396,7 +396,7 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 		'reservadas' => 'Ver propiedades reservadas',
 		'sin_disponibles' => 'En este momento no hay propiedades a la venta en esta promoción.',
 		'todas_vendidas'  => 'Todas las propiedades vendidas',
-		'ver'             => 'Ver propiedad', // Texto de la última columna (vacío = sin columna).
+		'ver'             => '', // Sin acceso a la ficha de cada propiedad: la tabla es solo informativa.
 		'vendidas' => 'Ver propiedades vendidas',
 	), $atts, 'qobrix_propiedades' );
 
@@ -469,7 +469,7 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 		$html = '';
 		foreach ( $list as $u ) {
 			$status = strtolower( (string) ( isset( $u['status'] ) ? $u['status'] : '' ) );
-			$url    = ! empty( $u['_post'] ) ? get_permalink( (int) $u['_post'] ) : '';
+			$url    = $ver && ! empty( $u['_post'] ) ? get_permalink( (int) $u['_post'] ) : ''; // Solo con columna «Ver».
 			$html  .= '<tr class="zq-estado-' . esc_attr( sanitize_html_class( $status ) ) . '">';
 			foreach ( $cols as $i => $c ) {
 				$v = '';
@@ -507,9 +507,13 @@ add_shortcode( 'qobrix_propiedades', function ( $atts ) {
 					case 'plano':
 						// Reservadas y vendidas: sin planos.
 						$pl = ! empty( $u['_post'] ) && ! zq_viv_cerrada( $status ) ? zq_planos_de_unidad( (int) $u['_post'] ) : array();
-						if ( count( $pl ) > 1 && $url && $ver ) {
-							// Varios planos (sótano, baja, primera…): a la ficha del inmueble, donde están todos.
-							$txt = '<a class="zq-ver-plano" href="' . esc_url( $url . '#planos' ) . '">' . zq_viv_icono( 'plano' ) . 'Ver planos (' . count( $pl ) . ')</a>';
+						if ( count( $pl ) > 1 ) {
+							// Varios planos (sótano, baja, primera…): un enlace a cada PDF, sin pasar por la ficha.
+							$txt = '<span class="zq-planos-lista">' . zq_viv_icono( 'plano' ) . '<span class="zq-planos-lista__enlaces">';
+							foreach ( $pl as $n => $pid ) {
+								$txt .= '<a class="zq-ver-plano" href="' . esc_url( wp_get_attachment_url( $pid ) ) . '" target="_blank" rel="noopener">' . esc_html( zq_plano_titulo( $pid, (int) $u['_post'] ) ) . '</a>';
+							}
+							$txt .= '</span></span>';
 						} elseif ( $pl ) {
 							$txt = '<a class="zq-ver-plano" href="' . esc_url( wp_get_attachment_url( $pl[0] ) ) . '" target="_blank" rel="noopener">' . zq_viv_icono( 'plano' ) . 'Ver plano</a>';
 						} else {
