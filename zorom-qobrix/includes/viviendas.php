@@ -25,12 +25,19 @@ add_action( 'init', function () {
 			'search_items'  => 'Buscar inmuebles',
 			'not_found'     => 'No hay inmuebles. Sincroniza desde Qobrix → Ajustes.',
 		),
-		'public'       => true,
-		'has_archive'  => false,
-		'show_in_menu' => 'zorom-qobrix',
-		'show_in_rest' => true,
-		'supports'     => array( 'title', 'editor', 'thumbnail', 'custom-fields', 'elementor' ),
-		'rewrite'      => array( 'slug' => 'propiedad', 'with_front' => false ),
+		// Sin página pública: los inmuebles solo guardan los datos de Qobrix para la tabla de cada
+		// promoción (planos incluidos). No salen en la web, ni en buscadores, ni en el sitemap.
+		'public'              => false,
+		'publicly_queryable'  => false,
+		'exclude_from_search' => true,
+		'show_in_nav_menus'   => false,
+		'show_ui'             => true,
+		'has_archive'         => false,
+		'show_in_menu'        => 'zorom-qobrix',
+		'show_in_rest'        => false,
+		'supports'            => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
+		'rewrite'             => false,
+		'query_var'           => false,
 	) );
 }, 5 );
 
@@ -228,6 +235,32 @@ function zq_viv_campos() {
 /* -------------------------------------------------------------------------
  * Página del inmueble
  * ---------------------------------------------------------------------- */
+
+/*
+ * Direcciones antiguas de inmuebles (/propiedad/…, ?vivienda=…): 301 a su promoción
+ * (o a la portada si no se encuentra), para no dejar enlaces rotos.
+ */
+add_action( 'template_redirect', function () {
+	$ruta = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+	$slug = '';
+	if ( preg_match( '#(?:^|/)propiedad/([^/]+)#', $ruta, $m ) ) {
+		$slug = sanitize_title( $m[1] );
+	} elseif ( ! empty( $_GET['vivienda'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$slug = sanitize_title( wp_unslash( $_GET['vivienda'] ) ); // phpcs:ignore
+	} elseif ( is_singular( ZQ_CPT_VIVIENDA ) ) {
+		$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	} else {
+		return;
+	}
+	$destino = home_url( '/' );
+	$viv     = $slug ? get_page_by_path( $slug, OBJECT, ZQ_CPT_VIVIENDA ) : null;
+	$promo   = $viv ? (int) get_post_meta( $viv->ID, '_zq_promocion', true ) : 0;
+	if ( $promo && 'publish' === get_post_status( $promo ) ) {
+		$destino = get_permalink( $promo );
+	}
+	wp_safe_redirect( $destino, 301 );
+	exit;
+}, 1 );
 
 add_filter( 'template_include', function ( $template ) {
 	if ( ! is_singular( ZQ_CPT_VIVIENDA ) ) {
