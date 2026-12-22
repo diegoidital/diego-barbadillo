@@ -35,8 +35,8 @@ def C(hijos, dir='column', g=0, pad=0, bg=None, w=None, mob=None, boxed=False, *
     return dict(id=_id(), elType='container', isInner=True, settings=r, elements=hijos)
 def S(hijos, py=(64, 64), bg=None, **s):
     """Sección a todo el ancho con contenido limitado a 1280 px."""
-    m = dict(padding_tablet=box(min(py[0], 56), 32, min(py[1], 56), 32), padding_mobile=box(min(py[0], 40), 20, min(py[1], 40), 20))
-    c = C(hijos, boxed=True, pad=(py[0], 80, py[1], 80), bg=bg, mob=m, **s); c['isInner'] = False; return c
+    dire = s.pop('flex_direction', 'column'); m = dict(padding_tablet=box(min(py[0], 56), 32, min(py[1], 56), 32), padding_mobile=box(min(py[0], 40), 20, min(py[1], 40), 20))
+    c = C(hijos, dir=dire, boxed=True, pad=(py[0], 80, py[1], 80), bg=bg, mob=m, **s); c['isInner'] = False; return c
 FULL = dict(width_mobile=px(100, '%')); FULLT = dict(width_tablet=px(100, '%'), **FULL)
 def H(t, tip='h2', col='negro', tag='h2', **s): return W('heading', glob(dict(title=t, header_size=tag, **s), {'title_color': col}, {'typography': tip}))
 def T(t, tip='body', col='texto', **s):
@@ -164,9 +164,13 @@ def header():
     tienda = W('icon-box', glob(dict(selected_icon=ico('ubicacion-negro'), title_text='Tiendas', description_text='', title_size='span', position='block-start', link=link('@page:inicio#tiendas'), icon_size=px(26), icon_space=px(4), title_bottom_space=px(0), text_align='center', _element_width='auto', _css_classes='sem-tiendas'), {'title_color': 'negro'}, {'title_typography': 'bodys'}))
     logo = IMG('logo.png', 198, link_to='custom', link=link('@home'), _element_width='auto', _flex_size='none', _css_classes='sem-logo')
     fila = S([C([logo, busca, tienda], dir='row', g=32, flex_align_items='center', flex_wrap='nowrap', flex_wrap_mobile='wrap', flex_justify_content_mobile='space-between', flex_gap_mobile=gap(12))], (20, 20), 'blanco')
-    menu = W('nav-menu', glob(dict(menu='semasa-principal', layout='horizontal', align_items='start', pointer='none', submenu_icon={'value': 'fas fa-chevron-down', 'library': 'fa-solid'}, dropdown='tablet', full_width='stretch', toggle='burger', toggle_align='left',
-        padding_horizontal_menu_item=px(0), padding_vertical_menu_item=px(0), menu_space_between=px(24), color_menu_item='#FFFFFF', color_menu_item_hover='#FFFFFF', color_menu_item_active='#FFFFFF', toggle_color='#FFFFFF', color_dropdown_item='#1D1D1B', background_color_dropdown_item='#FFFFFF', color_dropdown_item_hover='#208A59', background_color_dropdown_item_hover='#FFFFFF', padding_horizontal_dropdown_item=px(15), padding_vertical_dropdown_item=px(6), _css_classes='sem-menu'), t={'menu_typography': 'label', 'dropdown_typography': 'label'}))
-    barra = S([menu], (14, 14), 'verde', css_classes='sem-barra-menu', z_index=50)
+    def nav(menu, clase, **x):
+        return W('nav-menu', glob(dict(dict(menu=menu, layout='horizontal', align_items='start', pointer='none', submenu_icon={'value': 'fas fa-chevron-down', 'library': 'fa-solid'}, dropdown='tablet', full_width='stretch', toggle='burger', toggle_align='left',
+            padding_horizontal_menu_item=px(0), padding_vertical_menu_item=px(0), menu_space_between=px(24), color_menu_item='#FFFFFF', color_menu_item_hover='#FFFFFF', color_menu_item_active='#FFFFFF', toggle_color='#FFFFFF', color_dropdown_item='#1D1D1B', background_color_dropdown_item='#FFFFFF', color_dropdown_item_hover='#208A59', background_color_dropdown_item_hover='#FFFFFF', padding_horizontal_dropdown_item=px(15), padding_vertical_dropdown_item=px(6), _css_classes=clase), **x), t={'menu_typography': 'label', 'dropdown_typography': 'label'}))
+    productos = nav('semasa-principal', 'sem-menu sem-menu-prod', _flex_size='custom', _flex_grow=1, _flex_shrink=1)
+    # dropdown='none': en móvil no se convierte en hamburguesa, queda como botón propio
+    servicios = nav('semasa-servicios', 'sem-menu sem-menu-serv', dropdown='none', menu_space_between=px(0), _element_width='auto', _flex_size='none')
+    barra = S([productos, servicios], (14, 14), 'verde', css_classes='sem-barra-menu', z_index=50, flex_direction='row', flex_wrap='nowrap', flex_align_items='center', flex_justify_content='space-between', flex_gap=gap(24))
     return [top, fila, barra]
 def footer():
     def col(t, items): return C([H(t, 'h3', 'blanco', 'h2'), LI([(n, u, None) for n, u in items], space_between=px(10), **glob({}, {'text_color': 'borde', 'text_color_hover': 'blanco'}, {'icon_typography': 'body'}))], g=9, w=197, _flex_size='custom', _flex_grow=1, _flex_shrink=1, width_tablet=px(45, '%'), width_mobile=px(45, '%'))
@@ -193,6 +197,8 @@ MENU = [
  dict(t='Madera', c='sem-ic sem-ic-listones', u=URL_M, h=[m(x) for x in ('Armarios a medida', 'Cocinas', 'Puertas', 'Suelos', 'Escaleras', 'Frisos, listones y molduras', 'Vigas y tableros', 'Corte y canteado', 'Tratamiento de la madera', 'Herramienta para la madera')] + [dict(TODO, u=URL_M)]),
  dict(t='Jardín y terraza', c='sem-ic sem-ic-arbol', h=[m('Pérgolas, porches y cenadores'), m('Celosías, vallas y ocultación', 'Cerramientos')] + [m(x) for x in ('Tarima exterior', 'Césped artificial', 'Áridos decorativos', 'Piedra natural', 'Riego y fitosanitario', 'Herramienta de jardín')] + [TODO]),
  dict(t='Piscinas', c='sem-ic sem-ic-olas', h=[m('Equipamiento para la piscina', 'Material para la filtración<br>Material para el exterior<br>Cloración y desinfección<br>Climatización para piscinas'), m('Revestimiento para la piscina', 'Revestimiento vítreo<br>Lámina PVC armada<br>Porcelánico'), m('Sistemas de impermeabilización', 'Vaso de piscina: morteros<br>Láminas de impermeabilización<br>Bandas de unión<br>Soluciones para juntas de movimiento'), m('Construcción y reparación', 'Piscinas enterradas'), TODO]),
+]
+MENU_SERV = [
  dict(t='Servicios', c='sem-servicios', h=[dict(m(t, s), c=f'sem-sv sem-sv-{i}') for t, s, i in [('Transporte', None, 'camion'), ('Alquiler de maquinaria', None, 'maquinaria'), ('Gestión de residuos', 'Sacas, contenedores y GEOPIK', 'residuos'), ('Financiación', None, 'tarjeta'), ('Corte y canteado de tableros', None, 'sierra'), ('Servicio tintométrico', None, 'paleta'), ('Marcaje de ropa', None, 'camiseta'), ('Prescripción técnica', 'Formación y asesoramiento', 'formacion'), ('Venta consultiva', 'Mario de La Obra', 'casco'), ('Carga directa', None, 'carretilla')]]),
 ]
 # ---------- Estilos globales ----------
@@ -214,7 +220,7 @@ def css():
     t = open(f'{AQUI}/estilos.css').read()
     return re.sub(r'@svg\(([\w-]+)\)', lambda x: f'url("{datauri(x[1])}")', t)
 if __name__ == '__main__':
-    d = dict(kit=KIT, css=css(), menu=MENU, header=header(), footer=footer(), paginas=dict(inicio=dict(titulo='Inicio', el=home()), productos=dict(titulo='Productos', el=productos()), madera=dict(titulo='Madera', padre='productos', el=madera())))
+    d = dict(kit=KIT, css=css(), menus={'semasa-principal': dict(nombre='Semasa principal', items=MENU), 'semasa-servicios': dict(nombre='Semasa servicios', items=MENU_SERV)}, header=header(), footer=footer(), paginas=dict(inicio=dict(titulo='Inicio', el=home()), productos=dict(titulo='Productos', el=productos()), madera=dict(titulo='Madera', padre='productos', el=madera())))
     s = json.dumps(d, ensure_ascii=False, separators=(',', ':')); open(f'{PLUG}/diseno.json', 'w').write(s)
     falta = {x for x in re.findall(r'@(?:id|url):([\w.-]+)', s) if not os.path.exists(f'{PLUG}/assets/{x}')}
     print(len(s), 'bytes; faltan imágenes:', falta or 'ninguna')

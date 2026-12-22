@@ -58,22 +58,24 @@
 .sem-menu .sem-todo>a{color:#208a59!important}
 /* menú: escritorio */
 @media(min-width:1025px){
-.sem-menu .elementor-nav-menu--main>.elementor-nav-menu{width:100%;margin:0!important;flex-wrap:nowrap;align-items:center}
+.sem-menu .elementor-nav-menu--main>.elementor-nav-menu{margin:0!important;flex-wrap:nowrap;align-items:center}
 .sem-menu .elementor-nav-menu--main>ul>li>a{white-space:nowrap}
-.sem-menu .elementor-nav-menu--main>ul>li:not(.sem-servicios)>.sub-menu{width:240px!important;min-width:240px!important;padding:9px 0;box-shadow:0 12px 24px #0000001f;border-radius:0 0 8px 8px;margin-top:14px!important}
-.sem-menu .elementor-nav-menu--main .sem-servicios{margin-inline-start:auto;margin-inline-end:0!important;position:static}
-.sem-menu .elementor-nav-menu--main .sem-servicios>a{background:#d56d0d;border-radius:4px;padding:6px 14px!important}
-/* panel de Servicios a todo el ancho */
-.sem-barra-menu{position:relative}
-.sem-barra-menu>.e-con-inner,.sem-barra-menu .sem-menu,.sem-barra-menu .elementor-widget-container,.sem-barra-menu nav,.sem-barra-menu nav>ul{position:static!important}
-.sem-barra-menu .sem-servicios>.sub-menu{left:0!important;right:0!important;top:100%!important;width:100%!important;max-width:none!important;margin:0!important;padding:10px max(8px,calc(50% - 720px + 5px)) 40px;border-bottom:1px solid #d0d0cc;box-shadow:0 12px 24px #0000001f;box-sizing:border-box;background:#fff}
-.sem-barra-menu .sem-servicios>.sub-menu::after{content:"";display:block;clear:both}
-.sem-barra-menu .sem-servicios .sem-sv{float:left;width:calc(20% - 16px);margin:0 8px 16px}
-.sem-barra-menu .sem-servicios .sem-sv>a{display:flex;flex-wrap:wrap;align-content:center;height:74px;box-sizing:border-box;border:1px solid #d0d0cc!important;border-radius:8px;padding:0 16px 0 74px!important;position:relative}
-.sem-barra-menu .sem-servicios .sem-sv>a:hover{border-color:#208a59!important}
-.sem-barra-menu .sem-servicios .sem-sv>a::before{position:absolute;left:16px;top:14px;width:44px;height:44px;border-radius:8px;background-size:22px}
-.sem-barra-menu .sem-servicios .sem-sv small{width:100%}
+.sem-menu-prod .elementor-nav-menu--main>ul>li>.sub-menu{width:240px!important;min-width:240px!important;padding:9px 0;box-shadow:0 12px 24px #0000001f;border-radius:0 0 8px 8px;margin-top:14px!important}
+.sem-barra-menu .sem-servicios .sem-sv{width:calc(20% - 16px)!important}
 }
+/* menú Servicios: botón naranja y panel a todo el ancho */
+.sem-barra-menu{position:relative}
+.sem-barra-menu>.e-con-inner,.sem-barra-menu .sem-menu-serv,.sem-menu-serv .elementor-widget-container,.sem-menu-serv nav,.sem-menu-serv nav>ul,.sem-menu-serv .sem-servicios{position:static!important}
+.sem-menu-serv .elementor-menu-toggle,.sem-menu-serv nav.elementor-nav-menu--dropdown{display:none!important}
+.sem-menu-serv .sem-servicios{margin:0!important}
+.sem-menu-serv .sem-servicios>a{background:#d56d0d;border-radius:4px;padding:6px 14px!important;white-space:nowrap}
+.sem-menu-serv .sem-servicios>.sub-menu{left:0!important;right:0!important;top:100%!important;width:100%!important;max-width:none!important;max-height:75vh;overflow-y:auto;margin:0!important;padding:10px max(8px,calc(50% - 715px)) 40px;border-bottom:1px solid #d0d0cc;box-shadow:0 12px 24px #0000001f;box-sizing:border-box;background:#fff}
+.sem-menu-serv .sem-servicios>.sub-menu::after{content:"";display:block;clear:both}
+.sem-menu-serv .sem-sv{float:left;width:calc(50% - 16px);margin:0 8px 16px}
+.sem-menu-serv .sem-sv>a{display:flex;flex-wrap:wrap;align-content:center;height:74px;box-sizing:border-box;border:1px solid #d0d0cc!important;border-radius:8px;padding:0 16px 0 74px!important;position:relative}
+.sem-menu-serv .sem-sv>a:hover{border-color:#208a59!important}
+.sem-menu-serv .sem-sv>a::before{position:absolute;left:16px;top:14px;width:44px;height:44px;border-radius:8px;background-size:22px}
+@media(max-width:767px){.sem-menu-serv .sem-sv{float:none;width:auto;margin:0 12px 8px}.sem-menu-serv .sem-servicios>.sub-menu{padding-bottom:12px}}
 @media(min-width:1025px) and (max-width:1300px){
 .sem-menu .elementor-nav-menu--main>ul>li>a{font-size:14px!important}
 .sem-menu .elementor-nav-menu--main>ul>li:not(:last-child){margin-inline-end:12px!important}
@@ -83,8 +85,7 @@
 @media(min-width:1025px) and (max-width:1140px){.sem-menu .elementor-nav-menu--main .sem-ic>a::before{display:none}}
 /* menú: tablet y móvil */
 @media(max-width:1024px){
-.sem-menu .sem-sv>a::before{width:32px;height:32px;border-radius:8px;margin-inline-end:10px;background-size:18px}
-.sem-menu .elementor-nav-menu--dropdown{max-height:75vh;overflow-y:auto;box-shadow:0 12px 24px #0000001f}
+.sem-menu-prod nav.elementor-nav-menu--dropdown{max-height:75vh;overflow-y:auto;box-shadow:0 12px 24px #0000001f}
 }
 .sem-menu .sub-menu a{flex-wrap:wrap}
 .sem-menu .sub-menu small{width:100%}

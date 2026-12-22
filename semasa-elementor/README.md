@@ -7,12 +7,12 @@
 2. Herramientas → **Diseño Semasa** → *Instalar diseño*.
 3. Cuando esté revisado, el plugin se puede desactivar y borrar: todo queda guardado en WordPress.
 
-Volver a pulsar el botón no toca lo ya creado, salvo que se marque «Rehacer».
+Para actualizar una instalación anterior: subir el zip nuevo, «Reemplazar el actual» y elegir «Actualizar cabecera, menús y CSS global». Por defecto no se toca lo ya creado.
 
 ## Qué crea
 - Páginas Inicio (portada), Productos y Productos/Madera.
 - Cabecera y pie (Theme Builder, todo el sitio), requieren Elementor Pro.
-- Menú «Semasa principal» (Apariencia → Menús).
+- Menús «Semasa principal» (familias de productos) y «Semasa servicios» (Apariencia → Menús).
 - Colores, tipografías y CSS globales en Ajustes del sitio de Elementor.
 
 ## Regenerar
