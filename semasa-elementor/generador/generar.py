@@ -167,7 +167,7 @@ def header():
     def nav(menu, clase, **x):
         return W('nav-menu', glob(dict(dict(menu=menu, layout='horizontal', align_items='start', pointer='none', submenu_icon={'value': 'fas fa-chevron-down', 'library': 'fa-solid'}, dropdown='tablet', full_width='stretch', toggle='burger', toggle_align='left',
             padding_horizontal_menu_item=px(0), padding_vertical_menu_item=px(0), menu_space_between=px(24), color_menu_item='#FFFFFF', color_menu_item_hover='#FFFFFF', color_menu_item_active='#FFFFFF', toggle_color='#FFFFFF', color_dropdown_item='#1D1D1B', background_color_dropdown_item='#FFFFFF', color_dropdown_item_hover='#208A59', background_color_dropdown_item_hover='#FFFFFF', padding_horizontal_dropdown_item=px(15), padding_vertical_dropdown_item=px(6), _css_classes=clase), **x), t={'menu_typography': 'label', 'dropdown_typography': 'label'}))
-    productos = nav('semasa-principal', 'sem-menu sem-menu-prod', _flex_size='custom', _flex_grow=1, _flex_shrink=1)
+    productos = nav('semasa-principal', 'sem-menu sem-menu-prod', _element_width='auto', _flex_size='none')
     # dropdown='none': en móvil no se convierte en hamburguesa, queda como botón propio
     servicios = nav('semasa-servicios', 'sem-menu sem-menu-serv', dropdown='none', menu_space_between=px(0), _element_width='auto', _flex_size='none')
     barra = S([productos, servicios], (14, 14), 'verde', css_classes='sem-barra-menu', z_index=50, flex_direction='row', flex_wrap='nowrap', flex_align_items='center', flex_justify_content='space-between', flex_gap=gap(24))

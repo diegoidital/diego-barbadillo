@@ -2,7 +2,7 @@
 /**
  * Plugin Name: La Obra Semasa – Diseño Elementor
  * Description: Instala el diseño de Figma (Inicio, Productos y Madera, con cabecera, pie, menú y estilos globales) como plantillas nativas de Elementor. Tras instalarlo se puede desactivar y borrar.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires Plugins: elementor
  * Requires PHP: 7.4
  * Author: Idital
@@ -34,6 +34,7 @@ class Semasa_Elementor {
 		echo '<form method="post">'; wp_nonce_field( 'semasa_instalar' );
 		$op = [
 			''         => 'Instalar solo lo que falte (no toca nada ya creado)',
+			'css'      => 'Actualizar solo el CSS global de Semasa (no toca páginas, cabecera, pie ni menús)',
 			'cabecera' => 'Actualizar cabecera, menús y CSS global (<strong>se pierden los cambios</strong> hechos en la cabecera y en los menús de Semasa; las páginas y el pie no se tocan)',
 			'todo'     => 'Rehacer todo (<strong>se pierden los cambios</strong> en páginas, cabecera, pie, menús y estilos globales)',
 		];
@@ -41,7 +42,7 @@ class Semasa_Elementor {
 		submit_button( 'Instalar diseño', 'primary', 'semasa_instalar' ); echo '</form></div>';
 	}
 
-	/** @param string $modo '' = solo lo que falte, 'cabecera' = cabecera, menús y CSS, 'todo' = todo. */
+	/** @param string $modo '' = solo lo que falte, 'css' = solo el CSS global, 'cabecera' = cabecera, menús y CSS, 'todo' = todo. */
 	public function instalar( $modo = '' ) {
 		if ( ! did_action( 'elementor/loaded' ) ) { throw new \Exception( 'Elementor no está activo.' ); }
 		if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 300 ); }
@@ -49,6 +50,12 @@ class Semasa_Elementor {
 		$d = json_decode( file_get_contents( __DIR__ . '/diseno.json' ), true );
 		if ( ! $d ) { throw new \Exception( 'No se puede leer diseno.json.' ); }
 		$pro = class_exists( '\ElementorPro\Plugin' );
+
+		if ( 'css' === $modo ) {
+			$this->estilos( $d['kit'], $d['css'], true );
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+			return $this->log;
+		}
 
 		foreach ( glob( __DIR__ . '/assets/*' ) as $f ) { $this->imagen( $f ); }
 		$this->log[] = count( $this->img ) . ' imágenes en la biblioteca de medios.';

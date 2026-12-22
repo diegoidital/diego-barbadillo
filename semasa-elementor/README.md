@@ -7,7 +7,7 @@
 2. Herramientas → **Diseño Semasa** → *Instalar diseño*.
 3. Cuando esté revisado, el plugin se puede desactivar y borrar: todo queda guardado en WordPress.
 
-Para actualizar una instalación anterior: subir el zip nuevo, «Reemplazar el actual» y elegir «Actualizar cabecera, menús y CSS global». Por defecto no se toca lo ya creado.
+Para actualizar una instalación anterior: subir el zip nuevo, «Reemplazar el actual» y elegir «Actualizar solo el CSS global» (respeta la cabecera editada a mano) o «Actualizar cabecera, menús y CSS global». Por defecto no se toca lo ya creado.
 
 ## Qué crea
 - Páginas Inicio (portada), Productos y Productos/Madera.
