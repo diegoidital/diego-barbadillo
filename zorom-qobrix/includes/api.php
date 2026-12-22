@@ -275,6 +275,13 @@ function zq_sync_media( $seconds = 20 ) {
 			$pending++;
 			continue;
 		}
+		// Promoción sin destacada (Qobrix no la dio o falló la descarga): la primera foto de la galería.
+		if ( ! $es_vivienda && ! has_post_thumbnail( $post_id ) ) {
+			$gal = array_values( array_filter( (array) get_post_meta( $post_id, '_zq_galeria', true ) ) );
+			if ( $gal ) {
+				set_post_thumbnail( $post_id, (int) $gal[0] );
+			}
+		}
 		$note = $r ? $r : $note;
 		delete_post_meta( $post_id, '_zq_media_pending' );
 		update_post_meta( $post_id, '_zq_media_revisado', time() );

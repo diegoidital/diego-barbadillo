@@ -268,7 +268,13 @@ function zq_coordinates( $post_id ) {
 /** Imagen (ID de adjunto) según su origen: destacada, campo manual o galería:N. */
 function zq_image_id( $post_id, $campo = 'destacada' ) {
 	if ( '' === $campo || 'destacada' === $campo ) {
-		return (int) get_post_thumbnail_id( $post_id );
+		$id = (int) get_post_thumbnail_id( $post_id );
+		if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+			// Sin destacada (aún no descargada o fallida): la primera foto de su galería.
+			$gal = array_values( array_filter( (array) get_post_meta( $post_id, '_zq_galeria', true ) ) );
+			$id  = $gal ? (int) $gal[0] : 0;
+		}
+		return $id;
 	}
 	if ( preg_match( '/^galeria:?(\d+)?$/', $campo, $m ) ) {
 		$gal = array_values( (array) get_post_meta( $post_id, '_zq_galeria', true ) );
