@@ -35,8 +35,8 @@
 @media(max-width:767px){.sem-buscar-caja{order:3;flex:0 0 100%!important}.sem-logo img{width:150px!important}.sem-tienda{flex-direction:column}.sem-tienda input[type=text]{flex:none;width:100%}}
 /* menú: iconos */
 .sem-menu .sem-ic>a::before,.sem-menu .sem-sv>a::before{content:"";flex:none;background:#e2f0e8 center/20px no-repeat}
-/* Elementor Pro oculta el ::before hasta el hover: aquí es el icono y se ve siempre */
-.sem-menu .sem-ic>a::before,.sem-menu .sem-sv>a::before{display:block;opacity:1!important;transform:none!important;transition:none!important}
+/* Elementor Pro oculta el ::before hasta el hover y lo pinta con el color de acento: aquí es el icono */
+.sem-menu .sem-ic>a::before,.sem-menu .sem-sv>a::before{display:block;background-color:#e2f0e8!important;opacity:1!important;transform:none!important;transition:none!important}
 .sem-menu .sem-ic>a::before{position:static!important;width:36px;height:36px;border-radius:18px;margin-inline-end:4px}
 .sem-menu .sem-ic-ladrillo>a::before{background-image:@svg(ladrillo)}
 .sem-menu .sem-ic-termometro>a::before{background-image:@svg(termometro)}
