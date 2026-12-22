@@ -2,7 +2,7 @@
 /**
  * Plugin Name: La Obra Semasa – Diseño Elementor
  * Description: Instala el diseño de Figma (Inicio, Productos y Madera, con cabecera, pie, menú y estilos globales) como plantillas nativas de Elementor. Tras instalarlo se puede desactivar y borrar.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires Plugins: elementor
  * Requires PHP: 7.4
  * Author: Idital

@@ -68,9 +68,12 @@
 .elementor-nav-menu--main .sem-servicios .sem-sv{width:calc(20% - 16px)!important}
 }
 /* menú Servicios: botón naranja y panel a todo el ancho */
-.e-con:has(.sem-servicios),.e-con-inner:has(.sem-servicios),.elementor-widget:has(.sem-servicios),.elementor-widget-container:has(.sem-servicios),nav:has(>ul>.sem-servicios),nav>ul:has(>.sem-servicios),.sem-servicios{position:static!important}
-.e-con.e-parent:has(.sem-servicios){position:relative!important}
+.e-con:not(.elementor-sticky--active):has(.sem-servicios),.e-con-inner:has(.sem-servicios),.elementor-widget:has(.sem-servicios),.elementor-widget-container:has(.sem-servicios),nav:has(>ul>.sem-servicios),nav>ul:has(>.sem-servicios),.sem-servicios{position:static!important}
+/* sin tocar el contenedor fijo: Elementor (sticky) necesita ponerlo en position:fixed */
+.e-con.e-parent:not(.elementor-sticky--active):has(.sem-servicios){position:relative!important}
 .elementor-location-header:has(.sem-menu){position:relative;z-index:50}
+/* fondo blanco al quedarse fija; :where() para que mande el fondo que se ponga en Elementor */
+:where(.elementor-sticky--active:has(.sem-menu)){background-color:#fff}
 .sem-menu-serv .elementor-menu-toggle,.sem-menu-serv nav.elementor-nav-menu--dropdown{display:none!important}
 .elementor-nav-menu--main .sem-servicios{margin:0!important}
 .elementor-nav-menu--main .sem-servicios>a{background:#d56d0d;border-radius:4px;padding:6px 14px!important;white-space:nowrap}
