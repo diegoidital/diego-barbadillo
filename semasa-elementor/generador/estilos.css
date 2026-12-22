@@ -1,0 +1,93 @@
+/* === La Obra Semasa: ajustes que Elementor no ofrece como control === */
+.sem-tarjeta{position:relative;isolation:isolate;transition:transform .2s,box-shadow .2s}
+.sem-tarjeta:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0000002e}
+/* toda la tarjeta es clicable */
+.sem-tarjeta::before{z-index:-1!important}
+.sem-tarjeta .elementor-widget,.sem-tarjeta .e-con{position:static}
+.sem-tarjeta a::after{content:"";position:absolute;inset:0;z-index:2}
+.sem-btn .elementor-button:hover{filter:brightness(.92)}
+.sem-enlace .elementor-button-content-wrapper{align-items:center}
+.sem-enlace .elementor-button-icon svg{width:16px;height:16px;transition:transform .2s}
+.sem-enlace .elementor-button:hover svg,.sem-tarjeta:hover .sem-enlace svg{transform:translateX(3px)}
+.sem-pilar .elementor-icon-box-title{margin-top:0}
+.sem-migas .elementor-icon-list-item a .elementor-icon-list-text{color:#208a59!important}
+.sem-chips .elementor-icon-list-items{display:flex;flex-direction:column;align-items:flex-start}
+.sem-chips .elementor-icon-list-item{background:#fff;border-radius:20px;padding:10px 16px!important;margin:0 0 10px!important;white-space:nowrap}
+.sem-chips .elementor-icon-list-item:last-child{margin-bottom:0!important}
+@media(max-width:1024px){.sem-chips .elementor-icon-list-items{flex-direction:row;flex-wrap:wrap;gap:8px}.sem-chips .elementor-icon-list-item{margin:0!important}}
+.sem-stock .elementor-heading-title{display:inline-flex;align-items:center;gap:6px;background:#e2f0e8;border-radius:4px;padding:3px 8px;font-weight:600}
+.sem-stock .elementor-heading-title::before{content:"";width:8px;height:8px;border-radius:50%;background:#208a59}
+.sem-sombra{box-shadow:0 6px 18px #00000033}
+.sem-legal .elementor-icon-list-item+.elementor-icon-list-item::before{content:"·";margin-right:8px;color:#d0d0cc}
+.sem-tiendas .elementor-icon-box-icon{display:flex!important;justify-content:center;margin-inline:auto}
+.elementor-widget-icon-list .elementor-icon-list-icon+.elementor-icon-list-text{padding-inline-start:0}
+/* formularios */
+.sem-buscar,.sem-tienda{display:flex;margin:0;font-family:"Source Sans 3",sans-serif}
+.sem-buscar{border:2px solid #208a59;border-radius:6px;overflow:hidden;background:#fff}
+.sem-buscar input[type=search]{flex:1;min-width:0;height:52px;border:0;border-radius:0;outline-offset:-3px;padding:0 16px 0 46px;font:500 16px/24px "Source Sans 3",sans-serif;color:#1d1d1b;background:#fff @svg(buscar) 16px 50%/20px no-repeat}
+.sem-buscar button,.sem-tienda button{border:0;background:#208a59;color:#fff;font:600 15px/20px "Source Sans 3",sans-serif;padding:12px 24px;cursor:pointer}
+.sem-buscar button{border-radius:0}
+.sem-tienda{gap:12px;align-items:flex-start}
+.sem-tienda input[type=text]{flex:1;min-width:0;height:50px;border:1px solid #d0d0cc;border-radius:6px;padding:0 16px 0 46px;font:400 16px/24px "Source Sans 3",sans-serif;color:#1d1d1b;background:#fff @svg(ubicacion-negro) 16px 50%/20px no-repeat}
+.sem-tienda button{border-radius:6px;white-space:nowrap}
+.sem-buscar button:hover,.sem-tienda button:hover{background:#1a7049;color:#fff}
+.sem-buscar ::placeholder,.sem-tienda ::placeholder{color:#6b6b67;opacity:1}
+@media(max-width:767px){.sem-buscar-caja{order:3;flex:0 0 100%!important}.sem-logo img{width:150px!important}.sem-tienda{flex-direction:column}.sem-tienda input[type=text]{flex:none;width:100%}}
+/* menú: iconos */
+.sem-menu .sem-ic>a::before,.sem-menu .sem-sv>a::before{content:"";flex:none;background:#e2f0e8 center/20px no-repeat}
+.sem-menu .sem-ic>a::before{width:36px;height:36px;border-radius:18px;margin-inline-end:4px}
+.sem-menu .sem-ic-ladrillo>a::before{background-image:@svg(ladrillo)}
+.sem-menu .sem-ic-termometro>a::before{background-image:@svg(termometro)}
+.sem-menu .sem-ic-casa>a::before{background-image:@svg(casa)}
+.sem-menu .sem-ic-listones>a::before{background-image:@svg(listones)}
+.sem-menu .sem-ic-arbol>a::before{background-image:@svg(arbol)}
+.sem-menu .sem-ic-olas>a::before{background-image:@svg(olas)}
+.sem-menu .sem-sv-camion>a::before{background-image:@svg(m-camion)}
+.sem-menu .sem-sv-maquinaria>a::before{background-image:@svg(m-maquinaria)}
+.sem-menu .sem-sv-residuos>a::before{background-image:@svg(m-residuos)}
+.sem-menu .sem-sv-tarjeta>a::before{background-image:@svg(m-tarjeta)}
+.sem-menu .sem-sv-sierra>a::before{background-image:@svg(m-sierra)}
+.sem-menu .sem-sv-paleta>a::before{background-image:@svg(m-paleta)}
+.sem-menu .sem-sv-camiseta>a::before{background-image:@svg(m-camiseta)}
+.sem-menu .sem-sv-formacion>a::before{background-image:@svg(m-formacion)}
+.sem-menu .sem-sv-casco>a::before{background-image:@svg(m-casco)}
+.sem-menu .sem-sv-carretilla>a::before{background-image:@svg(m-carretilla)}
+.sem-menu .sub-arrow{padding:0 0 0 6px!important;font-size:10px}
+.sem-menu small{display:block;font-size:14px;line-height:20px;font-weight:400;color:#6b6b67}
+.sem-menu .sub-menu a{white-space:normal!important;border:0!important}
+.sem-menu .sem-todo>a{color:#208a59!important}
+/* menú: escritorio */
+@media(min-width:1025px){
+.sem-menu .elementor-nav-menu--main>.elementor-nav-menu{width:100%;margin:0!important;flex-wrap:nowrap;align-items:center}
+.sem-menu .elementor-nav-menu--main>ul>li>a{white-space:nowrap}
+.sem-menu .elementor-nav-menu--main>ul>li:not(.sem-servicios)>.sub-menu{width:240px!important;min-width:240px!important;padding:9px 0;box-shadow:0 12px 24px #0000001f;border-radius:0 0 8px 8px;margin-top:14px!important}
+.sem-menu .elementor-nav-menu--main .sem-servicios{margin-inline-start:auto;margin-inline-end:0!important;position:static}
+.sem-menu .elementor-nav-menu--main .sem-servicios>a{background:#d56d0d;border-radius:4px;padding:6px 14px!important}
+/* panel de Servicios a todo el ancho */
+.sem-barra-menu{position:relative}
+.sem-barra-menu>.e-con-inner,.sem-barra-menu .sem-menu,.sem-barra-menu .elementor-widget-container,.sem-barra-menu nav,.sem-barra-menu nav>ul{position:static!important}
+.sem-barra-menu .sem-servicios>.sub-menu{left:0!important;right:0!important;top:100%!important;width:100%!important;max-width:none!important;margin:0!important;padding:10px max(8px,calc(50% - 720px + 5px)) 40px;border-bottom:1px solid #d0d0cc;box-shadow:0 12px 24px #0000001f;box-sizing:border-box;background:#fff}
+.sem-barra-menu .sem-servicios>.sub-menu::after{content:"";display:block;clear:both}
+.sem-barra-menu .sem-servicios .sem-sv{float:left;width:calc(20% - 16px);margin:0 8px 16px}
+.sem-barra-menu .sem-servicios .sem-sv>a{display:flex;flex-wrap:wrap;align-content:center;height:74px;box-sizing:border-box;border:1px solid #d0d0cc!important;border-radius:8px;padding:0 16px 0 74px!important;position:relative}
+.sem-barra-menu .sem-servicios .sem-sv>a:hover{border-color:#208a59!important}
+.sem-barra-menu .sem-servicios .sem-sv>a::before{position:absolute;left:16px;top:14px;width:44px;height:44px;border-radius:8px;background-size:22px}
+.sem-barra-menu .sem-servicios .sem-sv small{width:100%}
+}
+@media(min-width:1025px) and (max-width:1300px){
+.sem-menu .elementor-nav-menu--main>ul>li>a{font-size:14px!important}
+.sem-menu .elementor-nav-menu--main>ul>li:not(:last-child){margin-inline-end:12px!important}
+.sem-barra-menu{--padding-left:32px!important;--padding-right:32px!important}
+.sem-menu .sem-ic>a::before{width:28px;height:28px;background-size:16px}
+}
+@media(min-width:1025px) and (max-width:1140px){.sem-menu .elementor-nav-menu--main .sem-ic>a::before{display:none}}
+/* menú: tablet y móvil */
+@media(max-width:1024px){
+.sem-menu .sem-sv>a::before{width:32px;height:32px;border-radius:8px;margin-inline-end:10px;background-size:18px}
+.sem-menu .elementor-nav-menu--dropdown{max-height:75vh;overflow-y:auto;box-shadow:0 12px 24px #0000001f}
+}
+.sem-menu .sub-menu a{flex-wrap:wrap}
+.sem-menu .sub-menu small{width:100%}
+.elementor-widget-icon-list .elementor-icon-list-icon svg{margin:0!important}
+@media(max-width:1024px){.sem-pilar .elementor-icon-box-wrapper{gap:12px}}
+@media(min-width:1025px) and (max-width:1439px){.sem-tres,.sem-dos{--column-gap:2.5%!important;column-gap:2.5%!important}.sem-tres>.sem-tarjeta{--width:31%!important}.sem-dos>.sem-tarjeta{--width:min(450px,48%)!important}}
