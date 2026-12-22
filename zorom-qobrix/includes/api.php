@@ -335,10 +335,29 @@ function zq_sync_image( $post_id, $qobrix_id, $name ) {
 			return $cur; // Sin cambios en Qobrix.
 		}
 	}
-	$att = zq_sideload( zq_remote_image_url( $qobrix_id ), $post_id, $name );
+	// Primero el tamaño elegido en Ajustes; si falla (foto muy pesada, tiempo agotado…), los más ligeros,
+	// y por último con las credenciales de la API.
+	$base     = preg_replace( '#/[^/]+$#', '/', zq_remote_image_url( $qobrix_id ) );
+	$variants = array_unique( array( zq_options()['image_variant'], 'xlarge', 'large', 'medium' ) );
+	$att      = 0;
+	$errores  = array();
+	foreach ( array( false, true ) as $auth ) {
+		foreach ( $variants as $v ) {
+			$att = zq_sideload( $base . rawurlencode( $v ), $post_id, $name, $auth );
+			if ( $att ) {
+				break 2;
+			}
+			$errores[] = $v . ( $auth ? ' (con clave)' : '' ) . ': ' . ( isset( $GLOBALS['zq_last_dl'] ) ? $GLOBALS['zq_last_dl'] : 'error' );
+			if ( zq_out_of_time() ) {
+				break 2;
+			}
+		}
+	}
 	if ( ! $att ) {
+		update_post_meta( $post_id, '_zq_destacada_error', implode( ' · ', $errores ) ); // Para Qobrix → Ajustes.
 		return 0;
 	}
+	delete_post_meta( $post_id, '_zq_destacada_error' );
 	update_post_meta( $att, '_zq_project_id', $qobrix_id );
 
 	// Sustituir la imagen anterior solo si la puso este plugin.

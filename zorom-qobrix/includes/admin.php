@@ -225,6 +225,9 @@ function zq_settings_page() {
 						continue;
 					}
 					$n = count( (array) get_post_meta( $pid, '_zq_planos', true ) );
+					if ( get_post_meta( $pid, '_zq_destacada_error', true ) ) {
+						$d = array_merge( array( '⚠ Imagen destacada no descargada: ' . get_post_meta( $pid, '_zq_destacada_error', true ) ), $d );
+					}
 					echo '<h4 style="margin:12px 0 4px">' . esc_html( get_the_title( $pid ) ) . ' — planos descargados: ' . (int) $n . '</h4><pre style="white-space:pre-wrap;background:#f6f7f7;padding:8px;font-size:11px;max-height:220px;overflow:auto">' . esc_html( implode( "\n", $d ) ) . '</pre>';
 				}
 				?>
